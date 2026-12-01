@@ -71,3 +71,27 @@ test("a translation is not held to the duty words of another language", () => {
   const original = "You'll get a penalty if you miss the deadline.", rewrite = "Recibirá una multa si no cumple el plazo.";
   assert.equal(check(original, rewrite, { sameLanguage: false }).ok, true);
 });
+
+test("'or more' after a rate still marks the figure as a lower limit", () => {
+  const said = check("If your pension is £86.45 a week or more, you will not get a payment.", "If your pension is more than £86.45 a week, you will not get a payment.");
+  assert.equal(said.ok, false);
+  assert.match(said.reasons.join("; "), /'at least' beside £86.45 became 'more than'/);
+});
+
+test("'or more' after a counted period and its rate still marks it as a lower limit", () => {
+  const said = check("You're not studying for 21 hours a week or more.", "You're not studying for more than 21 hours a week.");
+  assert.equal(said.ok, false);
+  assert.match(said.reasons.join("; "), /'at least' beside 21h became 'more than'/);
+});
+
+test("'less than or equal to' is a ceiling that 'less than' does not keep", () => {
+  const said = check("You can treat care costs that are less than or equal to 50% of your earnings as an expense.", "You can treat care costs that are less than 50% of your earnings as an expense.");
+  assert.equal(said.ok, false);
+  assert.match(said.reasons.join("; "), /'up to' beside 50% became 'less than'/);
+});
+
+test("'must not' can't become 'does not have to'", () => {
+  const said = check("The carer must not be your spouse, partner, parent, child or sibling.", "The carer does not have to be your spouse, partner, parent, child or sibling.");
+  assert.equal(said.ok, false);
+  assert.match(said.reasons.join("; "), /'must not be' became 'does not have to be'/);
+});
