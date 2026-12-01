@@ -41,7 +41,7 @@ function renderHeader() {
   $("#title").textContent = title;
   const where = page.source.replace(/^https:\/\/www\./, "");
   $("#source").textContent = page.copied
-    ? `Copied from ${where} on ${longDate(page.copied)}.`
+    ? `Copied from ${where} on ${longDate(page.copied)}.${page.updated ? ` ${page.publisher} last updated it on ${longDate(page.updated)}.` : ""}`
     : `Read from ${where} just now${page.updated ? `. ${page.publisher} last changed it on ${longDate(page.updated)}` : ""}.`;
   $("#original-link").href = page.source;
 }

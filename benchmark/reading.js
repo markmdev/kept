@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { check } from "../guard/index.js";
 import { FORMULAS, english, level } from "../reading/level.js";
 import { PAGE_CHECKER } from "../site/measure.js";
+import { claroPage } from "../site/claro.js";
 import { checks, pairs, runs, sections, verdicts } from "./load.js";
 
-const CLARO = "claro-es-2026-12-01";
+const CLARO = "claro-irs-es-2026-12-01";
 const round = (x) => (x === null ? null : Math.round(x * 100) / 100);
 const figures = (said) => Object.fromEntries(Object.entries(said).map(([k, v]) => [k, ["grade", "ease", "fernandezHuerta"].includes(k) ? round(v) : v]));
 const median = (values) => {
@@ -17,7 +18,9 @@ const scoreOf = (said) => said.grade ?? said.fernandezHuerta;
 
 /** Reading level of every original, every rewrite and, where a page checker read it, the version a reader is shown. */
 export function reading() {
-  const original = new Map(Object.values(sections).map((s) => [s.id, english(`${s.heading}\n${s.text}`)]));
+  const claro = claroPage(JSON.parse(readFileSync(new URL("../second/irs-simple-ira.json", import.meta.url), "utf8")));
+  const claroId = (id) => `${claro.path}#${id.slice(1)}`;
+  const original = new Map([...Object.values(sections), ...claro.sections.map((s) => ({ ...s, id: claroId(s.id) }))].map((s) => [s.id, english(`${s.heading}\n${s.text}`)]));
   const pageVerdicts = new Map(checks.filter((c) => c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured)
     .map((c) => [c.run, new Map(verdicts(c.file).map((v) => [v.id, v.verdict]))]));
   const shownOf = (ok, verdict) => (ok && verdict === "same" ? "rewrite" : "original");
@@ -32,7 +35,7 @@ export function reading() {
   }
   const live = JSON.parse(readFileSync(new URL(`live/${CLARO}.json`, import.meta.url), "utf8"));
   for (const s of live.sections) {
-    const id = `${live.page}#${s.id.slice(1)}`, section = sections[id];
+    const id = claroId(s.id), section = claro.sections.find((c) => c.id === s.id);
     const ok = check(`${section.heading}\n${section.text}`, s.text, { sameLanguage: false }).ok;
     parts.push({ run: CLARO, id, language: "es", rewrite: level(s.text, "es"), shown: shownOf(ok, s.verdict) });
   }

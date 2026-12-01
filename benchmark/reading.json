@@ -1038,6 +1038,41 @@
    "syllables": 268,
    "grade": 10.65,
    "ease": 51.53
+  },
+  "retirement-plans/simple-ira-withdrawal-and-transfer-rules#0": {
+   "sentences": 3,
+   "words": 48,
+   "syllables": 74,
+   "grade": 8.84,
+   "ease": 60.17
+  },
+  "retirement-plans/simple-ira-withdrawal-and-transfer-rules#1": {
+   "sentences": 6,
+   "words": 79,
+   "syllables": 120,
+   "grade": 7.47,
+   "ease": 64.96
+  },
+  "retirement-plans/simple-ira-withdrawal-and-transfer-rules#2": {
+   "sentences": 13,
+   "words": 123,
+   "syllables": 200,
+   "grade": 7.29,
+   "ease": 59.67
+  },
+  "retirement-plans/simple-ira-withdrawal-and-transfer-rules#3": {
+   "sentences": 8,
+   "words": 169,
+   "syllables": 269,
+   "grade": 11.43,
+   "ease": 50.73
+  },
+  "retirement-plans/simple-ira-withdrawal-and-transfer-rules#4": {
+   "sentences": 8,
+   "words": 138,
+   "syllables": 242,
+   "grade": 11.83,
+   "ease": 40.97
   }
  },
  "medians": [
@@ -1234,19 +1269,19 @@
    }
   },
   {
-   "run": "claro-es-2026-12-01",
+   "run": "claro-irs-es-2026-12-01",
    "language": "es",
-   "parts": 4,
+   "parts": 5,
    "original": {
-    "grade": 6.64,
-    "ease": 67.67
+    "grade": 8.84,
+    "ease": 59.67
    },
    "rewrite": {
-    "fernandezHuerta": 73.99
+    "fernandezHuerta": 70.06
    },
    "shown": {
-    "fernandezHuerta": 76.93,
-    "rewritten": 3
+    "fernandezHuerta": 70.06,
+    "rewritten": 5
    }
   }
  ],
@@ -3232,9 +3267,10 @@
   {"run":"google_gemini-3.1-flash-lite-plain3","id":"medicare/health-drug-plans/part-d/basics/costs#3","language":"en","rewrite":{"sentences":25,"words":361,"syllables":606,"grade":9.85,"ease":50.16}},
   {"run":"google_gemini-3.1-flash-lite-plain3","id":"medicare/health-drug-plans/part-d/basics/costs#4","language":"en","rewrite":{"sentences":15,"words":300,"syllables":469,"grade":10.66,"ease":54.28}},
   {"run":"google_gemini-3.1-flash-lite-plain3","id":"medicare/providers-services/claims-appeals-complaints/appeals/original-medicare#1","language":"en","rewrite":{"sentences":10,"words":178,"syllables":294,"grade":10.84,"ease":49.04}},
-  {"run":"claro-es-2026-12-01","id":"medicare/basics/costs/medicare-costs/avoid-penalties#0","language":"es","rewrite":{"sentences":9,"words":126,"syllables":276,"fernandezHuerta":61.13},"shown":"rewrite"},
-  {"run":"claro-es-2026-12-01","id":"medicare/basics/costs/medicare-costs/avoid-penalties#1","language":"es","rewrite":{"sentences":8,"words":117,"syllables":221,"fernandezHuerta":78.59},"shown":"rewrite"},
-  {"run":"claro-es-2026-12-01","id":"medicare/basics/costs/medicare-costs/avoid-penalties#2","language":"es","rewrite":{"sentences":11,"words":150,"syllables":290,"fernandezHuerta":76.93},"shown":"rewrite"},
-  {"run":"claro-es-2026-12-01","id":"medicare/basics/costs/medicare-costs/avoid-penalties#3","language":"es","rewrite":{"sentences":20,"words":248,"syllables":509,"fernandezHuerta":71.05},"shown":"original"}
+  {"run":"claro-irs-es-2026-12-01","id":"retirement-plans/simple-ira-withdrawal-and-transfer-rules#0","language":"es","rewrite":{"sentences":2,"words":48,"syllables":90,"fernandezHuerta":69.86},"shown":"rewrite"},
+  {"run":"claro-irs-es-2026-12-01","id":"retirement-plans/simple-ira-withdrawal-and-transfer-rules#1","language":"es","rewrite":{"sentences":5,"words":78,"syllables":145,"fernandezHuerta":79.39},"shown":"rewrite"},
+  {"run":"claro-irs-es-2026-12-01","id":"retirement-plans/simple-ira-withdrawal-and-transfer-rules#2","language":"es","rewrite":{"sentences":12,"words":114,"syllables":240,"fernandezHuerta":70.83},"shown":"rewrite"},
+  {"run":"claro-irs-es-2026-12-01","id":"retirement-plans/simple-ira-withdrawal-and-transfer-rules#3","language":"es","rewrite":{"sentences":7,"words":182,"syllables":351,"fernandezHuerta":64.61},"shown":"rewrite"},
+  {"run":"claro-irs-es-2026-12-01","id":"retirement-plans/simple-ira-withdrawal-and-transfer-rules#4","language":"es","rewrite":{"sentences":8,"words":181,"syllables":343,"fernandezHuerta":70.06},"shown":"rewrite"}
  ]
 }

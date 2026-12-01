@@ -3,19 +3,15 @@ import { readBorrowed, BorrowedReplay } from "./borrowed.js";
 import { reading } from "./reading.js";
 import { fetchJson, startPage } from "./page.js";
 
-export const PAGE = "medicare/basics/costs/medicare-costs/avoid-penalties";
-const COPIED = "2026-11-15";
-
-export function medicarePage(sections) {
-  const parts = sections.filter((s) => s.id.startsWith(`${PAGE}#`));
+export function claroPage(copy) {
   return {
-    path: PAGE,
-    title: parts[0].title,
-    source: parts[0].source,
-    publisher: "Medicare.gov",
-    copied: COPIED,
-    measured: true,
-    sections: parts.map((s) => ({ id: `s${s.id.split("#")[1]}`, source: s.id, heading: s.heading, text: s.text })),
+    path: new URL(copy.source).pathname.slice(1),
+    title: copy.title,
+    source: copy.source,
+    publisher: copy.publisher,
+    copied: copy.copied,
+    updated: copy.updated,
+    sections: copy.sections.map((s, n) => ({ id: `s${n}`, heading: s.heading, text: s.text })),
   };
 }
 
@@ -56,11 +52,11 @@ function askAgainAfterNotNow() {
 }
 
 const RECORDED = {
-  "qwen-low-es-1-dec": {
+  "qwen-low-es-irs-1-dec": {
     label: "Live run in Spanish, 1 December",
     style: "es",
-    detail: "Kept’s agents on Qwen 3.8 Flash with low thinking, through Otari. Three parts passed. The writer took 89 seconds on the fourth, so the 90-second limit stopped the check and the part kept Medicare.gov’s words.",
-    file: "benchmark/live/claro-es-2026-12-01.json",
+    detail: "Kept’s agents on Qwen 3.8 Flash with low thinking, through Otari, read from a clean browser. Claro’s code and Kept’s second agent passed all five parts; the whole page took 44 seconds.",
+    file: "benchmark/live/claro-irs-es-2026-12-01.json",
   },
 };
 
@@ -68,10 +64,10 @@ export const claro = {
   name: "Claro",
   style: "es",
   sectionSeconds: 90,
-  keyFigure: "$202.90",
+  keyFigure: "59½",
   checker: "Kept’s second agent",
   intro: '<p class="borrowed">The page does not trust the agents that rewrite it. The agents come from another site. The check that accepts or refuses their work is the page’s own.</p>',
-  attacks: { names: ["dates", "money", "limits"], standIn: (planned) => new BorrowedReplay(planned) },
+  attacks: { names: ["dates", "limits"], standIn: (planned) => new BorrowedReplay(planned) },
   guides: false,
   load: () => fetchJson("page.json"),
   wire: askAgainAfterNotNow,

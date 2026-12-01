@@ -10,6 +10,8 @@
   Access-Control-Allow-Origin: *
 /links.json
   Access-Control-Allow-Origin: *
+/page.json
+  Access-Control-Allow-Origin: *
 /test-networks/*
   Access-Control-Allow-Origin: *
 /runtime/sandbox-worker.js
