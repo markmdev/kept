@@ -17,7 +17,7 @@ Official text, rewrites of it by six models, and every place where a stronger mo
 | `labels.json` | The 453 flags. For each: the `run`, the section's `id`, the `kind` (changed, dropped, added), the `original` words and the `rewrite`'s, as the reader quoted them, then `real` (true for 264) and `why`, which are the mark. |
 | `load.js`, `score.js` | Reads the set as pairs of original and rewrite, scores the guard on it, and counts the real changes that reach a reader on the page's set-up. |
 | `reading.json` | The reading level of every original, every rewrite and, where the page's checker read the run, the version a reader is shown: the Flesch-Kincaid grade for English, Fernández Huerta for Spanish (`reading/level.js` has both formulas). `score.js` writes it and prints the medians. |
-| `second-marker/` | A blind second marking, by another AI marker: `items.json` (219 rewrites with their originals and nothing else), `key.json` (which group each came from and its current mark; never for the marker), the marker's `INSTRUCTIONS.md`, and `agreement.js`, which holds the marker's answers against the current marks. |
+| `second-marker/` | A blind second marking, by another AI marker, GPT-6.2-Sol, on 1 December: `items.json` (219 rewrites with their originals and nothing else), `key.json` (which group each came from and its current mark; never for the marker), the marker's `INSTRUCTIONS.md`, its answers in `marks.json` (each item's `id`, `changed` "yes" or "no", and a one-line `reason`), and `agreement.json`, which `node benchmark/second-marker/agreement.js` writes from the two: the agreement group by group and every disagreement with the marker's reason. `score.js` does the counting, for that command and for the results page. |
 
 Eleven Medicare sections have a `sent` beside their `text`. The pages put table cells on one line, and the first cut of them ran some cells together ("March 31Within"). `sent` is what the models were given; `text` has the spacing put right and is what a rewrite is held against.
 
@@ -52,6 +52,17 @@ The four runs through Anthropic's API cover the 91 GOV.UK sections. The eleven t
 
 - **One reader made the list.** A change the stronger reader missed is not in `labels.json`, and counts as a faithful rewrite when you score against the set. It missed at least nine: Spanish rewrites that turned "by" a date into "antes de" (before). So a checker's misses, counted here, are a floor, and its false alarms are a ceiling.
 - **One agent made the marks,** and the borderline ones would move with another marker: a dropped "generally", a "may" turned into "can".
+- **A second marker, working blind, is stricter.** GPT-6.2-Sol marked 219 rewrites from the page checker's English runs again, from `INSTRUCTIONS.md` and `items.json` only, never seeing the marks or the checker's verdicts:
+
+  | Group | Items | Agreed | Cohen's kappa |
+  | --- | ---: | ---: | ---: |
+  | real change: every rewrite marked as a real change | 53 | 52 (98%) | not readable |
+  | false alarm: every one the checker refused that the marks call no change | 66 | 15 (23%) | not readable |
+  | sample of the rest, picked at random with the seed in `prepare.js` | 100 | 88 (88%) | not readable |
+  | real change and false alarm | 119 | 67 (56%) | 0.191 |
+  | all | 219 | 155 (71%) | 0.43 |
+
+  Kappa can't be read where every current mark in a group is the same. The real changes hold up. But it called 51 of the checker's 66 false alarms real changes of meaning, and found changes in 12 of the 100 unflagged rewrites. So the checker's false alarms counted against the marks are likely too many, and its misses, already a floor, may be more.
 - **The guard's limit-words check was written while reading five of the runs** (`limit_words_built_on` in `runs.json`). Score it on the others.
 - **Two kinds of page.** Tax and benefit guides and Medicare pages, in English, rewritten into plain English and Spanish. The Medicare pages are harder for every model: long tables, and many sentences that start with "Generally".
 

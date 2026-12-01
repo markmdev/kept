@@ -9,3 +9,5 @@ benchmark/rewrites/** linguist-generated
 benchmark/reading.json linguist-generated
 benchmark/second-marker/items.json linguist-generated
 benchmark/second-marker/key.json linguist-generated
+benchmark/second-marker/marks.json linguist-generated
+benchmark/second-marker/agreement.json linguist-generated
