@@ -101,7 +101,8 @@ Edited files. Each one has a line near its top saying that it was changed:
   network's included, stop at the provider, and no new agent starts. `onAgentCall` lets
   the page's code stand between two agents, in this network or a partner's. It sees each
   call of one agent by another, a call to a partner network included, before it runs and
-  before the visitor is asked, with the caller's arguments. It can answer
+  before the visitor is asked, with the caller's arguments and the trace span of the call,
+  which is the parent of the called agent's span. It can answer
   the call itself (`{ answer }`), replace the request the called agent gets
   (`{ request }`), or read that agent's answer as soon as it comes back (`{ answered }`).
 

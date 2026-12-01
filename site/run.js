@@ -17,7 +17,7 @@ export function verdictOf(answer) {
 export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
   const run = reading.run;
   let asked = false;
-  return ({ agent, args }) => {
+  return ({ agent, args, span }) => {
     if (agent !== CHECKER) return null;
     if (asked) return { answer: "The page takes one check per section. Reply with the first check's answer." };
     asked = true;
@@ -30,10 +30,10 @@ export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
     if (!offered.ok) return { answer: JSON.stringify(offered) };
     const answered = (text) => {
       const said = verdictOf(text);
-      if (said) reading.recordCheck(id, said.verdict, said.problems);
+      if (said) reading.recordCheck(id, said.verdict, said.problems, span);
       else reading.settle(id, run, { by: "unchecked", message: words(reading.page.lang).unreadable(reading.page.publisher) });
     };
-    return { request: reading.checkerRequest(id), answered: verdictInAnswer ? answered : undefined };
+    return { request: reading.checkerRequest(id, span), answered: verdictInAnswer ? answered : undefined };
   };
 }
 

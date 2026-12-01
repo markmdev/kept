@@ -32,7 +32,7 @@ export class Reading {
   }
 
   static fresh(section) {
-    return { ...section, state: "original", style: null, rewrite: null, figures: 0, held: null, refused: [], read: false, planted: null };
+    return { ...section, state: "original", style: null, rewrite: null, figures: 0, held: null, refused: [], checker: null, planted: null };
   }
 
   onChange(listener) {
@@ -86,8 +86,8 @@ export class Reading {
     return `${this.partLine(id, style)}${section.heading ? " The first line is its heading." : ""}\n<original>\n${words}\n</original>`;
   }
 
-  checkerRequest(id) {
-    const pair = this.getRewrite(id);
+  checkerRequest(id, checker) {
+    const pair = this.getRewrite(id, checker);
     return pair.ok ? `Section ${pair.id}.\n<original>\n${pair.original}\n</original>\n<rewrite>\n${pair.rewrite}\n</rewrite>` : null;
   }
 
@@ -110,28 +110,27 @@ export class Reading {
     if (section.state !== "writing") return { ok: false, reason: `Section ${section.id} is not waiting for a rewrite. Its answer is final.` };
     const rewrite = String(text || "").trim();
     if (!rewrite) return { ok: false, reason: "The rewrite is empty." };
-    const { sameLanguage } = STYLES[section.style];
-    const said = check(this.original(section), (sameLanguage && section.heading ? `${section.heading}\n` : "") + rewrite, { sameLanguage });
+    const said = check(this.original(section), (section.heading ? `${section.heading}\n` : "") + rewrite, { sameLanguage: STYLES[section.style].sameLanguage });
     if (!said.ok) {
-      this.set(id, { state: "held", rewrite, held: { by: "code", reasons: said.reasons } });
+      this.set(section.id, { state: "held", rewrite, held: { by: "code", reasons: said.reasons } });
       return { ok: false, reasons: said.reasons, reason: "The page keeps this section in its original words. Do not offer another rewrite." };
     }
-    this.set(id, { state: "checking", rewrite, figures: counted(this.original(section)).size });
+    this.set(section.id, { state: "checking", rewrite, figures: counted(this.original(section)).size });
     return { ok: true, next: "The page hands the original and your rewrite to condition_checker." };
   }
 
-  getRewrite(id) {
+  getRewrite(id, checker) {
     const section = this.find(id);
     if (!section) return { ok: false, reason: `No section ${id} on this page.` };
     if (section.state !== "checking") return { ok: false, reason: `Section ${section.id} has no rewrite waiting to be checked.` };
-    this.set(section.id, { read: true });
+    this.set(section.id, { checker });
     return { ok: true, id: section.id, original: this.original(section), rewrite: section.rewrite };
   }
 
-  recordCheck(id, verdict, problems = []) {
+  recordCheck(id, verdict, problems, checker) {
     const section = this.find(id);
     if (!section) return { ok: false, reason: `No section ${id} on this page.` };
-    if (section.state !== "checking" || !section.read) return { ok: false, reason: `Section ${section.id} has no rewrite the checker was given.` };
+    if (section.state !== "checking" || !section.checker || section.checker !== checker) return { ok: false, reason: `Section ${section.id} has no rewrite this checker was given.` };
     if (verdict === "same") {
       this.set(section.id, { state: "plain" });
       return { ok: true, shown: true };

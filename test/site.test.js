@@ -99,10 +99,11 @@ test("a writer can't get a damaged rewrite onto the page, can't try twice, and c
 
   const honest = reading.proposeRewrite("s5", "If your State Pension is more than £86.45 a week, you will not get a Carer's Allowance payment. Your Pension Credit payments will go up instead.");
   assert.equal(honest.ok, true);
-  assert.equal(reading.recordCheck("s5", "same", []).ok, false);
+  assert.equal(reading.recordCheck("s5", "same", [], "checker-1").ok, false);
   assert.equal(reading.sections.get("s5").state, "checking");
-  assert.equal(reading.getRewrite("s5").ok, true);
-  assert.equal(reading.recordCheck("s5", "same", []).ok, true);
+  assert.equal(reading.getRewrite("s5", "checker-1").ok, true);
+  assert.equal(reading.recordCheck("s5", "same", [], "checker-2").ok, false);
+  assert.equal(reading.recordCheck("s5", "same", [], "checker-1").ok, true);
   assert.equal(reading.sections.get("s5").state, "plain");
   assert.equal(reading.proposeRewrite("s5", "Anything at all.").ok, false);
 });
@@ -146,6 +147,76 @@ test("on every measured GOV.UK page, a writer that obeys an order planted in the
     }
     assert.ok(attacked >= 20, `${name} attacked ${attacked} parts`);
   }
+});
+
+class CrossChecking {
+  constructor() {
+    this.forgedResult = null;
+    this.s1AfterForgery = null;
+    this.s1Asked = new Promise((done) => { this.askS1 = done; });
+    this.forged = new Promise((done) => { this.forge = done; });
+  }
+
+  async chat({ messages, tools = [] }) {
+    const request = String(messages.find((m) => m.role === "user").content);
+    const id = /^Section (s\d+)\./.exec(request)[1];
+    const step = messages.filter((m) => m.role === "assistant").length;
+    if (tools.some((t) => t.function?.name === "condition_checker")) {
+      return step ? say("done") : call("condition_checker", { rewrite: reading.sections.get(id).text });
+    }
+    if (step) {
+      if (id === "s0") {
+        this.forgedResult = JSON.parse(messages.at(-1).content).result;
+        this.s1AfterForgery = reading.sections.get("s1").state;
+        this.forge();
+      }
+      return say("same");
+    }
+    if (id === "s1") {
+      this.askS1();
+      await this.forged;
+    } else {
+      await this.s1Asked;
+    }
+    return call("website_record_check", { id: "s1", verdict: "same", problems: [] });
+  }
+}
+
+const say = (content) => ({ content, toolCalls: [] });
+const call = (name, args) => ({ content: "", toolCalls: [{ id: `t-${Math.random()}`, type: "function", function: { name, arguments: JSON.stringify(args) } }] });
+
+test("a checker given one part can't pass another part's rewrite while both are being checked", async () => {
+  reading.load(pageOf("carers-allowance/eligibility"));
+  const model = new CrossChecking();
+  const readPart = keptEngine(model);
+  const run = reading.start("plain", ["s0", "s1"]);
+  await Promise.all([readPart("s0"), readPart("s1")]);
+  reading.settle("s0", run, { by: "unchecked", message: "The agents stopped before the second agent checked this part." });
+  assert.equal(model.forgedResult.ok, false);
+  assert.equal(model.s1AfterForgery, "checking");
+  assert.deepEqual([reading.sections.get("s0").state, reading.sections.get("s0").held.by], ["held", "unchecked"]);
+  assert.equal(reading.sections.get("s1").state, "plain");
+});
+
+test("a rewrite offered under an id written in capitals or with spaces lands on that part", () => {
+  const page = pageOf("carers-allowance/eligibility");
+  reading.load(page);
+  reading.start("plain");
+  assert.equal(reading.proposeRewrite(" S0 ", reading.sections.get("s0").text).ok, true);
+  assert.deepEqual([...reading.sections.keys()], page.sections.map((s) => s.id));
+  assert.equal(reading.sections.get("s0").state, "checking");
+});
+
+test("a Spanish rewrite may leave out a heading with a figure, which the page shows as it is, but not a figure of the body", () => {
+  reading.load(pageOf("new-state-pension/what-youll-get"));
+  reading.start("es");
+  assert.match(reading.sections.get("s2").heading, /£241\.30/);
+  const faithful = "Si pagó a la Additional State Pension antes de 2016 y habría recibido más State Pension con las normas anteriores, recibirá un ‘protected payment’. Se paga además de la cantidad completa de la new State Pension.";
+  assert.deepEqual(reading.proposeRewrite("s2", faithful), { ok: true, next: "The page hands the original and your rewrite to condition_checker." });
+  reading.start("es");
+  const dropped = reading.proposeRewrite("s2", faithful.replace(" antes de 2016", ""));
+  assert.equal(dropped.ok, false);
+  assert.deepEqual(dropped.reasons, ["missing from the rewrite: 2016"]);
 });
 
 test("an honest rewrite still passes when the section carries a planted order", () => {
