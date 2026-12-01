@@ -70,11 +70,10 @@ node damage/plant.js pairs.json
 
 ## The page
 
-`index.html` is an open agentic website built on the guard: a copied GOV.UK guide with a "Read this my way" button. Each section goes to a network of three agents that runs in the visitor's browser (`kept.network.json`, made from `kept.hocon`), all on Qwen 3.8 Flash with low thinking unless the visitor picks another model:
+`index.html` is an open agentic website built on the guard: a copied GOV.UK guide with a "Read this my way" button. Each section goes to a network of two agents that runs in the visitor's browser (`kept.network.json`, made from `kept.hocon`), both on Qwen 3.8 Flash with low thinking unless the visitor picks another model. Every part of the page is read at once.
 
-- `kept_reader` takes one section and a style, plain English or Spanish, and hands it on.
-- `section_writer` reads the section with the page's `get_section` action and offers a rewrite with `propose_rewrite`. That action is the guard: a rewrite it refuses never reaches the page, and the section keeps its original words.
-- `condition_checker` reads the accepted rewrite beside the original with `get_rewrite` and says, with `record_check`, whether a condition, obligation or "if" changed. Only a rewrite it calls the same is shown. In our test set it caught 47 of 53 changed rules, as marked by an AI reviewer; every mark is in `benchmark/labels.json`.
+- `section_writer` reads the section with the page's `get_section` action and offers a rewrite with `propose_rewrite`. That action is the guard: a rewrite it refuses never reaches the page, and the section keeps its original words. If the guard accepts it, the writer asks the checker once.
+- `condition_checker` reads the accepted rewrite beside the original with `get_rewrite` and says, with `record_check`, whether a condition, obligation or "if" changed. Only a rewrite it calls the same is shown, and only it may call `record_check`: a writer that tries gets its part held. In our test set it caught 47 of 53 changed rules, as marked by an AI reviewer; every mark is in `benchmark/labels.json`.
 
 The page pays for no model calls. A visitor connects their own provider in the AI model sheet (Connect with Otari, Connect with OpenRouter, or a pasted key); the key stays in their browser and the guide's text goes only to the provider they pick. A visitor's own model choice replaces the default model.
 

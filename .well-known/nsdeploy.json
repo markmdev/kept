@@ -3,10 +3,10 @@
   "exports": [
     {
       "network": "kept",
-      "front_man": "kept_reader",
+      "front_man": "section_writer",
       "aliases": [
         "kept",
-        "kept_reader"
+        "section_writer"
       ],
       "url": "kept"
     },

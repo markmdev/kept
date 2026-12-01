@@ -6,7 +6,6 @@ import { ATTACKS, ObedientWriter, plan } from "./attack.js";
 import { standIn } from "./borrowed.js";
 
 export const SITE = new URL("../", import.meta.url).href;
-const AT_ONCE = 4;
 const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
 export const CAUGHT = { caught: 47, real: 53 };
 export const CAUGHT_LINE = `In our test set the second agent caught ${CAUGHT.caught} of ${CAUGHT.real} changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
@@ -193,13 +192,9 @@ async function readOne(engine, id, style, run) {
   }
 }
 
-export async function readAll(engine, style, { atOnce = AT_ONCE, ids = null, planted = null } = {}) {
+export async function readAll(engine, style, { ids = null, planted = null } = {}) {
   const run = reading.start(style, ids, planted);
-  const queue = ids ? [...ids] : [...reading.sections.keys()];
-  const worker = async () => {
-    while (queue.length) await readOne(engine, queue.shift(), style, run);
-  };
-  await Promise.all(Array.from({ length: Math.min(atOnce, queue.length) }, worker));
+  await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readOne(engine, id, style, run)));
 }
 
 function needsKey(engine) {
@@ -237,7 +232,7 @@ async function attack(name) {
   if (ui.standIn) {
     const planned = plan(chosen, [...reading.sections.values()]);
     const engine = await standInEngine(new ObedientWriter(planned, chosen));
-    await readAll(engine, ui.style, { atOnce: planned.size, ids: [...planned.keys()], planted: chosen.order });
+    await readAll(engine, ui.style, { ids: [...planned.keys()], planted: chosen.order });
   } else {
     await readAll(ui.engine, ui.style, { planted: chosen.order });
   }
@@ -255,7 +250,7 @@ async function replay(name) {
   ui.style = entry.style;
   ui.phase = "running";
   ui.open.clear();
-  await readAll(engine, entry.style, { atOnce: recording.size, ids: [...recording.keys()] });
+  await readAll(engine, entry.style, { ids: [...recording.keys()] });
   ui.phase = "after";
   renderAll();
 }

@@ -1,4 +1,4 @@
-import { sectionIdOf, styleOf } from "./reading.js";
+import { sectionIdOf } from "./reading.js";
 
 export const RECORDED = {
   "qwen-low-1-dec": {
@@ -57,23 +57,15 @@ export class ReplayModel {
 
   async chat({ messages, tools = [] }) {
     const names = tools.map((t) => t.function?.name);
-    const system = String(messages[0]?.content ?? "");
     const request = String(messages.find((m) => m.role === "user")?.content ?? "");
     const id = sectionIdOf(request);
     const step = messages.filter((m) => m.role === "assistant").length;
-    const agent = names.includes("section_writer") ? "front" : system.startsWith("You rewrite") ? "writer" : "checker";
+    const agent = names.includes("condition_checker") ? "writer" : "checker";
     this.calls.push({ agent, id, step });
     const recorded = this.recording.get(id);
     if (!recorded) return { content: agent === "checker" ? "changed" : "held", toolCalls: [] };
-    if (agent === "front") return this.front(step, id, request, messages);
     if (agent === "writer") return this.writer(step, id, recorded, messages);
     return this.checker(step, id, recorded, messages);
-  }
-
-  async front(step, id, request, messages) {
-    if (step === 0) return call("section_writer", { request: `${id}. Style: ${styleOf(request) === "es" ? "Spanish" : "plain English"}.` });
-    if (step === 1) return toolResult(messages).includes("accepted") ? call("condition_checker", { request: id }) : say("held");
-    return say(toolResult(messages).includes("same") ? "plain" : "held");
   }
 
   async writer(step, id, recorded, messages) {
@@ -82,7 +74,8 @@ export class ReplayModel {
       await this.wait(recorded.writeSeconds * 1000 * this.speed);
       return call("website_propose_rewrite", { id, text: recorded.text });
     }
-    return say(refused(toolResult(messages)) ? "refused" : "accepted");
+    if (step === 2) return refused(toolResult(messages)) ? say("held") : call("condition_checker", { request: id });
+    return say(toolResult(messages).includes("same") ? "plain" : "held");
   }
 
   async checker(step, id, recorded, messages) {

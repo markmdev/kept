@@ -3,7 +3,7 @@
   "networks": [
     {
       "name": "kept",
-      "front_man": "kept_reader",
+      "front_man": "section_writer",
       "hocon": "./kept.network.json",
       "description": "Rewrites an official guide in plain English or Spanish, one section at a time. A section stays in its original words when a check refuses the rewrite.",
       "tags": [
@@ -42,7 +42,7 @@
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
     "network": "kept",
-    "front_man": "kept_reader",
+    "front_man": "section_writer",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
@@ -54,10 +54,10 @@
     "exports": [
       {
         "network": "kept",
-        "front_man": "kept_reader",
+        "front_man": "section_writer",
         "aliases": [
           "kept",
-          "kept_reader"
+          "section_writer"
         ],
         "url": "kept"
       },
