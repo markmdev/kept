@@ -13,7 +13,7 @@ import { ChatMessageType, filterSlyData, allowedDownstreamSly, parseExternalAgen
 import { actionContext, proposalRefs } from "./actions.js";
 import { parseAgentResponse, agentPresentationContext, normalizePresentation, consolidateIntakePresentations } from "./cruse.js";
 import { applyPendingSteering, runInterruptibleModelCall } from "./turn-control.js";
-import { assertModelForRouter, effectiveModel } from "./model.js";
+import { assertModelForRouter, effectiveModel, effectiveReasoning } from "./model.js";
 
 let invocationSequence = 0;
 
@@ -568,6 +568,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
     messages.push({ role: "user", content: userText });
 
     const model = agentModel(ctx, spec);
+    const reasoningEffort = effectiveReasoning(ctx.reasoningEffort, spec.llm_config?.reasoning_effort, network.config.llm_config?.reasoning_effort);
     // A partner context carries this site's step limit (engine.js _makeCtx), so a partner
     // network cannot raise it.
     const maxSteps = Math.min(spec.max_steps || network.config.max_steps || 12, ctx.maxSteps || Infinity);
@@ -579,7 +580,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
       }
       const onContentDelta = isTopFrontMan ? (t) => ctx.onAnswerDelta?.(t) : undefined;
       const attempt = await runInterruptibleModelCall(isTopFrontMan ? ctx.turnControl : null, (signal) =>
-        llm.chat({ model, messages, tools: toolSchemas, origin, parentSpan: agentSpan, onContentDelta, signal }));
+        llm.chat({ model, reasoningEffort, messages, tools: toolSchemas, origin, parentSpan: agentSpan, onContentDelta, signal }));
       if (attempt.interrupted) {
         step -= 1; // steering retries the same model step; it is not an agent step
         continue;

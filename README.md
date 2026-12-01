@@ -70,13 +70,13 @@ node damage/plant.js pairs.json
 
 ## The page
 
-`index.html` is an open agentic website built on the guard: a copied GOV.UK guide with a "Read this my way" button. Each section goes to a network of three agents that runs in the visitor's browser (`kept.network.json`, made from `kept.hocon`):
+`index.html` is an open agentic website built on the guard: a copied GOV.UK guide with a "Read this my way" button. Each section goes to a network of three agents that runs in the visitor's browser (`kept.network.json`, made from `kept.hocon`), all on Qwen 3.8 Flash with low thinking unless the visitor picks another model:
 
 - `kept_reader` takes one section and a style, plain English or Spanish, and hands it on.
-- `section_writer` (Claude Haiku 4.5 by default) reads the section with the page's `get_section` action and offers a rewrite with `propose_rewrite`. That action is the guard: a rewrite it refuses never reaches the page, and the section keeps its original words.
-- `condition_checker` (Claude Sonnet 5.5 by default) reads the accepted rewrite beside the original with `get_rewrite` and says, with `record_check`, whether a condition, obligation or "if" changed. Only a rewrite it calls the same is shown. In our test set it caught 47 of 53 changed rules, as marked by an AI reviewer; every mark is in `benchmark/labels.json`.
+- `section_writer` reads the section with the page's `get_section` action and offers a rewrite with `propose_rewrite`. That action is the guard: a rewrite it refuses never reaches the page, and the section keeps its original words.
+- `condition_checker` reads the accepted rewrite beside the original with `get_rewrite` and says, with `record_check`, whether a condition, obligation or "if" changed. Only a rewrite it calls the same is shown. In our test set it caught 47 of 53 changed rules, as marked by an AI reviewer; every mark is in `benchmark/labels.json`.
 
-The page pays for no model calls. A visitor connects their own provider in the AI model sheet (Connect with Otari, Connect with OpenRouter, or a pasted key); the key stays in their browser and the guide's text goes only to the provider they pick. A visitor's own model choice replaces both default models.
+The page pays for no model calls. A visitor connects their own provider in the AI model sheet (Connect with Otari, Connect with OpenRouter, or a pasted key); the key stays in their browser and the guide's text goes only to the provider they pick. A visitor's own model choice replaces the default model.
 
 The page opens on Carer's Allowance eligibility. "Another guide" takes any GOV.UK guide address: the 20 measured guides load from the copies the measurements used (`benchmark/pages.json`), and any other guide is read live from GOV.UK's content API and cut into sections the same way.
 
@@ -94,7 +94,7 @@ Kept also publishes `plain_words` (`plain_words.hocon`), a writer and a checker 
 
 `second/` is Claro, a second site on its own origin: a Medicare.gov page (Avoid late enrollment penalties, a work of the US government) read in Spanish or plain English. Its own network, `second/medicare_reader.hocon`, has one agent that hands each part to Kept's `plain_words` by address. The runtime asks the reader once before contacting Kept, then fetches that exact network and runs it in the reader's tab, on the reader's own provider; Kept never sees the key or the text.
 
-A borrowed network can't call the borrowing page's actions, so Claro's guard isn't an action. Its page code (`site/borrowed.js`) reads what the borrowed checker was shown from the runtime's trace, refuses the part if those weren't Claro's own words or if the writer asked for more than one check, runs the same guard library on the rewrite, and shows it only when the guard and the checker both pass. A refused part keeps Medicare.gov's words, as on Kept. One thing differs: the runtime runs a borrowed network on the calling site's model, so on Claro the writer and the checker both run on Claude Sonnet 5.5, the model Claro names.
+A borrowed network can't call the borrowing page's actions, so Claro's guard isn't an action. Its page code (`site/borrowed.js`) reads what the borrowed checker was shown from the runtime's trace, refuses the part if those weren't Claro's own words or if the writer asked for more than one check, runs the same guard library on the rewrite, and shows it only when the guard and the checker both pass. A refused part keeps Medicare.gov's words, as on Kept. One thing differs: the runtime runs a borrowed network on the calling site's model, so on Claro the writer and the checker run on the model and thinking Claro names. Today that is the same as Kept's: Qwen 3.8 Flash, thinking low.
 
 Claro is built from this repository: `node second/build.mjs origins.json` copies the shared code into `second/dist/`, fills in both sites' addresses from `origins.json` (`{"kept": "https://…", "second": "https://…"}`, kept out of the repository), and writes the page from `benchmark/sections.json`; `npx wrangler deploy --config second/wrangler.jsonc` hosts it. Kept reads the same `origins.json` for the conformance runs.
 
@@ -106,7 +106,7 @@ node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs . --port 8811
 
 It is hosted as a Cloudflare Worker with static assets (`wrangler.jsonc`): `npx wrangler deploy` from the repository root. `_headers` gives the public agent files and the test networks `Access-Control-Allow-Origin: *` and the runtime's sandbox worker its Content-Security-Policy; `.assetsignore` keeps the tests, the Worker's own config and the second site's sources off the site.
 
-Then open http://127.0.0.1:8811/ (any measured page with `?page=pension-credit/what-youll-get`). Rebuild and check the agent files with `build_network.mjs kept.hocon --manifest agent-manifest.json [--check]` from the same folder. `runtime/` is the skill's browser runtime, unchanged; `site/` is the page's own code.
+Then open http://127.0.0.1:8811/ (any measured page with `?page=pension-credit/what-youll-get`). Rebuild and check the agent files with `build_network.mjs kept.hocon --manifest agent-manifest.json [--check]` from the same folder. `runtime/` is the skill's browser runtime, with the edits its own README lists; `site/` is the page's own code.
 
 ## Tests
 

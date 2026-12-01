@@ -90,6 +90,10 @@ Edited files. Each one has a line near its top saying that it was changed:
   also escapes the provider links, the theme's logo address and the log's event names.
 - `discovered-actions.js` fills its copy of a source page's form inside the parsed page,
   not the live page, so nothing in the form loads or runs.
+- `model.js`, `engine.js`, `runner.js`, `llm.js` and `langchain-runner.mjs` (and its
+  bundle in `generated/`) send an agent's `llm_config.reasoning_effort` to the provider as
+  `reasoning_effort`, beside the model it is declared with. A partner network gets this
+  site's front agent's setting along with its model. A model the visitor chose gets none.
 
 Publisher-funded router. nsdeploy's runtime can run without a visitor key only on its
 mock router. Spec §4 ("Default inference") also allows a default router that the

@@ -8,7 +8,8 @@
     ]
   },
   "llm_config": {
-    "model_name": "anthropic/claude-haiku-4.5-latest"
+    "model_name": "alibaba/qwen3.8-flash",
+    "reasoning_effort": "low"
   },
   "max_steps": 6,
   "commondefs": {
@@ -62,9 +63,6 @@
     },
     {
       "name": "condition_checker",
-      "llm_config": {
-        "model_name": "anthropic/claude-sonnet-5.5"
-      },
       "function": {
         "description": "Reads a rewrite the page accepted beside the original and tells the page whether any condition, obligation or 'if' changed. Answers 'same' or 'changed'.",
         "parameters": {

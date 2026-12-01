@@ -1,4 +1,5 @@
 // langchain-runner.mjs — the AgentRunner intrinsic built on LangChain.js ONLY.
+// Changed by agentic-web. See README.md in this folder for what changed.
 //
 // neuro-san-web owns the agent graph and the loop; LangChain.js provides just the
 // model + tool-binding interface (ChatOpenAI.bindTools) and message types. There is
@@ -49,6 +50,7 @@ export async function runAgentLangChain(ctx, agentName, userText, parentSpan, ch
     const prompt = sysParts.join("\n\n") || "You are a helpful agent.";
 
     const model = ctx.modelOverride || spec.llm_config?.model_name || network.config.llm_config?.model_name || ctx.defaultModel;
+    const reasoningEffort = ctx.reasoningEffort ?? spec.llm_config?.reasoning_effort ?? network.config.llm_config?.reasoning_effort ?? "";
     // A real (non-mock) router with no API key: refuse rather than forward the
     // placeholder "demo" to a live provider (which returns a confusing 401, e.g.
     // when a shared/reloaded URL keeps the proxy router but the per-tab key is gone).
@@ -62,6 +64,7 @@ export async function runAgentLangChain(ctx, agentName, userText, parentSpan, ch
       apiKey: ctx.apiKey || "none",
       streaming: true,
       temperature: 0,
+      ...(reasoningEffort ? { modelKwargs: { reasoning_effort: reasoningEffort } } : {}),
       configuration: { baseURL: ctx.routerBaseUrl, dangerouslyAllowBrowser: true },
     });
     const chat = lcTools.length ? llm.bindTools(lcTools) : llm;

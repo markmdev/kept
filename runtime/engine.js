@@ -396,6 +396,7 @@ export class Engine {
       // when the visitor picked none, and within this site's step limit. So a partner
       // network cannot choose how much the visitor pays.
       modelOverride: isTop ? self.modelOverride : (self.modelOverride || self.callerModel()),
+      reasoningEffort: self.modelOverride ? "" : isTop ? null : self.callerReasoning(),
       maxSteps: isTop ? 0 : self.callerMaxSteps(),
     };
     return ctx;
@@ -411,6 +412,11 @@ export class Engine {
   // The model this site's front agent runs on, or "" when none is set.
   callerModel() {
     return normalizeModelName(this.topFrontSpec()?.llm_config?.model_name || "");
+  }
+
+  // How hard this site's front agent's model thinks, or "" when it doesn't say.
+  callerReasoning() {
+    return this.topFrontSpec()?.llm_config?.reasoning_effort || "";
   }
 
   // The step limit of this site's front agent, with the runner's default.

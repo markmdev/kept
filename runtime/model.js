@@ -1,3 +1,4 @@
+// Changed by agentic-web. See README.md in this folder for what changed.
 // Placeholder model name for the mock routers, which ignore the model. Other modules
 // use fallbackModel and isPlaceholderModel instead of this name.
 const MOCK_MODEL_NAME = "mock-1";
@@ -31,6 +32,12 @@ export function fallbackModel(networkModel) {
 // checks exactly what a turn would send.
 export function effectiveModel(override, agentModel, networkModel) {
   return override || agentModel || fallbackModel(networkModel);
+}
+
+// How hard the model thinks, beside the model it was declared with: a visitor's own model
+// gets none, a partner network gets this site's, and otherwise the agent's own llm_config.
+export function effectiveReasoning(override, agentEffort, networkEffort) {
+  return override ?? agentEffort ?? networkEffort ?? "";
 }
 
 // Fail closed before a real (non-mock) router gets an empty model or the mock

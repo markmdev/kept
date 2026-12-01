@@ -7,7 +7,8 @@
     },
 
     "llm_config": {
-        "model_name": "anthropic/claude-sonnet-5.5"
+        "model_name": "alibaba/qwen3.8-flash",
+        "reasoning_effort": "low"
     },
 
     "max_steps": 3,
