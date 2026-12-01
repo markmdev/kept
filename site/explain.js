@@ -1,19 +1,17 @@
 import { counted } from "../guard/facts.js";
 import { FIGURE } from "../guard/limits.js";
+import { words as wordsFor } from "./words.js";
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const UNITS = { d: ["day", "days"], w: ["week", "weeks"], mo: ["month", "months"], y: ["year", "years"], h: ["hour", "hours"], min: ["minute", "minutes"] };
-
-export function figureWords(f) {
+export function figureWords(f, say = wordsFor()) {
   let m;
-  if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f))) return `${Number(m[3])} ${MONTHS[m[2] - 1]} ${m[1]}`;
-  if ((m = /^(\d{4})-(\d{2})$/.exec(f))) return `${MONTHS[m[2] - 1]} ${m[1]}`;
-  if ((m = /^(\d{2})-(\d{2})$/.exec(f))) return `${Number(m[2])} ${MONTHS[m[1] - 1]}`;
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f))) return say.dayMonthYear(Number(m[3]), say.months[m[2] - 1], m[1]);
+  if ((m = /^(\d{4})-(\d{2})$/.exec(f))) return say.monthYear(say.months[m[2] - 1], m[1]);
+  if ((m = /^(\d{2})-(\d{2})$/.exec(f))) return say.dayMonth(Number(m[2]), say.months[m[1] - 1]);
   if ((m = /^(\d{2}):(\d{2})$/.exec(f))) {
     const h = Number(m[1]);
     return `${h % 12 || 12}${m[2] === "00" ? "" : ":" + m[2]}${h < 12 ? "am" : "pm"}`;
   }
-  if ((m = /^(-?[\d.]+)(d|w|mo|y|h|min)$/.exec(f))) return `${m[1]} ${UNITS[m[2]][m[1] === "1" ? 0 : 1]}`;
+  if ((m = /^(-?[\d.]+)(d|w|mo|y|h|min)$/.exec(f))) return `${m[1]} ${say.units[m[2]][m[1] === "1" ? 0 : 1]}`;
   if ((m = /^p(\d+)$/.exec(f))) return `${m[1]}p`;
   return f;
 }
@@ -88,7 +86,8 @@ function bestSentence(text, said) {
   return best ?? "";
 }
 
-export function explain(held, original, rewrite, { publisher, version }) {
+export function explain(held, original, rewrite, { publisher, version, say = wordsFor() }) {
+  const named = (f) => figureWords(f, say);
   if (held.by === "checker") {
     return held.problems.map((p) => ({ original: p.original, rewrite: p.rewrite, lost: p.rewrite ? lostWords(p.original, p.rewrite) : [p.original] }));
   }
@@ -112,7 +111,7 @@ export function explain(held, original, rewrite, { publisher, version }) {
     let m;
     if ((m = /^'([^']+)' beside (.+?) (?:is gone|became '([^']+)'|is kept \d+ of \d+ times)$/.exec(reason))) {
       const w = limitWindow(original, rewrite, m[2]);
-      out.push(w ? { original: w.original, rewrite: w.rewrite, lost: w.limit ? [{ phrase: w.limit, within: w.original }] : lostWords(w.original, w.rewrite) } : { note: `The ${version} lost '${m[1]}' beside ${figureWords(m[2])}.` });
+      out.push(w ? { original: w.original, rewrite: w.rewrite, lost: w.limit ? [{ phrase: w.limit, within: w.original }] : lostWords(w.original, w.rewrite) } : { note: say.lostLimit(version, m[1], named(m[2])) });
     } else if ((m = /^(?:'will (\w+)' or 'must \w+' became 'may \w+'|'([^']+)' is gone) (?:in|from): (.+)$/s.exec(reason))) {
       const said = m[3];
       const was = bestSentence(original, said);
@@ -121,15 +120,15 @@ export function explain(held, original, rewrite, { publisher, version }) {
       for (const f of m[1].split(", ")) {
         const o = figureAt(original, f);
         const r = o && swapFor(o);
-        out.push({ original: o ? window(o, 4, 3) : figureWords(f), rewrite: r ? window(r, 4, 3) : "", note: `The ${version} left out ${figureWords(f)}.`, lost: [o ? o.sentence.slice(o.at, o.end) : figureWords(f)] });
+        out.push({ original: o ? window(o, 4, 3) : named(f), rewrite: r ? window(r, 4, 3) : "", note: say.leftOutFigure(version, named(f)), lost: [o ? o.sentence.slice(o.at, o.end) : named(f)] });
       }
     } else if ((m = /^added by the rewrite: (.+)$/.exec(reason))) {
       const left = m[1].split(", ").filter((g) => !swapped.has(g));
-      if (left.length) out.push({ note: `The ${version} added ${left.map(figureWords).join(", ")}, which ${publisher} doesn't say here.` });
+      if (left.length) out.push({ note: say.addedFigure(version, left.map(named).join(", "), publisher) });
     } else if ((m = /^given fewer times than in the original: (.+)$/.exec(reason))) {
-      out.push({ note: `The ${version} gives ${m[1].split(", ").map(figureWords).join(", ")} fewer times than ${publisher} does.` });
+      out.push({ note: say.fewerTimes(version, m[1].split(", ").map(named).join(", "), publisher) });
     } else if ((m = /^the list of (\d+) under 'both' or 'all'/.exec(reason))) {
-      out.push({ note: `${publisher} lists ${m[1]} things that must all be true. The ${version} split them up, so each could read as enough on its own.` });
+      out.push({ note: say.splitList(publisher, m[1], version) });
     } else {
       out.push({ note: reason });
     }

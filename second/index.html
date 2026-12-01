@@ -1,37 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claro: IRS pages, read your way</title>
-<meta name="description" content="An IRS.gov page that has no Spanish version, read in Spanish or plain English. The writer and the second agent come from another site; this page's own code checks their work, and a part it refuses keeps the IRS's words.">
+<title>Claro: páginas del IRS, a su manera</title>
+<meta name="description" content="Una página de IRS.gov que no tiene versión en español, para leer en español o en inglés sencillo. El redactor y el segundo agente vienen de otro sitio; el propio código de esta página revisa su trabajo, y una parte que rechaza se queda con las palabras del IRS.">
 <link rel="stylesheet" href="site/kept.css">
 <script type="module" src="site/claro.js"></script>
 </head>
 <body class="before">
-<p class="notgov"><b>This is not IRS.gov.</b> <a id="original-link" href="https://www.irs.gov/">Read the original</a></p>
+<p class="notgov"><b>Esto no es IRS.gov.</b> <a id="original-link" href="https://www.irs.gov/">Leer el original</a></p>
 <header class="top">
   <p class="brand">Claro</p>
   <p class="guide" id="guide"></p>
-  <h1 id="title">Loading the page…</h1>
+  <h1 id="title">Cargando la página…</h1>
   <p class="source" id="source"></p>
   <div class="way" id="way"></div>
 </header>
 <main id="parts"></main>
 <footer>
-  <p>IRS.gov’s text is a work of the United States Government and is in the public domain. The IRS publishes this page in English only. This page is not from the US government or the IRS. Its Spanish and plain versions are written by an AI model and can be wrong: before anything that costs you money, read the IRS’s own words.</p>
-  <p>The writer and the second agent come from <a id="kept-link" href="KEPT_ORIGIN/">Kept</a>. <a href="https://github.com/markmdev/kept">Source code</a></p>
+  <p>El texto de IRS.gov es obra del Gobierno de los Estados Unidos y es de dominio público. El IRS publica esta página solo en inglés. Esta página no es del Gobierno de los Estados Unidos ni del IRS. Sus versiones en español y en inglés sencillo las escribe un modelo de IA y pueden tener errores: antes de hacer algo que le cueste dinero, lea las palabras del propio IRS.</p>
+  <p>El redactor y el segundo agente vienen de <a id="kept-link" href="KEPT_ORIGIN/">Kept</a>. <a href="https://github.com/markmdev/kept">Código fuente</a></p>
 </footer>
 <dialog class="sheet" id="agents" aria-labelledby="agents-title">
   <header class="sheet-head">
-    <h2 id="agents-title">AI model</h2>
-    <button class="close" type="button" data-close>Close</button>
+    <h2 id="agents-title">Modelo de IA</h2>
+    <button class="close" type="button" data-close>Cerrar</button>
   </header>
-  <p class="sheet-lead" id="agents-lead">This page rewrites itself with your own AI key. Your key and the page’s text go only to the AI provider you pick, and the key stays in this browser. Kept’s agents run here, in your browser: Kept never sees your key.</p>
+  <p class="sheet-lead" id="agents-lead">Esta página se reescribe con su propia clave de IA. Su clave y el texto de la página van solo al proveedor de IA que elija, y la clave se queda en este navegador. Los agentes de Kept funcionan aquí, en su navegador: Kept nunca ve su clave.</p>
   <div class="consent" id="consent"></div>
   <div class="attacks" id="attacks"></div>
   <div class="recorded" id="recorded"></div>
-  <p id="assistant-status" role="status">Loading the agents…</p>
+  <p id="assistant-status" role="status">Cargando los agentes…</p>
   <div id="agent-app">
     <div data-ns-slot="header"></div>
     <div class="assistant-panels">

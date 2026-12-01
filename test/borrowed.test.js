@@ -273,3 +273,12 @@ test("a rewrite that keeps 59½ shows it marked as the original's figure", () =>
   const same = figuresOf(reading.original(page.sections[0]));
   assert.match(render(S1_SPANISH, { same }), /<span class="f">59½<\/span>/);
 });
+
+test("Claro's Spanish interface has a word for everything Kept's page says", async () => {
+  const { words } = await import("../site/words.js");
+  const missing = (english, spanish, at = "") => Object.entries(english).flatMap(([key, value]) => {
+    if (!(key in spanish)) return [`${at}${key}`];
+    return value && typeof value === "object" && !Array.isArray(value) ? missing(value, spanish[key], `${at}${key}.`) : [];
+  });
+  assert.deepEqual(missing(words("en"), words(page.lang)), []);
+});

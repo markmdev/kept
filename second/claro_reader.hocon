@@ -14,7 +14,7 @@
     "max_steps": 3,
 
     "link_labels": {
-        "KEPT_ORIGIN/plain_words": "Kept’s plain-language agents"
+        "KEPT_ORIGIN/plain_words": "Los agentes de lenguaje sencillo de Kept"
     },
 
     "tools": [

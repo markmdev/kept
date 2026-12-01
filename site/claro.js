@@ -9,6 +9,7 @@ export function claroPage(copy) {
     title: copy.title,
     source: copy.source,
     publisher: copy.publisher,
+    lang: "es",
     copied: copy.copied,
     updated: copy.updated,
     sections: copy.sections.map((s, n) => ({ id: `s${n}`, heading: s.heading, text: s.text })),
@@ -20,12 +21,12 @@ let decided = null;
 function askToBorrow(info) {
   if (decided) return Promise.resolve(decided);
   const sheet = document.querySelector("#agents");
-  document.querySelector("#consent").innerHTML = `<p>This page borrows its writer and second agent from another site:</p>
+  document.querySelector("#consent").innerHTML = `<p>Esta página usa el redactor y el segundo agente de otro sitio:</p>
     <p class="peer">${escape(info.peerLabel)} · ${escape(info.peerOrigin)}</p>
-    <p>They run here, in your browser, on your AI provider. Each part’s text goes to your provider, never to ${escape(info.peerOrigin)}, and this page checks everything they hand back before showing it.</p>
-    <div class="actions"><button type="button" data-borrow="always">Allow</button><button type="button" class="ghost" data-borrow="decline">Not now</button></div>`;
+    <p>Funcionan aquí, en su navegador, con su proveedor de IA. El texto de cada parte va a su proveedor, nunca a ${escape(info.peerOrigin)}, y esta página revisa todo lo que le devuelven antes de mostrarlo.</p>
+    <div class="actions"><button type="button" data-borrow="always">Permitir</button><button type="button" class="ghost" data-borrow="decline">Ahora no</button></div>`;
   sheet.dataset.show = "consent";
-  document.querySelector("#agents-title").textContent = "Use agents from another site?";
+  document.querySelector("#agents-title").textContent = "¿Usar agentes de otro sitio?";
   if (!sheet.open) sheet.showModal();
   return new Promise((resolve) => {
     const done = (decision) => {
@@ -53,22 +54,23 @@ function askAgainAfterNotNow() {
 
 const RECORDED = {
   "qwen-low-es-irs-1-dec": {
-    label: "Live run in Spanish, 1 December",
+    label: "En vivo en español, 1 de diciembre",
     style: "es",
     model: "alibaba/qwen3.8-flash",
     thinking: "low",
-    detail: "Kept’s agents on Qwen 3.8 Flash with low thinking, through Otari, read from a clean browser. Claro’s code and Kept’s second agent passed all five parts; the whole page took 44 seconds.",
+    detail: "Los agentes de Kept con Qwen 3.8 Flash y razonamiento bajo, a través de Otari, en un navegador limpio. El código de Claro y el segundo agente de Kept aprobaron las cinco partes; la página entera tardó 44 segundos.",
     file: "benchmark/live/claro-irs-es-2026-12-01.json",
   },
 };
 
 export const claro = {
   name: "Claro",
+  lang: "es",
   style: "es",
   sectionSeconds: 90,
   keyFigure: "59½",
-  checker: "Kept’s second agent",
-  intro: '<p class="borrowed">The page does not trust the agents that rewrite it. The agents come from another site. The check that accepts or refuses their work is the page’s own.</p>',
+  checker: "el segundo agente de Kept",
+  intro: '<p class="borrowed">La página no confía en los agentes que la reescriben. Los agentes vienen de otro sitio. La revisión que acepta o rechaza su trabajo es de la propia página.</p>',
   attacks: { names: ["dates", "limits"], standIn: (planned) => new BorrowedReplay(planned) },
   guides: false,
   load: () => fetchJson("page.json"),
@@ -77,7 +79,7 @@ export const claro = {
   onEngine: (engine) => { engine.onConsent = askToBorrow; },
   recorded: {
     entries: RECORDED,
-    lead: "A real run of this page, its words and the second agent’s verdicts recorded, fed to the same borrowed agents and this page’s same checks. No key needed, and no model is called.",
+    lead: "Una lectura real de esta página, con sus palabras y los veredictos del segundo agente grabados, pasada por los mismos agentes prestados y las mismas comprobaciones de esta página. No necesita clave y no se usa ningún modelo.",
     available: () => Object.keys(RECORDED).length > 0,
     load: async (name) => new Map((await fetchJson(RECORDED[name].file)).sections.map((s) => [s.id, s])),
     model: (recording) => new BorrowedReplay(recording),
