@@ -93,13 +93,11 @@ function renderWay() {
 
 function keyNote() {
   if (!needsKey(ui.engine)) return `<p class="keynote">Your AI key is connected. The page calls your model and runs its checks in this browser.</p>`;
-  const runs = site.recorded.available(reading.page) ? Object.values(site.recorded.entries) : [];
-  const inStyle = runs.some((r) => r.style === ui.style);
-  const other = runs.find((r) => r.style !== ui.style);
-  const after = inStyle ? "Without one, watch a recorded run: no key, nothing sent."
-    : other ? `Without one, watch a recorded run in ${STYLES[other.style].name}.`
-    : `This ${site.noun ?? "page"} has no recorded run.`;
-  return `<p class="keynote"><b>Reading it live needs your own AI key.</b> ${after}</p>`;
+  const first = firstRecording();
+  if (!first) return `<p class="keynote"><b>Reading this ${site.noun ?? "page"} needs your own AI key.</b> It has no recorded run.</p>`;
+  const style = site.recorded.entries[first].style;
+  const lang = style === ui.style ? "" : ` in ${STYLES[style].name}`;
+  return `<p class="keynote"><b>No AI key? The button plays a recorded run${lang}:</b> real rewrites from our tests, checked now in your browser. Reading it live${lang ? ` in ${STYLES[ui.style].name}` : ""} needs your own key.</p>`;
 }
 
 function proof() {
@@ -150,7 +148,8 @@ function band(section) {
     : `<p class="q note">${escape(item.note)}</p>`;
   const more = rest.length ? `<p class="more">${rest.length === 1 ? "1 more change" : `${rest.length} more changes`}: ${rest.slice(0, 3).map((i) => escape(i.original ? `“${i.original}”` : i.note)).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
   const by = { code: "Refused by the page’s code", checker: "Refused by the second agent", slow: "No answer in time", error: "The AI provider failed", unchecked: "Not checked" }[section.held.by];
-  return `<div class="why"><p class="tag">Original words kept</p><p class="by">${by}</p>${first ? quote(first) : ""}${more}</div>`;
+  const when = ui.recorded ? ` · <b>recorded run</b>, ${escape(site.recorded.entries[ui.recorded].label.replace(/^The /, "the "))}` : "";
+  return `<div class="why"><p class="tag">Original words kept</p><p class="by">${by}${when}</p>${first ? quote(first) : ""}${more}</div>`;
 }
 
 function lostOf(section) {
