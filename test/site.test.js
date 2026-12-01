@@ -230,12 +230,12 @@ test("the results page counts the guard's refusals exactly as the repo's scoring
 test("the results page's reader number follows the scored data: one more real change the checker passes raises it", () => {
   const readerLine = (html) => /<b>([\d.]+) real changes per 100 parts reach the page<\/b>.*?: (\d+ of the \d+) parts in the test set/.exec(html).slice(1);
   const data = scoredData();
-  assert.deepEqual(readerLine(render(measure(data), sections)), ["1.36", "2 of the 147"]);
+  assert.deepEqual(readerLine(render(measure(data), sections, read("benchmark/reading.json"))), ["1.36", "2 of the 147"]);
   const pageCheck = data.checks.find((c) => c.run === PAGE_WRITER && c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured);
   const real = new Set(data.labels.filter((l) => l.real && l.run === PAGE_WRITER).map((l) => l.id));
   const caught = data.verdicts[pageCheck.file].find((v) => real.has(v.id) && v.verdict === "changed" && guardPasses(data, v.id));
   data.verdicts[pageCheck.file] = data.verdicts[pageCheck.file].map((v) => (v === caught ? { ...v, verdict: "same" } : v));
-  assert.deepEqual(readerLine(render(measure(data), sections)), ["2.04", "3 of the 147"]);
+  assert.deepEqual(readerLine(render(measure(data), sections, read("benchmark/reading.json"))), ["2.04", "3 of the 147"]);
 });
 
 function guardPasses(data, id) {
