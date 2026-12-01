@@ -253,11 +253,20 @@ async function bootAgents() {
   }
 }
 
+function nextHeld() {
+  const held = [...document.querySelectorAll("#parts .part.held")];
+  const ahead = held.find((el) => el.getBoundingClientRect().top > 90) ?? held[0];
+  ahead?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
 function wire() {
   document.addEventListener("click", (event) => {
     const target = event.target.closest("button, a");
     if (!target) return;
-    if (target.id === "go") go();
+    if (target.classList.contains("next")) {
+      event.preventDefault();
+      nextHeld();
+    } else if (target.id === "go") go();
     else if (target.id === "back") back();
     else if (target.dataset.style && !target.disabled) { ui.style = target.dataset.style; renderWay(); }
     else if (target.dataset.open) openSheet(target.dataset.open);
