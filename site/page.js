@@ -22,6 +22,7 @@ export const fetchJson = async (path) => {
 
 const longDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 const publisher = () => reading.page.publisher;
+const refusedOnly = () => [...reading.sections.values()].every((s) => s.state !== "held" || s.held.by === "code" || s.held.by === "checker");
 const versionOf = (style) => `${STYLES[style].name} version`;
 
 function titleParts(title) {
@@ -75,7 +76,7 @@ function renderWay() {
       ? `<p class="sum"><b>The stand-in writer changed ${c.plain + c.held === 1 ? "1 part" : `${c.plain + c.held} parts`}.</b> <b class="k">${refusedAll}</b></p>`
       : null;
     html = `<div class="controls">${langSwitch(true)}<button type="button" class="ghost" id="back">Back to the original</button></div>
-      ${recorded}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because a check refused the rewrite.` : ""}</p>`}
+      ${recorded}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because ${refusedOnly() ? "a check refused the rewrite" : "no check passed the rewrite"}.` : ""}</p>`}
       <ul class="key"><li><span class="f">${escape(site.keyFigure)}</span> Same as the original</li><li><mark>at least</mark> Words the rewrite lost</li></ul>
       <p class="caught">${site.caught} Before anything that costs you money, tap Compare.</p>`;
   }
