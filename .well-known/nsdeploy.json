@@ -9,6 +9,15 @@
         "kept_reader"
       ],
       "url": "kept"
+    },
+    {
+      "network": "plain_words",
+      "front_man": "plain_writer",
+      "aliases": [
+        "plain_words",
+        "plain_writer"
+      ],
+      "url": "plain_words"
     }
   ],
   "imports": [],

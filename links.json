@@ -1,6 +1,7 @@
 {
   "version": 1,
   "networks": {
-    "kept": {}
+    "kept": {},
+    "plain_words": {}
   }
 }

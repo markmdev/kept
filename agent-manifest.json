@@ -14,6 +14,18 @@
         "Section s3. Style: Spanish.",
         "Section s9. Style: plain English."
       ]
+    },
+    {
+      "name": "plain_words",
+      "front_man": "plain_writer",
+      "hocon": "./plain_words.network.json",
+      "description": "Rewrites one section that another site sends in plain English or Spanish, and has a second agent check it. It reads no page and calls no page action: the calling site checks the work with its own code before showing it.",
+      "tags": [
+        "borrowable"
+      ],
+      "sample_queries": [
+        "Section s1. Style: Spanish. The first line is its heading.\n<original>\nPart B late enrollment penalty\nYou’ll pay an extra 10% for each year you could have signed up for Part B, but didn’t.\n</original>"
+      ]
     }
   ],
   "llm_router": {
@@ -48,6 +60,15 @@
           "kept_reader"
         ],
         "url": "kept"
+      },
+      {
+        "network": "plain_words",
+        "front_man": "plain_writer",
+        "aliases": [
+          "plain_words",
+          "plain_writer"
+        ],
+        "url": "plain_words"
       }
     ],
     "imports": [],
