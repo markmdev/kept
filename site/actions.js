@@ -9,8 +9,8 @@ export function watchCallers(trace) {
   traces.add(trace);
 }
 
-// WHY: the runtime offers every website_* tool to every agent and doesn't tell an action who called it;
-// the running tool span's parent in the trace is the calling agent's span.
+// WHY: the runtime offers every website_* tool to every agent and doesn't tell an action who called it; the running
+// tool span's parent is the calling agent's span, and that span's parent is the call that gave the agent its request.
 function callersOf(action, sectionId) {
   const wanted = String(sectionId ?? "").trim().toLowerCase();
   const out = [];
@@ -18,7 +18,8 @@ function callersOf(action, sectionId) {
     for (const span of trace.spans.values()) {
       if (span.kind !== "tool" || span.status !== "running" || span.tool !== `website_${action}`) continue;
       if (String(span.args?.id ?? "").trim().toLowerCase() !== wanted) continue;
-      out.push(trace.spans.get(span.parent)?.agent ?? null);
+      const caller = trace.spans.get(span.parent);
+      out.push({ agent: caller?.agent ?? null, call: caller?.parent ?? null });
     }
   }
   return out;
@@ -26,8 +27,11 @@ function callersOf(action, sectionId) {
 
 function onlyBy(agent, action, args, run, refusal) {
   const callers = callersOf(action, args.id);
-  if (callers.length && callers.every((caller) => caller === agent)) return run();
-  if (refusal) reading.hold(args.id, refusal(callers));
+  if (callers.length && callers.every((caller) => caller.agent === agent)) {
+    const [call, ...others] = new Set(callers.map((caller) => caller.call));
+    return run(others.length ? null : call);
+  }
+  if (refusal) reading.hold(args.id, refusal(callers.map((caller) => caller.agent)));
   return { ok: false, reason: `Only ${agent} may call website_${action}.` };
 }
 
@@ -62,6 +66,6 @@ export function registerActions(actions) {
       required: ["id", "verdict", "problems"],
       additionalProperties: false,
     },
-    execute: (args) => onlyBy(CHECKER, "record_check", args, () => reading.recordCheck(args.id, args.verdict, args.problems), notChecker),
+    execute: (args) => onlyBy(CHECKER, "record_check", args, (call) => reading.recordCheck(args.id, args.verdict, args.problems, call), notChecker),
   });
 }

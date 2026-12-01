@@ -380,7 +380,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
   }
 
   if (entry.kind === "agent") {
-    const call = ctx.composition?.onAgentCall?.({ origin: ctx.baseOrigin, network: ctx.network.name, agent: entry.ref, args }) ?? {};
+    const call = ctx.composition?.onAgentCall?.({ origin: ctx.baseOrigin, network: ctx.network.name, agent: entry.ref, args, span: parentSpan }) ?? {};
     if (call.answer !== undefined) return call.answer;
     const result = await runAgent(ctx, entry.ref, call.request ?? argsToText(args), parentSpan, chain);
     call.answered?.(result.text);
@@ -439,7 +439,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
 
   if (entry.kind === "remote") {
     const parsed = parseExternalAgent(entry.url, ctx.baseOrigin);
-    const call = ctx.composition?.onAgentCall?.({ origin: parsed.origin, network: parsed.agentName, agent: parsed.agentName, args }) ?? {};
+    const call = ctx.composition?.onAgentCall?.({ origin: parsed.origin, network: parsed.agentName, agent: parsed.agentName, args, span: parentSpan }) ?? {};
     if (call.answer !== undefined) return call.answer;
     const requestText = call.request ?? argsToText(args);
     const host = hostOfUrl(entry.url);
