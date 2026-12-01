@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "claro_reader",
+      "front_man": "page_reader",
+      "aliases": [
+        "claro_reader",
+        "page_reader"
+      ],
+      "url": "claro_reader"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

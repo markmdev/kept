@@ -1,0 +1,51 @@
+{
+ "page": "retirement-plans/simple-ira-withdrawal-and-transfer-rules",
+ "style": "es",
+ "model": "alibaba/qwen3.8-flash",
+ "thinking": "low",
+ "through": "Otari",
+ "recorded": "2026-12-01",
+ "note": "One live run of Claro in Spanish, read from a clean browser with an Otari key. Each part's writeSeconds is from the tap to the moment the borrowed writer handed its rewrite to the page's code; checkSeconds is from then to the second agent's verdict. The page's code and the second agent passed all five parts; the whole page took 43.5 seconds.",
+ "sections": [
+  {
+   "id": "s0",
+   "text": "Por lo general, debe pagar impuesto sobre el ingreso por cualquier cantidad que retire de su SIMPLE IRA. También puede tener que pagar un impuesto adicional del 10 % o del 25 % sobre la cantidad que retire, a menos que tenga al menos 59½ años de edad o califique para otra excepción.",
+   "writeSeconds": 8,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 3.1
+  },
+  {
+   "id": "s1",
+   "text": "- 10% tax\n  Debe pagar un additional tax del 10% sobre el monto gravable que retire de su SIMPLE IRA si tiene menos de 59½ años cuando retira el dinero, a menos que califique para otra excepción a este impuesto. En algunos casos, este impuesto aumenta a 25%.\n- 25% tax\n  El monto del additional tax que debe pagar aumenta de 10% a 25% si realiza el retiro dentro de 2 años a partir de cuando participó por primera vez en el plan SIMPLE IRA de su empleador.",
+   "writeSeconds": 13.6,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 3.8
+  },
+  {
+   "id": "s2",
+   "text": "No tiene que pagar impuestos adicionales si tiene 59½ años o más cuando retira el dinero de su SIMPLE IRA. Tampoco tiene que pagar impuestos adicionales si, por ejemplo:\n\n- Su retiro no es mayor de:\n  - Sus gastos médicos no reembolsados que excedan el 10% de su renta bruta ajustada (7.5% si su cónyuge tiene 65 años o más),\n  - Su costo del seguro médico mientras está desempleado,\n  - Sus gastos educativos superiores calificados, o\n  - La cantidad para comprar, construir o reconstruir una primera vivienda\n- Su retiro es en forma de una anualidad\n- Su retiro es un qualified reservist distribution\n- Está incapacitado\n- Es el beneficiario de un propietario fallecido del SIMPLE IRA\n- El retiro es resultado de un embargo del IRS",
+   "writeSeconds": 21,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 6.5
+  },
+  {
+   "id": "s3",
+   "text": "Puede que pueda transferir dinero mediante un rollover libre de impuestos desde su SIMPLE IRA a otro IRA (excepto un Roth IRA) o a un plan de retiro patrocinado por el empleador (como un 401(k), 403(b) o un plan 457(b) gubernamental). Sin embargo, durante el período de 2 años que comienza cuando participa por primera vez en el plan SIMPLE IRA de su empleador, solo puede transferir dinero a otro SIMPLE IRA. De lo contrario, se considera que retiró el monto transferido y deberá:\n\n- incluir el monto en su ingreso bruto, y\n- pagar un impuesto adicional del 25% sobre este monto, a menos que tenga al menos 59½ años en el momento de la transferencia o califique para otra excepción (vea arriba) al impuesto adicional.\n\nDespués del período de 2 años, puede hacer rollovers libres de impuestos desde un SIMPLE IRA a otros tipos de IRAs que no sean Roth IRAs, o a un plan de retiro patrocinado por el empleador. También puede transferir dinero a un Roth IRA después del período de 2 años, pero debe incluir en su ingreso cualquier dinero no gravado que transfiera.",
+   "writeSeconds": 12.5,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 30.7
+  },
+  {
+   "id": "s4",
+   "text": "## Transferencias a SIMPLE IRA\n\nAntes, un SIMPLE IRA solo podía aceptar transferencias de otro plan de SIMPLE IRA. Una nueva ley de 2015 ahora permite que un SIMPLE IRA también acepte transferencias de IRA tradicionales y SEP IRA, así como de planes de jubilación patrocinados por el empleador, como un plan 401(k), 403(b) o 457(b). Sin embargo, se aplican las siguientes restricciones:\n\n- Un SIMPLE IRA no puede aceptar traspasos (rollovers) de Roth IRA ni de cuentas Roth designadas de planes patrocinados por el empleador.\n- Este cambio se aplica solo a los traspasos (rollovers) hechos después del período de dos años que comienza en la fecha en que el participante participó por primera vez en el plan de SIMPLE IRA de su empleador.\n- La nueva ley solo se aplica a las transferencias a SIMPLE IRA hechas después del 18 de diciembre de 2015, la fecha de promulgación.\n- La limitación de una vez por año que se aplica a los traspasos (rollovers) de IRA a IRA también se aplica a los traspasos (rollovers) de un IRA tradicional, SIMPLE IRA o SEP IRA a un SIMPLE IRA.",
+   "writeSeconds": 5.5,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 7.8
+  }
+ ]
+}

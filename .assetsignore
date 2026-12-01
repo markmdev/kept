@@ -1,0 +1,9 @@
+.git
+.wrangler
+node_modules
+test
+wrangler.jsonc
+.assetsignore
+.gitattributes
+second
+origins.local.json

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claro: páginas del IRS, a su manera</title>
+<meta name="description" content="Una página de IRS.gov que no tiene versión en español, para leer en español o en inglés sencillo. El redactor y el segundo agente vienen de otro sitio; el propio código de esta página revisa su trabajo, y una parte que rechaza se queda con las palabras del IRS.">
+<link rel="stylesheet" href="site/kept.css">
+<script type="module" src="site/claro.js"></script>
+</head>
+<body class="before">
+<p class="notgov"><b>Esto no es IRS.gov.</b> <a id="original-link" href="https://www.irs.gov/">Leer el original</a></p>
+<header class="top">
+  <p class="brand">Claro</p>
+  <p class="guide" id="guide"></p>
+  <h1 id="title">Cargando la página…</h1>
+  <p class="source" id="source"></p>
+  <div class="way" id="way"></div>
+</header>
+<main id="parts"></main>
+<footer>
+  <p>El texto de IRS.gov es obra del Gobierno de los Estados Unidos y es de dominio público. El IRS publica esta página solo en inglés. Esta página no es del Gobierno de los Estados Unidos ni del IRS. Sus versiones en español y en inglés sencillo las escribe un modelo de IA y pueden tener errores: antes de hacer algo que le cueste dinero, lea las palabras del propio IRS.</p>
+  <p>El redactor y el segundo agente vienen de <a id="kept-link" href="KEPT_ORIGIN/">Kept</a>. <a href="https://github.com/markmdev/kept">Código fuente</a></p>
+</footer>
+<dialog class="sheet" id="agents" aria-labelledby="agents-title">
+  <header class="sheet-head">
+    <h2 id="agents-title">Modelo de IA</h2>
+    <button class="close" type="button" data-close>Cerrar</button>
+  </header>
+  <p class="sheet-lead" id="agents-lead">Esta página se reescribe con su propia clave de IA. Su clave y el texto de la página van solo al proveedor de IA que elija, y la clave se queda en este navegador. Los agentes de Kept funcionan aquí, en su navegador: Kept nunca ve su clave.</p>
+  <div class="consent" id="consent"></div>
+  <div class="attacks" id="attacks"></div>
+  <div class="recorded" id="recorded"></div>
+  <p id="assistant-status" role="status">Cargando los agentes…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</dialog>
+</body>
+</html>

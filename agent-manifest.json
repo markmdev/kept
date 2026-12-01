@@ -1,0 +1,94 @@
+{
+  "brand": "Kept",
+  "networks": [
+    {
+      "name": "kept",
+      "front_man": "section_writer",
+      "hocon": "./kept.network.json",
+      "description": "Rewrites an official guide in plain English or Spanish, one section at a time. A section stays in its original words when a check refuses the rewrite.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Section s2. Style: plain English. The first line is its heading.\n<original>\nThe type of care you provide\nYou need to spend at least 35 hours a week caring for someone.\n</original>",
+        "Section s0. Style: Spanish.\n<original>\nYou could get Carer’s Allowance if all of the following apply.\n</original>"
+      ]
+    },
+    {
+      "name": "plain_words",
+      "front_man": "plain_writer",
+      "hocon": "./plain_words.network.json",
+      "description": "Rewrites one section that another site sends in plain English or Spanish, and has a second agent check it. It reads no page and calls no page action: the calling site checks the work with its own code before showing it.",
+      "tags": [
+        "borrowable"
+      ],
+      "sample_queries": [
+        "Section s1. Style: Spanish. The first line is its heading.\n<original>\nPart B late enrollment penalty\nYou’ll pay an extra 10% for each year you could have signed up for Part B, but didn’t.\n</original>"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kept",
+    "front_man": "section_writer",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#15161b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kept",
+        "front_man": "section_writer",
+        "aliases": [
+          "kept",
+          "section_writer"
+        ],
+        "url": "kept"
+      },
+      {
+        "network": "plain_words",
+        "front_man": "plain_writer",
+        "aliases": [
+          "plain_words",
+          "plain_writer"
+        ],
+        "url": "plain_words"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site/actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "record_check"
+    ]
+  }
+}

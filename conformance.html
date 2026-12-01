@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conformance · Kept</title>
+<meta name="description" content="The seven interoperability checks of the agentic web specification, and which of them this site shows today, live in your browser.">
+<link rel="stylesheet" href="site/doc.css">
+<script type="module" src="site/conformance.js"></script>
+</head>
+<body>
+<nav class="site" aria-label="Kept"><a class="brand" href="./">Kept</a><a href="./">Read a guide</a><a href="results.html">Results</a><a href="conformance.html" aria-current="page">Conformance</a></nav>
+<main class="doc">
+  <p class="eyebrow">Conformance</p>
+  <h1>Seven checks, run in your browser.</h1>
+  <p class="lead">The agentic web specification (MVP Profile 0.2, section 6) calls a site interoperable when it can show seven things. Each one runs here, on the same runtime as the guide page. Check 2 calls the site’s default model with your own key; the others use an in-browser stand-in model, so no AI provider is called. Checks 4 to 6 load networks from a second site, Claro, on its own origin.</p>
+  <p class="note"><b>Both versions checked.</b> The rules cite version 0.2 of the specification (6 November). The sponsor has since published 0.3 (18 November), which fixes two links and two typos. The seven checks and the inference rules are the same word for word in both, and this site was checked against each.</p>
+  <p class="note">The sponsor’s validation script isn’t published yet: its repository says it will be before the deadline. Until then, the agent files pass the sponsor’s own build check (<code>build_network.mjs --check</code>) and its cross-site check (<code>check_partner.mjs</code>), run on the live sites on 1 December.</p>
+  <ol class="checks" id="checks"></ol>
+</main>
+<footer><p><a href="https://github.com/markmdev/kept">Source code</a> · The test networks behind each run are in <a href="https://github.com/markmdev/kept/tree/main/test-networks">test-networks/</a> and <a href="https://github.com/markmdev/kept/tree/main/second/test-networks">second/test-networks/</a>.</p></footer>
+</body>
+</html>

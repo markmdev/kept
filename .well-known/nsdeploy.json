@@ -1,0 +1,27 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kept",
+      "front_man": "section_writer",
+      "aliases": [
+        "kept",
+        "section_writer"
+      ],
+      "url": "kept"
+    },
+    {
+      "network": "plain_words",
+      "front_man": "plain_writer",
+      "aliases": [
+        "plain_words",
+        "plain_writer"
+      ],
+      "url": "plain_words"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

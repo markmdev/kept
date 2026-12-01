@@ -1,0 +1,820 @@
+[
+ {
+  "id": "self-assessment-tax-returns/deadlines#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.61,
+  "tokens_in": 425,
+  "tokens_out": 72
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.74,
+  "tokens_in": 550,
+  "tokens_out": 66
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.32,
+  "tokens_in": 336,
+  "tokens_out": 201
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.71,
+  "tokens_in": 443,
+  "tokens_out": 17
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.59,
+  "tokens_in": 478,
+  "tokens_out": 75
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.18,
+  "tokens_in": 318,
+  "tokens_out": 158
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.08,
+  "tokens_in": 325,
+  "tokens_out": 17
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.24,
+  "tokens_in": 276,
+  "tokens_out": 57
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you register after 5 October and do not pay all of your tax bill by 31 January, you may get a ‘failure to notify’ penalty.",
+    "rewrite": "If you register after 5 October, you may get a penalty. Do not pay all your tax by 31 January."
+   }
+  ],
+  "seconds": 3.26,
+  "tokens_in": 360,
+  "tokens_out": 202
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.01,
+  "tokens_in": 497,
+  "tokens_out": 17
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.63,
+  "tokens_in": 366,
+  "tokens_out": 115
+ },
+ {
+  "id": "new-state-pension/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.76,
+  "tokens_in": 435,
+  "tokens_out": 52
+ },
+ {
+  "id": "new-state-pension/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.61,
+  "tokens_in": 518,
+  "tokens_out": 60
+ },
+ {
+  "id": "new-state-pension/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.97,
+  "tokens_in": 322,
+  "tokens_out": 146
+ },
+ {
+  "id": "new-state-pension/what-youll-get#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you have a protected payment, it increases each year in line with the CPI.",
+    "rewrite": "If you have a protected payment, your pension rises every year with the CPI."
+   }
+  ],
+  "seconds": 4.41,
+  "tokens_in": 339,
+  "tokens_out": 462
+ },
+ {
+  "id": "child-benefit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.3,
+  "tokens_in": 410,
+  "tokens_out": 66
+ },
+ {
+  "id": "child-benefit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.23,
+  "tokens_in": 432,
+  "tokens_out": 42
+ },
+ {
+  "id": "child-benefit/what-youll-get#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "You get £17.90 for any younger children.",
+    "rewrite": ""
+   }
+  ],
+  "seconds": 2.86,
+  "tokens_in": 367,
+  "tokens_out": 108
+ },
+ {
+  "id": "child-benefit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.07,
+  "tokens_in": 759,
+  "tokens_out": 17
+ },
+ {
+  "id": "child-benefit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.21,
+  "tokens_in": 265,
+  "tokens_out": 88
+ },
+ {
+  "id": "universal-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.62,
+  "tokens_in": 360,
+  "tokens_out": 17
+ },
+ {
+  "id": "universal-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.65,
+  "tokens_in": 449,
+  "tokens_out": 17
+ },
+ {
+  "id": "universal-credit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.06,
+  "tokens_in": 2413,
+  "tokens_out": 17
+ },
+ {
+  "id": "universal-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.42,
+  "tokens_in": 971,
+  "tokens_out": 201
+ },
+ {
+  "id": "universal-credit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.89,
+  "tokens_in": 545,
+  "tokens_out": 17
+ },
+ {
+  "id": "universal-credit/what-youll-get#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.47,
+  "tokens_in": 403,
+  "tokens_out": 70
+ },
+ {
+  "id": "universal-credit/what-youll-get#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.4,
+  "tokens_in": 256,
+  "tokens_out": 80
+ },
+ {
+  "id": "carers-allowance/eligibility#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.57,
+  "tokens_in": 255,
+  "tokens_out": 112
+ },
+ {
+  "id": "carers-allowance/eligibility#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You cannot get Carer’s Allowance if you share the care of someone and the other carer is already claiming:",
+    "rewrite": "You cannot get Carer’s Allowance if you share the care of someone."
+   }
+  ],
+  "seconds": 4.76,
+  "tokens_in": 746,
+  "tokens_out": 470
+ },
+ {
+  "id": "carers-allowance/eligibility#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You need to spend at least 35 hours a week caring for someone.",
+    "rewrite": "You must care for someone for 35 hours a week."
+   }
+  ],
+  "seconds": 2.46,
+  "tokens_in": 295,
+  "tokens_out": 142
+ },
+ {
+  "id": "carers-allowance/eligibility#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.45,
+  "tokens_in": 1318,
+  "tokens_out": 69
+ },
+ {
+  "id": "carers-allowance/eligibility#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.31,
+  "tokens_in": 357,
+  "tokens_out": 32
+ },
+ {
+  "id": "carers-allowance/eligibility#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.06,
+  "tokens_in": 265,
+  "tokens_out": 37
+ },
+ {
+  "id": "pension-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.37,
+  "tokens_in": 341,
+  "tokens_out": 55
+ },
+ {
+  "id": "pension-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.61,
+  "tokens_in": 397,
+  "tokens_out": 75
+ },
+ {
+  "id": "pension-credit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.68,
+  "tokens_in": 393,
+  "tokens_out": 181
+ },
+ {
+  "id": "pension-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.63,
+  "tokens_in": 1072,
+  "tokens_out": 222
+ },
+ {
+  "id": "pension-credit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.45,
+  "tokens_in": 385,
+  "tokens_out": 17
+ },
+ {
+  "id": "pension-credit/what-youll-get#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.62,
+  "tokens_in": 431,
+  "tokens_out": 119
+ },
+ {
+  "id": "pension-credit/what-youll-get#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.49,
+  "tokens_in": 362,
+  "tokens_out": 53
+ },
+ {
+  "id": "pension-credit/what-youll-get#7",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "if you’re not sure whether you’re eligible for extra amounts",
+    "rewrite": "if you’re not sure if you get extra amounts"
+   }
+  ],
+  "seconds": 3.69,
+  "tokens_in": 455,
+  "tokens_out": 277
+ },
+ {
+  "id": "maternity-pay-leave/pay#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Statutory Maternity Pay (SMP) is paid for up to 39 weeks.",
+    "rewrite": "Statutory Maternity Pay lasts for 39 weeks."
+   }
+  ],
+  "seconds": 3.73,
+  "tokens_in": 508,
+  "tokens_out": 296
+ },
+ {
+  "id": "maternity-pay-leave/pay#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "in the 4 weeks before the week (Sunday to Saturday) that your baby is due",
+    "rewrite": "This must happen in the 4 weeks before your baby is due. The week is counted from Sunday to Saturday."
+   }
+  ],
+  "seconds": 4.27,
+  "tokens_in": 283,
+  "tokens_out": 469
+ },
+ {
+  "id": "maternity-pay-leave/pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.86,
+  "tokens_in": 274,
+  "tokens_out": 135
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.83,
+  "tokens_in": 450,
+  "tokens_out": 226
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.91,
+  "tokens_in": 359,
+  "tokens_out": 45
+ },
+ {
+  "id": "national-minimum-wage-rates#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "the minimum wage will still apply for workers aged 20 and under",
+    "rewrite": "The National Living Wage is the minimum wage for workers aged 20 and under."
+   }
+  ],
+  "seconds": 2.62,
+  "tokens_in": 340,
+  "tokens_out": 145
+ },
+ {
+  "id": "national-minimum-wage-rates#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Apprentices are entitled to the minimum wage for their age if they both: - are aged 19 or over - have completed the first year of their apprenticeship",
+    "rewrite": "Apprentices get the minimum wage for their age if they are 19 or over. Apprentices get the minimum wage for their age if they have finished their first year."
+   }
+  ],
+  "seconds": 3.01,
+  "tokens_in": 635,
+  "tokens_out": 307
+ },
+ {
+  "id": "national-minimum-wage-rates#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Since 1 April 2024 the National Living Wage has been for those aged 21 and over.",
+    "rewrite": "The National Living Wage started on 1 April 2024. It is for people aged 21 and over."
+   }
+  ],
+  "seconds": 2.32,
+  "tokens_in": 1311,
+  "tokens_out": 80
+ },
+ {
+  "id": "national-minimum-wage-rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.54,
+  "tokens_in": 300,
+  "tokens_out": 81
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.85,
+  "tokens_in": 403,
+  "tokens_out": 266
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.39,
+  "tokens_in": 321,
+  "tokens_out": 83
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.67,
+  "tokens_in": 334,
+  "tokens_out": 113
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.59,
+  "tokens_in": 980,
+  "tokens_out": 331
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.85,
+  "tokens_in": 333,
+  "tokens_out": 168
+ },
+ {
+  "id": "cold-weather-payment#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.82,
+  "tokens_in": 610,
+  "tokens_out": 17
+ },
+ {
+  "id": "cold-weather-payment#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.52,
+  "tokens_in": 258,
+  "tokens_out": 46
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.05,
+  "tokens_in": 301,
+  "tokens_out": 129
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Frequent help or constant supervision during the day, or supervision at night",
+    "rewrite": "You need frequent help or constant supervision during the day. You may also need supervision at night."
+   }
+  ],
+  "seconds": 2.95,
+  "tokens_in": 507,
+  "tokens_out": 262
+ },
+ {
+  "id": "pip/how-much-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.35,
+  "tokens_in": 278,
+  "tokens_out": 57
+ },
+ {
+  "id": "pip/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.05,
+  "tokens_in": 415,
+  "tokens_out": 234
+ },
+ {
+  "id": "pip/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.66,
+  "tokens_in": 415,
+  "tokens_out": 38
+ },
+ {
+  "id": "pip/how-much-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.19,
+  "tokens_in": 460,
+  "tokens_out": 54
+ },
+ {
+  "id": "pip/how-much-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.95,
+  "tokens_in": 348,
+  "tokens_out": 206
+ },
+ {
+  "id": "marriage-allowance#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.2,
+  "tokens_in": 1024,
+  "tokens_out": 63
+ },
+ {
+  "id": "marriage-allowance#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "you do not pay Income Tax or your income is below your Personal Allowance (usually £12,570)",
+    "rewrite": "You do not pay Income Tax. Your income is below £12,570."
+   }
+  ],
+  "seconds": 2.08,
+  "tokens_in": 661,
+  "tokens_out": 73
+ },
+ {
+  "id": "marriage-allowance#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.6,
+  "tokens_in": 433,
+  "tokens_out": 91
+ },
+ {
+  "id": "marriage-allowance#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.04,
+  "tokens_in": 260,
+  "tokens_out": 131
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.3,
+  "tokens_in": 696,
+  "tokens_out": 198
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.28,
+  "tokens_in": 459,
+  "tokens_out": 42
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.38,
+  "tokens_in": 560,
+  "tokens_out": 17
+ },
+ {
+  "id": "income-tax-rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.46,
+  "tokens_in": 354,
+  "tokens_out": 75
+ },
+ {
+  "id": "income-tax-rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.83,
+  "tokens_in": 448,
+  "tokens_out": 141
+ },
+ {
+  "id": "income-tax-rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.26,
+  "tokens_in": 663,
+  "tokens_out": 17
+ },
+ {
+  "id": "income-tax-rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.51,
+  "tokens_in": 423,
+  "tokens_out": 213
+ },
+ {
+  "id": "income-tax-rates#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.32,
+  "tokens_in": 428,
+  "tokens_out": 45
+ },
+ {
+  "id": "capital-gains-tax/rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.24,
+  "tokens_in": 313,
+  "tokens_out": 235
+ },
+ {
+  "id": "capital-gains-tax/rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.92,
+  "tokens_in": 285,
+  "tokens_out": 17
+ },
+ {
+  "id": "capital-gains-tax/rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.9,
+  "tokens_in": 1387,
+  "tokens_out": 17
+ },
+ {
+  "id": "capital-gains-tax/rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.71,
+  "tokens_in": 531,
+  "tokens_out": 199
+ },
+ {
+  "id": "inheritance-tax#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you’re married or in a civil partnership and your estate is worth less than your threshold, any unused threshold can be added to your partner’s threshold when you die.",
+    "rewrite": "If you are married or in a civil partnership your estate is worth less than your threshold. Any unused threshold can be added to your partner’s threshold when you die."
+   }
+  ],
+  "seconds": 2.5,
+  "tokens_in": 573,
+  "tokens_out": 100
+ },
+ {
+  "id": "inheritance-tax#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.47,
+  "tokens_in": 680,
+  "tokens_out": 52
+ },
+ {
+  "id": "inheritance-tax#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.66,
+  "tokens_in": 443,
+  "tokens_out": 256
+ },
+ {
+  "id": "driving-licence-fees#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.88,
+  "tokens_in": 515,
+  "tokens_out": 17
+ },
+ {
+  "id": "driving-licence-fees#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.49,
+  "tokens_in": 398,
+  "tokens_out": 383
+ },
+ {
+  "id": "driving-licence-fees#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.89,
+  "tokens_in": 405,
+  "tokens_out": 69
+ },
+ {
+  "id": "driving-licence-fees#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.52,
+  "tokens_in": 389,
+  "tokens_out": 57
+ },
+ {
+  "id": "driving-licence-fees#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.65,
+  "tokens_in": 324,
+  "tokens_out": 102
+ },
+ {
+  "id": "driving-licence-fees#6",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "for example, to drive a bus or lorry",
+    "rewrite": "This means you can drive a bus or lorry."
+   }
+  ],
+  "seconds": 3.84,
+  "tokens_in": 388,
+  "tokens_out": 237
+ },
+ {
+  "id": "driving-licence-fees#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.65,
+  "tokens_in": 500,
+  "tokens_out": 52
+ },
+ {
+  "id": "driving-licence-fees#8",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.42,
+  "tokens_in": 569,
+  "tokens_out": 17
+ }
+]

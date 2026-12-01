@@ -1,0 +1,44 @@
+{
+    "metadata": {
+        "description": "Reads one part of an IRS.gov page in Spanish or plain English, with a writer and a second agent borrowed from Kept. This page's own code checks every rewrite they hand back before anything is shown.",
+        "sample_queries": [
+            "Section s1. Style: Spanish."
+        ]
+    },
+
+    "llm_config": {
+        "model_name": "alibaba/qwen3.8-flash",
+        "reasoning_effort": "low"
+    },
+
+    "max_steps": 3,
+
+    "link_labels": {
+        "KEPT_ORIGIN/plain_words": "Los agentes de lenguaje sencillo de Kept"
+    },
+
+    "tools": [
+        {
+            "name": "page_reader",
+            "function": {
+                "description": "Has Kept's borrowed writer and second agent rewrite one part of this page. Answers with the second agent's verdict; the page's own code decides what to show.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {
+                            "type": "string",
+                            "description": "The line 'Section <id>. Style: <plain English or Spanish>.'"
+                        }
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You hand one part of this page to plain_words, another site's writer and checker. You never write or judge text yourself.
+1. Call plain_words once. Its request is the line you were given, as it is. This page's code adds the part's words.
+2. Reply with plain_words' answer exactly as it came back.
+""",
+            "tools": ["KEPT_ORIGIN/plain_words"]
+        }
+    ]
+}
