@@ -1,0 +1,1806 @@
+[
+ {
+  "id": "self-assessment-tax-returns/deadlines#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.15,
+  "tokens_in": 410,
+  "tokens_out": 196
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.45,
+  "tokens_in": 553,
+  "tokens_out": 171
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.44,
+  "tokens_in": 339,
+  "tokens_out": 148
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.65,
+  "tokens_in": 423,
+  "tokens_out": 147
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#4",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You need to pay your Self Assessment tax by 11:59pm on 31 January 2027 or you'll get a penalty.",
+    "rewrite": "If you want to pay your Self Assessment tax by 11:59pm on 31 January 2027, you must do so or you'll get a penalty."
+   }
+  ],
+  "seconds": 2.81,
+  "tokens_in": 451,
+  "tokens_out": 192
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#5",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "non-resident companies",
+    "rewrite": ""
+   }
+  ],
+  "seconds": 1.44,
+  "tokens_in": 332,
+  "tokens_out": 60
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#6",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "if your partnership's accounting date is between 1 February and 5 April and one of your partners is a limited company",
+    "rewrite": "if both these conditions are met: your partnership's accounting date falls between 1 February and 5 April AND one of your partners is a limited company"
+   }
+  ],
+  "seconds": 2.44,
+  "tokens_in": 362,
+  "tokens_out": 189
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.43,
+  "tokens_in": 286,
+  "tokens_out": 165
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "you'll receive it within 12 months",
+    "rewrite": "You will receive this penalty within 12 months"
+   }
+  ],
+  "seconds": 1.61,
+  "tokens_in": 381,
+  "tokens_out": 76
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.47,
+  "tokens_in": 463,
+  "tokens_out": 198
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.39,
+  "tokens_in": 368,
+  "tokens_out": 167
+ },
+ {
+  "id": "new-state-pension/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.13,
+  "tokens_in": 447,
+  "tokens_out": 25
+ },
+ {
+  "id": "new-state-pension/what-youll-get#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You might need more National Insurance qualifying years",
+    "rewrite": "You may need more qualifying years"
+   },
+   {
+    "kind": "dropped",
+    "original": "While you were contracted out, you or your employer paid more into your workplace or private pension and less into your State Pension.",
+    "rewrite": ""
+   },
+   {
+    "kind": "changed",
+    "original": "If you were contracted out, you will usually need more than 35 qualifying years to get the full rate of new State Pension.",
+    "rewrite": "If you were contracted out, you usually need more than 35 qualifying years. You need these years to get the full new State Pension."
+   },
+   {
+    "kind": "changed",
+    "original": "If your National Insurance record started after April 2016 you will need 35 qualifying years to get the full rate of new State Pension.",
+    "rewrite": "You need 35 qualifying years to get the full rate of new State Pension."
+   }
+  ],
+  "seconds": 2.46,
+  "tokens_in": 462,
+  "tokens_out": 285
+ },
+ {
+  "id": "new-state-pension/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.42,
+  "tokens_in": 329,
+  "tokens_out": 132
+ },
+ {
+  "id": "new-state-pension/what-youll-get#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "Your new State Pension goes up by 1% each year."
+   }
+  ],
+  "seconds": 2.4,
+  "tokens_in": 352,
+  "tokens_out": 153
+ },
+ {
+  "id": "child-benefit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.67,
+  "tokens_in": 431,
+  "tokens_out": 194
+ },
+ {
+  "id": "child-benefit/what-youll-get#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "you'll get £17.90 for each child",
+    "rewrite": "you must claim £17.90 a week for each of them"
+   }
+  ],
+  "seconds": 2.32,
+  "tokens_in": 424,
+  "tokens_out": 144
+ },
+ {
+  "id": "child-benefit/what-youll-get#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you move in with a partner who also claims Child Benefit",
+    "rewrite": "If your partner also gets Child Benefit"
+   },
+   {
+    "kind": "changed",
+    "original": "You and your partner can claim for different children.",
+    "rewrite": "You and your partner may claim for different children."
+   },
+   {
+    "kind": "changed",
+    "original": "You must report the change to your family circumstances.",
+    "rewrite": "You must tell us about the change to your family circumstances."
+   }
+  ],
+  "seconds": 3.07,
+  "tokens_in": 381,
+  "tokens_out": 236
+ },
+ {
+  "id": "child-benefit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.96,
+  "tokens_in": 867,
+  "tokens_out": 86
+ },
+ {
+  "id": "child-benefit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.29,
+  "tokens_in": 271,
+  "tokens_out": 130
+ },
+ {
+  "id": "universal-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.03,
+  "tokens_in": 369,
+  "tokens_out": 25
+ },
+ {
+  "id": "universal-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.08,
+  "tokens_in": 442,
+  "tokens_out": 25
+ },
+ {
+  "id": "universal-credit/what-youll-get#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You will need to report changes when you become eligible for an extra amount.",
+    "rewrite": "You must report changes when you become eligible for an extra amount."
+   },
+   {
+    "kind": "changed",
+    "original": "For example, if you become a carer you need to tell DWP.",
+    "rewrite": "For example, if you become a carer, you must tell DWP."
+   },
+   {
+    "kind": "changed",
+    "original": "The childcare needs to be from a registered provider.",
+    "rewrite": "The childcare must be from a registered provider."
+   },
+   {
+    "kind": "changed",
+    "original": "You need to pay your childcare costs up front and claim the money back as part of your payment.",
+    "rewrite": "You need to pay your childcare costs up front. You must claim the money back as part of your payment."
+   },
+   {
+    "kind": "changed",
+    "original": "You need to provide care for them for at least 35 hours a week.",
+    "rewrite": "You must provide care for them for at least 35 hours a week."
+   }
+  ],
+  "seconds": 3.51,
+  "tokens_in": 2461,
+  "tokens_out": 323
+ },
+ {
+  "id": "universal-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.23,
+  "tokens_in": 1031,
+  "tokens_out": 121
+ },
+ {
+  "id": "universal-credit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.39,
+  "tokens_in": 551,
+  "tokens_out": 187
+ },
+ {
+  "id": "universal-credit/what-youll-get#5",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "This only applies if you're getting income-related Employment and Support Allowance or Housing Benefit.",
+    "rewrite": "This applies only if you both get income-related Employment and Support Allowance and Housing Benefit."
+   }
+  ],
+  "seconds": 2.28,
+  "tokens_in": 406,
+  "tokens_out": 165
+ },
+ {
+  "id": "universal-credit/what-youll-get#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.11,
+  "tokens_in": 259,
+  "tokens_out": 126
+ },
+ {
+  "id": "carers-allowance/eligibility#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.61,
+  "tokens_in": 264,
+  "tokens_out": 81
+ },
+ {
+  "id": "carers-allowance/eligibility#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.0,
+  "tokens_in": 835,
+  "tokens_out": 107
+ },
+ {
+  "id": "carers-allowance/eligibility#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.09,
+  "tokens_in": 304,
+  "tokens_out": 155
+ },
+ {
+  "id": "carers-allowance/eligibility#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "All of the following must apply: you're 16 or over; you spend at least 35 hours a week caring for someone; you've been in England, Scotland or Wales for at least 2 of the last 3 years; you normally live in England or Wales, or you live abroad as a member of the armed forces; you're not in full-time education; you're not studying for 21 hours a week or more; you're not subject to immigration control; your earnings are £204 or less a week after tax, National Insurance and expenses",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "If you live in Scotland, you need to apply for Carer Support Payment instead of Carer's Allowance",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "If you're from the EU, Switzerland, Norway, Iceland or Liechtenstein, you and your family usually also need settled or pre-settled status under the EU Settlement Scheme to get Carer's Allowance",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "The carer must not be your spouse, partner, parent, child or sibling",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "Payments that do not count as earnings include: money received from an occupational or private pension; contributions towards your living or accommodation costs from someone you live with (they cannot be a tenant or boarder); the first £20 a week and 50% of the rest of any income you make from someone boarding in your home; a loan or advance payment from your employer",
+    "rewrite": ""
+   },
+   {
+    "kind": "changed",
+    "original": "Your earnings are any income from employment and self-employment after tax, National Insurance and expenses",
+    "rewrite": "The formula is derived by subtracting the payment from the earnings"
+   },
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "Simple Summary, Key Terms, Additional Information sections with non-standard definitions like 'weekly wage: basic upkeep per month'"
+   }
+  ],
+  "seconds": 4.12,
+  "tokens_in": 941,
+  "tokens_out": 566
+ },
+ {
+  "id": "carers-allowance/eligibility#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.23,
+  "tokens_in": 389,
+  "tokens_out": 25
+ },
+ {
+  "id": "carers-allowance/eligibility#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.98,
+  "tokens_in": 291,
+  "tokens_out": 63
+ },
+ {
+  "id": "pension-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.07,
+  "tokens_in": 330,
+  "tokens_out": 25
+ },
+ {
+  "id": "pension-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.5,
+  "tokens_in": 511,
+  "tokens_out": 164
+ },
+ {
+  "id": "pension-credit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.39,
+  "tokens_in": 377,
+  "tokens_out": 143
+ },
+ {
+  "id": "pension-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.7,
+  "tokens_in": 1120,
+  "tokens_out": 186
+ },
+ {
+  "id": "pension-credit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.62,
+  "tokens_in": 403,
+  "tokens_out": 176
+ },
+ {
+  "id": "pension-credit/what-youll-get#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.84,
+  "tokens_in": 448,
+  "tokens_out": 141
+ },
+ {
+  "id": "pension-credit/what-youll-get#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.65,
+  "tokens_in": 375,
+  "tokens_out": 25
+ },
+ {
+  "id": "pension-credit/what-youll-get#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.65,
+  "tokens_in": 439,
+  "tokens_out": 142
+ },
+ {
+  "id": "maternity-pay-leave/pay#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.84,
+  "tokens_in": 572,
+  "tokens_out": 87
+ },
+ {
+  "id": "maternity-pay-leave/pay#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.75,
+  "tokens_in": 295,
+  "tokens_out": 164
+ },
+ {
+  "id": "maternity-pay-leave/pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.4,
+  "tokens_in": 299,
+  "tokens_out": 145
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.86,
+  "tokens_in": 462,
+  "tokens_out": 84
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.2,
+  "tokens_in": 395,
+  "tokens_out": 144
+ },
+ {
+  "id": "national-minimum-wage-rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.09,
+  "tokens_in": 347,
+  "tokens_out": 132
+ },
+ {
+  "id": "national-minimum-wage-rates#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Apprentices are entitled to the minimum wage for their age if they both:\n\n- are aged 19 or over\n\n- have completed the first year of their apprenticeship",
+    "rewrite": "Apprentices get the minimum wage for their age if they have both:\n\n- aged 19 or over\n\n- finished the first year of their apprenticeship"
+   }
+  ],
+  "seconds": 2.49,
+  "tokens_in": 689,
+  "tokens_out": 213
+ },
+ {
+  "id": "national-minimum-wage-rates#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "The following rates were for the National Living Wage",
+    "rewrite": "These rates were for the National Living Wage"
+   },
+   {
+    "kind": "changed",
+    "original": "Since 1 April 2024 the National Living Wage has been for those aged 21 and over.",
+    "rewrite": "Since 1 April 2024 the National Living Wage is for those aged 21 and over."
+   }
+  ],
+  "seconds": 1.92,
+  "tokens_in": 1297,
+  "tokens_out": 152
+ },
+ {
+  "id": "national-minimum-wage-rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.28,
+  "tokens_in": 319,
+  "tokens_out": 136
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "You do not need a letter to know you are eligible."
+   },
+   {
+    "kind": "changed",
+    "original": "check if you need to make a claim",
+    "rewrite": "check if you must claim"
+   },
+   {
+    "kind": "changed",
+    "original": "will not affect your other benefits",
+    "rewrite": "will not change your other benefits"
+   }
+  ],
+  "seconds": 1.79,
+  "tokens_in": 426,
+  "tokens_out": 150
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.27,
+  "tokens_in": 342,
+  "tokens_out": 152
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.25,
+  "tokens_in": 326,
+  "tokens_out": 128
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.6,
+  "tokens_in": 934,
+  "tokens_out": 246
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#4",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you're eligible you'll get either: [£100 or £150]",
+    "rewrite": "If you qualify, you will get the payment."
+   }
+  ],
+  "seconds": 2.54,
+  "tokens_in": 314,
+  "tokens_out": 158
+ },
+ {
+  "id": "cold-weather-payment#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "you may need to report a change in circumstances if you have a baby or if a child under 5 comes to live with you",
+    "rewrite": "you must tell them if: you have a baby; a child under 5 moves in with you"
+   }
+  ],
+  "seconds": 1.49,
+  "tokens_in": 632,
+  "tokens_out": 105
+ },
+ {
+  "id": "cold-weather-payment#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.37,
+  "tokens_in": 280,
+  "tokens_out": 109
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.33,
+  "tokens_in": 325,
+  "tokens_out": 135
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Frequent help or constant supervision during the day, or supervision at night",
+    "rewrite": "Frequent help or constant supervision during the day | Supervision at night"
+   }
+  ],
+  "seconds": 2.63,
+  "tokens_in": 565,
+  "tokens_out": 161
+ },
+ {
+  "id": "pip/how-much-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.52,
+  "tokens_in": 303,
+  "tokens_out": 140
+ },
+ {
+  "id": "pip/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.19,
+  "tokens_in": 429,
+  "tokens_out": 25
+ },
+ {
+  "id": "pip/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.06,
+  "tokens_in": 427,
+  "tokens_out": 25
+ },
+ {
+  "id": "pip/how-much-youll-get#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you get the mobility part of PIP, you might be eligible for a:",
+    "rewrite": "If you get PIP mobilty, you may be eligible for a:"
+   },
+   {
+    "kind": "changed",
+    "original": "If you get either the daily living or mobility part of PIP you're eligible for a Disabled Persons Railcard.",
+    "rewrite": "If you get either daily living or mobility PIP, you can get a Disabled Persons Railcard."
+   },
+   {
+    "kind": "changed",
+    "original": "You may be able to get a discount on Council Tax and local bus travel.",
+    "rewrite": "You may get discounts on Council Tax and local buses."
+   }
+  ],
+  "seconds": 1.97,
+  "tokens_in": 467,
+  "tokens_out": 218
+ },
+ {
+  "id": "pip/how-much-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.06,
+  "tokens_in": 378,
+  "tokens_out": 25
+ },
+ {
+  "id": "marriage-allowance#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.25,
+  "tokens_in": 1053,
+  "tokens_out": 201
+ },
+ {
+  "id": "marriage-allowance#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.26,
+  "tokens_in": 707,
+  "tokens_out": 165
+ },
+ {
+  "id": "marriage-allowance#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.08,
+  "tokens_in": 431,
+  "tokens_out": 169
+ },
+ {
+  "id": "marriage-allowance#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Your Personal Allowance will transfer automatically to your partner every year until you cancel Marriage Allowance",
+    "rewrite": "If you do not, your Personal Allowance will transfer to your partner each year"
+   },
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "You must cancel Marriage Allowance yourself"
+   }
+  ],
+  "seconds": 2.7,
+  "tokens_in": 281,
+  "tokens_out": 206
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 0.99,
+  "tokens_in": 767,
+  "tokens_out": 25
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "your employer offers you suitable alternative work which you refuse without good reason",
+    "rewrite": "your employer offers you suitable alternative work and you refuse without good reason"
+   }
+  ],
+  "seconds": 1.37,
+  "tokens_in": 473,
+  "tokens_out": 83
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.33,
+  "tokens_in": 562,
+  "tokens_out": 25
+ },
+ {
+  "id": "income-tax-rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.42,
+  "tokens_in": 361,
+  "tokens_out": 129
+ },
+ {
+  "id": "income-tax-rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.63,
+  "tokens_in": 491,
+  "tokens_out": 156
+ },
+ {
+  "id": "income-tax-rates#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You do not get a Personal Allowance on taxable income over £125,140.",
+    "rewrite": "You do not get a Personal Allowance if your taxable income is over £125,140."
+   }
+  ],
+  "seconds": 1.3,
+  "tokens_in": 657,
+  "tokens_out": 95
+ },
+ {
+  "id": "income-tax-rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.31,
+  "tokens_in": 469,
+  "tokens_out": 184
+ },
+ {
+  "id": "income-tax-rates#4",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You may be able to claim Marriage Allowance to reduce your partner's tax if your income is less than the standard Personal Allowance.",
+    "rewrite": "You may get Marriage Allowance to lower your partner's tax. You must earn less than the standard Personal Allowance."
+   }
+  ],
+  "seconds": 2.12,
+  "tokens_in": 442,
+  "tokens_out": 168
+ },
+ {
+  "id": "capital-gains-tax/rates#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "gains on businesses",
+    "rewrite": "profits from businesses"
+   },
+   {
+    "kind": "changed",
+    "original": "you receive from 6 April 2026 instead",
+    "rewrite": "if you get it on or after 6 April 2026"
+   }
+  ],
+  "seconds": 2.39,
+  "tokens_in": 333,
+  "tokens_out": 193
+ },
+ {
+  "id": "capital-gains-tax/rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.06,
+  "tokens_in": 295,
+  "tokens_out": 112
+ },
+ {
+  "id": "capital-gains-tax/rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.55,
+  "tokens_in": 1322,
+  "tokens_out": 210
+ },
+ {
+  "id": "capital-gains-tax/rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.44,
+  "tokens_in": 552,
+  "tokens_out": 148
+ },
+ {
+  "id": "inheritance-tax#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.53,
+  "tokens_in": 581,
+  "tokens_out": 111
+ },
+ {
+  "id": "inheritance-tax#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.14,
+  "tokens_in": 620,
+  "tokens_out": 152
+ },
+ {
+  "id": "inheritance-tax#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.77,
+  "tokens_in": 463,
+  "tokens_out": 178
+ },
+ {
+  "id": "driving-licence-fees#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.52,
+  "tokens_in": 557,
+  "tokens_out": 172
+ },
+ {
+  "id": "driving-licence-fees#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.02,
+  "tokens_in": 403,
+  "tokens_out": 25
+ },
+ {
+  "id": "driving-licence-fees#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.63,
+  "tokens_in": 417,
+  "tokens_out": 25
+ },
+ {
+  "id": "driving-licence-fees#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.53,
+  "tokens_in": 409,
+  "tokens_out": 108
+ },
+ {
+  "id": "driving-licence-fees#5",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You can renew your short-term medical driving licence for free.",
+    "rewrite": "You can renewable. It is free."
+   }
+  ],
+  "seconds": 2.0,
+  "tokens_in": 312,
+  "tokens_out": 126
+ },
+ {
+  "id": "driving-licence-fees#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.03,
+  "tokens_in": 419,
+  "tokens_out": 215
+ },
+ {
+  "id": "driving-licence-fees#7",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "N/A",
+    "rewrite": "Cannot do this online"
+   },
+   {
+    "kind": "changed",
+    "original": "N/A",
+    "rewrite": "Cannot do this online"
+   },
+   {
+    "kind": "changed",
+    "original": "N/A",
+    "rewrite": "Cannot do this online"
+   },
+   {
+    "kind": "changed",
+    "original": "N/A",
+    "rewrite": "Cannot do this online"
+   }
+  ],
+  "seconds": 2.35,
+  "tokens_in": 578,
+  "tokens_out": 172
+ },
+ {
+  "id": "driving-licence-fees#8",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.79,
+  "tokens_in": 568,
+  "tokens_out": 88
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.45,
+  "tokens_in": 543,
+  "tokens_out": 159
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.75,
+  "tokens_in": 625,
+  "tokens_out": 215
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "to qualify for Extra Help, you must have income and resources below a certain limit",
+    "rewrite": "Most people need money below certain limits to qualify"
+   },
+   {
+    "kind": "dropped",
+    "original": "In most cases",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "What counts in income limits?",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "What counts in resource limits?",
+    "rewrite": ""
+   },
+   {
+    "kind": "changed",
+    "original": "Income and resource limits in 2026:",
+    "rewrite": "2026 limits"
+   }
+  ],
+  "seconds": 2.73,
+  "tokens_in": 460,
+  "tokens_out": 222
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.39,
+  "tokens_in": 576,
+  "tokens_out": 174
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.34,
+  "tokens_in": 608,
+  "tokens_out": 244
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.27,
+  "tokens_in": 840,
+  "tokens_out": 129
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.05,
+  "tokens_in": 682,
+  "tokens_out": 25
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "Medicare Savings Programs might also pay your Part A and Part B deductibles, coinsurance, and copayments",
+    "rewrite": "the program might also pay for: Your Part A and Part B deductibles. Your Part B coinsurance and copayments"
+   }
+  ],
+  "seconds": 2.79,
+  "tokens_in": 444,
+  "tokens_out": 213
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.32,
+  "tokens_in": 367,
+  "tokens_out": 152
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.58,
+  "tokens_in": 910,
+  "tokens_out": 180
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.38,
+  "tokens_in": 600,
+  "tokens_out": 25
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.71,
+  "tokens_in": 729,
+  "tokens_out": 178
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.12,
+  "tokens_in": 530,
+  "tokens_out": 97
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.67,
+  "tokens_in": 309,
+  "tokens_out": 84
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "There's no yearly limit on what you pay out-of-pocket, unless you have supplemental coverage, like a Medicare Supplement Insurance (Medigap) policy or join a Medicare Advantage Plan (Part C).",
+    "rewrite": "There's no yearly limit on what you pay out-of-pocket. This rule does not apply unless you have supplemental coverage, like a Medicare Supplement Insurance (Medigap) policy or join a Medicare Advantage Plan (Part C)."
+   }
+  ],
+  "seconds": 3.42,
+  "tokens_in": 1615,
+  "tokens_out": 265
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "as long as your doctor or health care provider accepts the Medicare-approved amount as full payment — called \"accepting assignment \"",
+    "rewrite": "Your doctor or health care provider must accept the Medicare-approved amount as full payment (called \"accepting assignment\")."
+   },
+   {
+    "kind": "changed",
+    "original": "You'll also pay a copayment to the hospital for each service you get in a hospital outpatient setting (except for certain preventive services). In most cases, your copayment won't be more than the Part A hospital stay deductible amount.",
+    "rewrite": "You will also pay a copayment to the hospital for each service you get in a hospital outpatient setting (except for certain preventive services). In most cases, your copayment will not be more than the Part A hospital stay deductible amount."
+   }
+  ],
+  "seconds": 3.63,
+  "tokens_in": 1757,
+  "tokens_out": 329
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.51,
+  "tokens_in": 553,
+  "tokens_out": 143
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#5",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "2 ways to avoid paying a Part D late enrollment penalty : Get Medicare drug coverage when you first get Medicare Part A and/or Part B, and Don't go 63 days or more without creditable drug coverage",
+    "rewrite": "There are 2 ways to avoid paying a Part D late enrollment penalty. You must get Medicare drug coverage when you first get Medicare Part A and/or Part B. Also, do not go 63 days or more without creditable drug coverage."
+   }
+  ],
+  "seconds": 2.87,
+  "tokens_in": 793,
+  "tokens_out": 224
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.37,
+  "tokens_in": 602,
+  "tokens_out": 168
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "It's important to sign up for Medicare coverage during your Initial Enrollment Period",
+    "rewrite": "You must sign up for Medicare during your Initial Enrollment Period"
+   }
+  ],
+  "seconds": 1.52,
+  "tokens_in": 501,
+  "tokens_out": 84
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.78,
+  "tokens_in": 534,
+  "tokens_out": 224
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Generally, you won't have to pay a Part B penalty if you qualify for a Special Enrollment Period, or you enroll in a Medicare Savings Program.",
+    "rewrite": "You usually do **must** not pay a Part B penalty if you qualify for a Special Enrollment Period. You also do **cannot** pay the penalty if you enroll in a Medicare Savings Program."
+   },
+   {
+    "kind": "changed",
+    "original": "You'll pay an extra 10% for each year you could have signed up for Part B, but didn't.",
+    "rewrite": "You **will** pay an extra 10% for each year you could have signed up for Part B, but didn't."
+   },
+   {
+    "kind": "changed",
+    "original": "you'll have to pay a 20% late enrollment penalty (10% for each full 12-month period that you could have signed up), plus the standard Part B monthly premium ($202.90 in 2026).",
+    "rewrite": "you **will** have to pay a 20% late enrollment penalty. This is 10% for each full 12-month period that you could have signed up. You **must** also pay the standard Part B monthly premium ($202.90 in 2026)."
+   },
+   {
+    "kind": "changed",
+    "original": "This amount ($243.48) is rounded to the nearest $.10 and includes the late enrollment penalty.",
+    "rewrite": "This amount ($243.48) rounds to the nearest $.10. It includes the late enrollment penalty."
+   }
+  ],
+  "seconds": 2.77,
+  "tokens_in": 733,
+  "tokens_out": 410
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You won't have to pay a Part D penalty if: You have creditable drug coverage (coverage that's similar in value to Part D) OR You qualify for Extra Help",
+    "rewrite": "You will not pay a penalty if both of the following are true: You have creditable drug coverage (coverage about as good as Part D) OR You qualify for Extra Help"
+   },
+   {
+    "kind": "changed",
+    "original": "You'll pay an extra 1% for each month (that's 12% a year) if: Don't join a Medicare drug plan when you first get Medicare. Go 63 days or more without creditable drug coverage.",
+    "rewrite": "You will pay an extra 1% for each month (12% a year) if both of the following are true: You did not join a Medicare drug plan when you first got Medicare. You went 63 days or more without creditable drug coverage."
+   },
+   {
+    "kind": "changed",
+    "original": "After you join a Medicare drug plan, the plan will tell you if you have to pay a penalty and what your premium will be.",
+    "rewrite": "The plan will tell you if you have to pay a penalty after you join. It will also tell you what your premium will be."
+   }
+  ],
+  "seconds": 2.53,
+  "tokens_in": 944,
+  "tokens_out": 336
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 0.94,
+  "tokens_in": 746,
+  "tokens_out": 25
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You can pay your Medicare premium using any of the 4 ways below. However, some options are faster and easier.",
+    "rewrite": "Use one of the 4 ways to pay your Medicare premium. Some options are faster and easier."
+   },
+   {
+    "kind": "changed",
+    "original": "be sure to complete and sign the payment coupon. If you don't sign the coupon, we can't process your payment and it will be returned to you.",
+    "rewrite": "you must complete and sign the payment coupon. If you do not sign the coupon, we cannot process your payment and we will return it to you."
+   },
+   {
+    "kind": "changed",
+    "original": "Use the return envelope that came with your bill, and mail your Medicare payment coupon and payment to:",
+    "rewrite": "Use the return envelope that came with your bill. Mail your Medicare payment coupon and payment to:"
+   },
+   {
+    "kind": "changed",
+    "original": "If you're mailing your payment, always include your payment coupon with your payment.",
+    "rewrite": "If you mail your payment, you must include your payment coupon with the payment."
+   },
+   {
+    "kind": "changed",
+    "original": "We can't process your payment on time without the coupon. If you don't have your payment coupon, write your Medicare Number on the check or money order.",
+    "rewrite": "We cannot process your payment on time without the coupon. If you do not have your payment coupon, write your Medicare Number on the check or money order."
+   },
+   {
+    "kind": "changed",
+    "original": "If your payment isn't processed on time, you risk losing your coverage.",
+    "rewrite": "If we do not process your payment on time, you risk losing your coverage."
+   }
+  ],
+  "seconds": 3.51,
+  "tokens_in": 1864,
+  "tokens_out": 476
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "your premium is due",
+    "rewrite": "you must pay the fee"
+   },
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "you must pay the total amount due"
+   },
+   {
+    "kind": "changed",
+    "original": "pay the total amount due, or you'll lose your Medicare coverage",
+    "rewrite": "you must pay the total amount due. You should pay the full amount or you'll lose your Medicare coverage"
+   }
+  ],
+  "seconds": 1.92,
+  "tokens_in": 552,
+  "tokens_out": 164
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.44,
+  "tokens_in": 321,
+  "tokens_out": 132
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.74,
+  "tokens_in": 459,
+  "tokens_out": 77
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You can only join, switch, or drop",
+    "rewrite": "You must join, switch, or drop"
+   }
+  ],
+  "seconds": 2.08,
+  "tokens_in": 302,
+  "tokens_out": 141
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.93,
+  "tokens_in": 649,
+  "tokens_out": 127
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#5",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Varies. Only for certain situations that happen in your life",
+    "rewrite": "Enjoy varies. This is only for certain life situations."
+   },
+   {
+    "kind": "changed",
+    "original": "Generally, the first of the month after the plan gets your request to join.",
+    "rewrite": "Usually, it starts the first of the month after the plan gets your request to join."
+   }
+  ],
+  "seconds": 2.11,
+  "tokens_in": 1468,
+  "tokens_out": 141
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.29,
+  "tokens_in": 444,
+  "tokens_out": 25
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#8",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.21,
+  "tokens_in": 460,
+  "tokens_out": 89
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#9",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You can also ask for a paper form to fill out and mail back to the plan, but they must get it before your enrollment period ends.",
+    "rewrite": "You can also ask for a paper form. Mail it to the plan. They get the form before your enrollment period ends."
+   }
+  ],
+  "seconds": 2.31,
+  "tokens_in": 486,
+  "tokens_out": 159
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.06,
+  "tokens_in": 264,
+  "tokens_out": 112
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "or after you lost coverage as the dependent of the covered employee",
+    "rewrite": ""
+   },
+   {
+    "kind": "changed",
+    "original": "to avoid gaps in coverage and a monthly Part B late enrollment penalty",
+    "rewrite": "If you do not, you will have gaps in coverage and will pay a monthly Part B late enrollment penalty"
+   },
+   {
+    "kind": "changed",
+    "original": "COcobra",
+    "rewrite": "COBRA"
+   },
+   {
+    "kind": "changed",
+    "original": "Contacts your health insurance plan",
+    "rewrite": "Contact your health insurance plan"
+   }
+  ],
+  "seconds": 2.92,
+  "tokens_in": 2194,
+  "tokens_out": 206
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.29,
+  "tokens_in": 660,
+  "tokens_out": 25
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.5,
+  "tokens_in": 798,
+  "tokens_out": 132
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.3,
+  "tokens_in": 614,
+  "tokens_out": 93
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "Why don't I contact Medicare to sign up for Part A and Part B?",
+    "rewrite": "[No information provided in this text fragment to explain why you do not contact Medicare directly.]"
+   }
+  ],
+  "seconds": 2.01,
+  "tokens_in": 332,
+  "tokens_out": 142
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "You can only sign up for Part B online. You can also sign up for Part A online, but only if you have to pay a premium for it."
+   },
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "If you pay a premium for Part A, you can also only sign up for it at certain times."
+   }
+  ],
+  "seconds": 1.63,
+  "tokens_in": 463,
+  "tokens_out": 135
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.61,
+  "tokens_in": 427,
+  "tokens_out": 179
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.32,
+  "tokens_in": 360,
+  "tokens_out": 141
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.11,
+  "tokens_in": 641,
+  "tokens_out": 25
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#6",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "also called Premium-Part A",
+    "rewrite": ""
+   },
+   {
+    "kind": "changed",
+    "original": "supplemental insurance",
+    "rewrite": "extra insurance"
+   },
+   {
+    "kind": "changed",
+    "original": "Generally, you can only drop Part A (Hospital Insurance) if you have to pay a premium for it",
+    "rewrite": "You can usually only drop Part A if you must pay a monthly fee for it"
+   },
+   {
+    "kind": "changed",
+    "original": "You can choose to drop Part B (Medical Insurance), but there are some risks to dropping coverage.",
+    "rewrite": "You may drop Part B. Be careful. There are risks if you drop this coverage."
+   }
+  ],
+  "seconds": 2.17,
+  "tokens_in": 436,
+  "tokens_out": 227
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.52,
+  "tokens_in": 247,
+  "tokens_out": 96
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Your Part A coverage starts 6 months back from when you sign up or when you apply for benefits from Social Security (or the Railroad Retirement Board).",
+    "rewrite": "Your coverage starts 6 months before you sign up or 6 months before you apply for benefits from Social Security (or the Railroad Retirement Board), whichever is later."
+   }
+  ],
+  "seconds": 3.16,
+  "tokens_in": 1078,
+  "tokens_out": 247
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "You might pay a monthly late enrollment penalty, if you don't qualify for a Special Enrollment Period.",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "Get details about the late enrollment penalties.",
+    "rewrite": ""
+   },
+   {
+    "kind": "changed",
+    "original": "You can sign up between January 1-March 31 each year.",
+    "rewrite": "You must follow these rules to sign up between January 1 and March 31 each year:"
+   }
+  ],
+  "seconds": 3.1,
+  "tokens_in": 327,
+  "tokens_out": 247
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "Download more information about your Medicare options if you lose Medicaid.",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "Download form",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "What happens if I choose a coverage start date in the past?",
+    "rewrite": ""
+   },
+   {
+    "kind": "changed",
+    "original": "Have or had health insurance through your job, your spouse's job (or a family member's job if you're disabled*)",
+    "rewrite": "Have or had health insurance through your job, your spouse's job, or a family member's job if you're disabled."
+   },
+   {
+    "kind": "dropped",
+    "original": "Apply online You can also send completed forms to your local Social Security office by fax or mail. Download forms: I want to sign up for Part A and Part B I have Part A and want to sign up for Part B",
+    "rewrite": "If you already have Part A, go to SSA.gov to sign up for Part B. You can also send completed forms to your local Social Security office by fax or mail. Use the forms to sign up for Part A and Part B, or use the form if you have Part A and want to sign up for Part B."
+   },
+   {
+    "kind": "dropped",
+    "original": "Apply online",
+    "rewrite": ""
+   },
+   {
+    "kind": "dropped",
+    "original": "Learn more about Medicare coverage for ESRD.",
+    "rewrite": ""
+   }
+  ],
+  "seconds": 4.18,
+  "tokens_in": 2981,
+  "tokens_out": 428
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.02,
+  "tokens_in": 339,
+  "tokens_out": 143
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.31,
+  "tokens_in": 834,
+  "tokens_out": 139
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Generally, Medicare drug plans",
+    "rewrite": "Medicare drug plans usually have"
+   },
+   {
+    "kind": "changed",
+    "original": "you pay all out-of-pocket costs",
+    "rewrite": "you must pay all costs yourself"
+   },
+   {
+    "kind": "changed",
+    "original": "No Medicare drug plan may have a deductible",
+    "rewrite": "No Medicare drug plan can have a deductible"
+   },
+   {
+    "kind": "changed",
+    "original": "Some Medicare drug plans don't have a deductible",
+    "rewrite": "Some Medicare drug plans do not have a deductible"
+   },
+   {
+    "kind": "changed",
+    "original": "you'll pay 25% of the cost as coinsurance for your generic and brand-name drugs",
+    "rewrite": "you must pay 25% of the cost for generic and brand-name drugs"
+   },
+   {
+    "kind": "changed",
+    "original": "You won't have to pay out-of-pocket for covered Part D drugs",
+    "rewrite": "You will not have to pay costs for covered Part D drugs"
+   },
+   {
+    "kind": "changed",
+    "original": "you'll get an Explanation of Benefits (EOB) the month after the pharmacy bills your plan",
+    "rewrite": "you should get an Explanation of Benefits (EOB) the month after your plan bills the pharmacy"
+   },
+   {
+    "kind": "changed",
+    "original": "what you and others have paid",
+    "rewrite": "what you and others paid"
+   }
+  ],
+  "seconds": 3.15,
+  "tokens_in": 801,
+  "tokens_out": 443
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.67,
+  "tokens_in": 672,
+  "tokens_out": 164
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "Some pharmaceutical companies offer programs to help pay for medications for people enrolled in Medicare drug coverage (Part D).",
+    "rewrite": "Some drug companies offer programs to help pay for medications for people in Medicare drug coverage (Part D)."
+   },
+   {
+    "kind": "changed",
+    "original": "Pharmaceutical Assistance Programs (sometimes called Patient Assistance Programs (PAPs))",
+    "rewrite": "Pharmaceutical Assistance Programs (PAPs)"
+   }
+  ],
+  "seconds": 2.68,
+  "tokens_in": 1087,
+  "tokens_out": 151
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 0.88,
+  "tokens_in": 950,
+  "tokens_out": 25
+ },
+ {
+  "id": "medicare/providers-services/claims-appeals-complaints/appeals/original-medicare#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "you were admitted to the hospital as an inpatient on or after January 1, 2009, and your status was changed to \"outpatient getting observation services\" (and you meet certain other criteria)",
+    "rewrite": "The rewrite lists only two criteria and removes the reference to \"certain other criteria\""
+   },
+   {
+    "kind": "changed",
+    "original": "Your hospital status affects how much you pay for hospital services.",
+    "rewrite": "Your hospital status changes how much you pay."
+   },
+   {
+    "kind": "changed",
+    "original": "Your hospital status may also affect whether Medicare will cover care you get in a skilled nursing facility (SNF) after your hospital stay.",
+    "rewrite": "Medicare may or may not cover care at a skilled nursing facility (SNF) after you leave the hospital."
+   }
+  ],
+  "seconds": 3.4,
+  "tokens_in": 655,
+  "tokens_out": 241
+ }
+]

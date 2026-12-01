@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "self-assessment-tax-returns/deadlines#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.41,
+  "tokens_in": 419,
+  "tokens_out": 58
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.66,
+  "tokens_in": 552,
+  "tokens_out": 17
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.16,
+  "tokens_in": 331,
+  "tokens_out": 93
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.64,
+  "tokens_in": 431,
+  "tokens_out": 17
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.96,
+  "tokens_in": 449,
+  "tokens_out": 17
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.52,
+  "tokens_in": 318,
+  "tokens_out": 66
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.15,
+  "tokens_in": 325,
+  "tokens_out": 36
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.59,
+  "tokens_in": 282,
+  "tokens_out": 164
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.13,
+  "tokens_in": 361,
+  "tokens_out": 61
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.71,
+  "tokens_in": 464,
+  "tokens_out": 125
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.05,
+  "tokens_in": 354,
+  "tokens_out": 73
+ },
+ {
+  "id": "new-state-pension/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.01,
+  "tokens_in": 428,
+  "tokens_out": 244
+ },
+ {
+  "id": "new-state-pension/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.1,
+  "tokens_in": 489,
+  "tokens_out": 30
+ },
+ {
+  "id": "new-state-pension/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.2,
+  "tokens_in": 313,
+  "tokens_out": 37
+ },
+ {
+  "id": "new-state-pension/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.04,
+  "tokens_in": 340,
+  "tokens_out": 82
+ },
+ {
+  "id": "child-benefit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.27,
+  "tokens_in": 399,
+  "tokens_out": 42
+ },
+ {
+  "id": "child-benefit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.21,
+  "tokens_in": 416,
+  "tokens_out": 39
+ },
+ {
+  "id": "child-benefit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.59,
+  "tokens_in": 375,
+  "tokens_out": 86
+ },
+ {
+  "id": "child-benefit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.55,
+  "tokens_in": 775,
+  "tokens_out": 94
+ },
+ {
+  "id": "child-benefit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.22,
+  "tokens_in": 263,
+  "tokens_out": 63
+ },
+ {
+  "id": "universal-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.94,
+  "tokens_in": 350,
+  "tokens_out": 53
+ },
+ {
+  "id": "universal-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.5,
+  "tokens_in": 445,
+  "tokens_out": 17
+ },
+ {
+  "id": "universal-credit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.21,
+  "tokens_in": 2420,
+  "tokens_out": 17
+ },
+ {
+  "id": "universal-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.32,
+  "tokens_in": 966,
+  "tokens_out": 54
+ },
+ {
+  "id": "universal-credit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.12,
+  "tokens_in": 539,
+  "tokens_out": 12
+ },
+ {
+  "id": "universal-credit/what-youll-get#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.91,
+  "tokens_in": 408,
+  "tokens_out": 17
+ },
+ {
+  "id": "universal-credit/what-youll-get#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.33,
+  "tokens_in": 251,
+  "tokens_out": 97
+ },
+ {
+  "id": "carers-allowance/eligibility#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.62,
+  "tokens_in": 263,
+  "tokens_out": 194
+ },
+ {
+  "id": "carers-allowance/eligibility#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.99,
+  "tokens_in": 727,
+  "tokens_out": 17
+ },
+ {
+  "id": "carers-allowance/eligibility#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.94,
+  "tokens_in": 296,
+  "tokens_out": 175
+ },
+ {
+  "id": "carers-allowance/eligibility#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.91,
+  "tokens_in": 1317,
+  "tokens_out": 36
+ },
+ {
+  "id": "carers-allowance/eligibility#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.15,
+  "tokens_in": 359,
+  "tokens_out": 43
+ },
+ {
+  "id": "carers-allowance/eligibility#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.18,
+  "tokens_in": 265,
+  "tokens_out": 57
+ },
+ {
+  "id": "pension-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.46,
+  "tokens_in": 314,
+  "tokens_out": 41
+ },
+ {
+  "id": "pension-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.84,
+  "tokens_in": 388,
+  "tokens_out": 47
+ },
+ {
+  "id": "pension-credit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.9,
+  "tokens_in": 363,
+  "tokens_out": 33
+ },
+ {
+  "id": "pension-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.58,
+  "tokens_in": 1088,
+  "tokens_out": 17
+ },
+ {
+  "id": "pension-credit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.41,
+  "tokens_in": 392,
+  "tokens_out": 40
+ },
+ {
+  "id": "pension-credit/what-youll-get#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.8,
+  "tokens_in": 432,
+  "tokens_out": 82
+ },
+ {
+  "id": "pension-credit/what-youll-get#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.09,
+  "tokens_in": 357,
+  "tokens_out": 62
+ },
+ {
+  "id": "pension-credit/what-youll-get#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.76,
+  "tokens_in": 449,
+  "tokens_out": 79
+ },
+ {
+  "id": "maternity-pay-leave/pay#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.18,
+  "tokens_in": 510,
+  "tokens_out": 47
+ },
+ {
+  "id": "maternity-pay-leave/pay#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.37,
+  "tokens_in": 277,
+  "tokens_out": 56
+ },
+ {
+  "id": "maternity-pay-leave/pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.83,
+  "tokens_in": 275,
+  "tokens_out": 38
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.51,
+  "tokens_in": 436,
+  "tokens_out": 86
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.3,
+  "tokens_in": 367,
+  "tokens_out": 37
+ },
+ {
+  "id": "national-minimum-wage-rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.6,
+  "tokens_in": 323,
+  "tokens_out": 63
+ },
+ {
+  "id": "national-minimum-wage-rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.2,
+  "tokens_in": 640,
+  "tokens_out": 17
+ },
+ {
+  "id": "national-minimum-wage-rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.19,
+  "tokens_in": 1331,
+  "tokens_out": 17
+ },
+ {
+  "id": "national-minimum-wage-rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.56,
+  "tokens_in": 293,
+  "tokens_out": 218
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.61,
+  "tokens_in": 407,
+  "tokens_out": 46
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.98,
+  "tokens_in": 307,
+  "tokens_out": 33
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.65,
+  "tokens_in": 329,
+  "tokens_out": 48
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.11,
+  "tokens_in": 991,
+  "tokens_out": 38
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.62,
+  "tokens_in": 319,
+  "tokens_out": 36
+ },
+ {
+  "id": "cold-weather-payment#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.8,
+  "tokens_in": 639,
+  "tokens_out": 17
+ },
+ {
+  "id": "cold-weather-payment#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.65,
+  "tokens_in": 260,
+  "tokens_out": 134
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.47,
+  "tokens_in": 290,
+  "tokens_out": 82
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.35,
+  "tokens_in": 503,
+  "tokens_out": 17
+ },
+ {
+  "id": "pip/how-much-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.1,
+  "tokens_in": 277,
+  "tokens_out": 35
+ },
+ {
+  "id": "pip/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.63,
+  "tokens_in": 389,
+  "tokens_out": 108
+ },
+ {
+  "id": "pip/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.26,
+  "tokens_in": 416,
+  "tokens_out": 17
+ },
+ {
+  "id": "pip/how-much-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.57,
+  "tokens_in": 464,
+  "tokens_out": 76
+ },
+ {
+  "id": "pip/how-much-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.37,
+  "tokens_in": 343,
+  "tokens_out": 35
+ },
+ {
+  "id": "marriage-allowance#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.1,
+  "tokens_in": 1033,
+  "tokens_out": 17
+ },
+ {
+  "id": "marriage-allowance#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.05,
+  "tokens_in": 675,
+  "tokens_out": 60
+ },
+ {
+  "id": "marriage-allowance#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.83,
+  "tokens_in": 426,
+  "tokens_out": 47
+ },
+ {
+  "id": "marriage-allowance#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.51,
+  "tokens_in": 248,
+  "tokens_out": 136
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.62,
+  "tokens_in": 712,
+  "tokens_out": 65
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.54,
+  "tokens_in": 458,
+  "tokens_out": 63
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.09,
+  "tokens_in": 517,
+  "tokens_out": 17
+ },
+ {
+  "id": "income-tax-rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.99,
+  "tokens_in": 355,
+  "tokens_out": 41
+ },
+ {
+  "id": "income-tax-rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.62,
+  "tokens_in": 461,
+  "tokens_out": 93
+ },
+ {
+  "id": "income-tax-rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.32,
+  "tokens_in": 656,
+  "tokens_out": 74
+ },
+ {
+  "id": "income-tax-rates#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You have tax-free allowances for:\n\n- savings interest\n\n-\ndividend income, if you own shares in a company",
+    "rewrite": "You do not pay tax on:\n\n- savings interest\n\n- dividend income, if you own shares in a company"
+   }
+  ],
+  "seconds": 4.51,
+  "tokens_in": 418,
+  "tokens_out": 329
+ },
+ {
+  "id": "income-tax-rates#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.04,
+  "tokens_in": 414,
+  "tokens_out": 44
+ },
+ {
+  "id": "capital-gains-tax/rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.52,
+  "tokens_in": 314,
+  "tokens_out": 85
+ },
+ {
+  "id": "capital-gains-tax/rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.3,
+  "tokens_in": 284,
+  "tokens_out": 49
+ },
+ {
+  "id": "capital-gains-tax/rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.33,
+  "tokens_in": 1413,
+  "tokens_out": 52
+ },
+ {
+  "id": "capital-gains-tax/rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.43,
+  "tokens_in": 539,
+  "tokens_out": 17
+ },
+ {
+  "id": "inheritance-tax#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.07,
+  "tokens_in": 575,
+  "tokens_out": 17
+ },
+ {
+  "id": "inheritance-tax#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.07,
+  "tokens_in": 654,
+  "tokens_out": 99
+ },
+ {
+  "id": "inheritance-tax#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.08,
+  "tokens_in": 446,
+  "tokens_out": 44
+ },
+ {
+  "id": "driving-licence-fees#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.96,
+  "tokens_in": 522,
+  "tokens_out": 17
+ },
+ {
+  "id": "driving-licence-fees#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.99,
+  "tokens_in": 388,
+  "tokens_out": 17
+ },
+ {
+  "id": "driving-licence-fees#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.81,
+  "tokens_in": 406,
+  "tokens_out": 31
+ },
+ {
+  "id": "driving-licence-fees#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.01,
+  "tokens_in": 385,
+  "tokens_out": 58
+ },
+ {
+  "id": "driving-licence-fees#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.33,
+  "tokens_in": 285,
+  "tokens_out": 42
+ },
+ {
+  "id": "driving-licence-fees#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.06,
+  "tokens_in": 381,
+  "tokens_out": 53
+ },
+ {
+  "id": "driving-licence-fees#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.99,
+  "tokens_in": 502,
+  "tokens_out": 68
+ },
+ {
+  "id": "driving-licence-fees#8",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.62,
+  "tokens_in": 547,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.38,
+  "tokens_in": 506,
+  "tokens_out": 70
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.96,
+  "tokens_in": 587,
+  "tokens_out": 52
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.22,
+  "tokens_in": 444,
+  "tokens_out": 73
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.45,
+  "tokens_in": 573,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.01,
+  "tokens_in": 610,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.14,
+  "tokens_in": 873,
+  "tokens_out": 48
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.03,
+  "tokens_in": 631,
+  "tokens_out": 47
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.47,
+  "tokens_in": 410,
+  "tokens_out": 59
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.55,
+  "tokens_in": 366,
+  "tokens_out": 165
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.74,
+  "tokens_in": 863,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.13,
+  "tokens_in": 589,
+  "tokens_out": 36
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.0,
+  "tokens_in": 717,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.79,
+  "tokens_in": 528,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "added",
+    "original": "",
+    "rewrite": "**Premium** - This is the amount you pay each month for health insurance. **Deductible** - This is the amount you must pay for health care before your insurance starts to help pay. **Coinsurance** - This is a percentage of the cost of a health care service that you pay. Medicare pays the rest. **Copayment** - This is a fixed amount you pay for a health care service. For example, you might pay $15 for a doctor visit."
+   }
+  ],
+  "seconds": 3.11,
+  "tokens_in": 387,
+  "tokens_out": 260
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.99,
+  "tokens_in": 1653,
+  "tokens_out": 410
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.87,
+  "tokens_in": 1600,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.09,
+  "tokens_in": 526,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.74,
+  "tokens_in": 772,
+  "tokens_out": 181
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.32,
+  "tokens_in": 568,
+  "tokens_out": 110
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.88,
+  "tokens_in": 503,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.65,
+  "tokens_in": 535,
+  "tokens_out": 45
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.1,
+  "tokens_in": 745,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.93,
+  "tokens_in": 965,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.4,
+  "tokens_in": 687,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.92,
+  "tokens_in": 1797,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.85,
+  "tokens_in": 537,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.78,
+  "tokens_in": 305,
+  "tokens_out": 92
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.59,
+  "tokens_in": 438,
+  "tokens_out": 65
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.32,
+  "tokens_in": 276,
+  "tokens_out": 63
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.38,
+  "tokens_in": 622,
+  "tokens_out": 83
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.82,
+  "tokens_in": 1345,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.94,
+  "tokens_in": 439,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#8",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.08,
+  "tokens_in": 434,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#9",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.22,
+  "tokens_in": 518,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.07,
+  "tokens_in": 242,
+  "tokens_out": 79
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.9,
+  "tokens_in": 2193,
+  "tokens_out": 228
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.27,
+  "tokens_in": 642,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.66,
+  "tokens_in": 788,
+  "tokens_out": 33
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.49,
+  "tokens_in": 641,
+  "tokens_out": 123
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.67,
+  "tokens_in": 309,
+  "tokens_out": 46
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.2,
+  "tokens_in": 398,
+  "tokens_out": 36
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.15,
+  "tokens_in": 454,
+  "tokens_out": 12
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.22,
+  "tokens_in": 363,
+  "tokens_out": 94
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.29,
+  "tokens_in": 638,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.83,
+  "tokens_in": 416,
+  "tokens_out": 175
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.9,
+  "tokens_in": 247,
+  "tokens_out": 101
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.24,
+  "tokens_in": 1042,
+  "tokens_out": 82
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.11,
+  "tokens_in": 342,
+  "tokens_out": 42
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.09,
+  "tokens_in": 2885,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 1.82,
+  "tokens_in": 324,
+  "tokens_out": 38
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.01,
+  "tokens_in": 794,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.08,
+  "tokens_in": 799,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.46,
+  "tokens_in": 652,
+  "tokens_out": 68
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.08,
+  "tokens_in": 1047,
+  "tokens_out": 17
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#4",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "full, uncovered months you were eligible to join Medicare drug coverage but didn’t (and didn’t have other creditable prescription drug coverage)",
+    "rewrite": "full months you were eligible to join Medicare drug coverage but didn't"
+   }
+  ],
+  "seconds": 2.92,
+  "tokens_in": 920,
+  "tokens_out": 281
+ },
+ {
+  "id": "medicare/providers-services/claims-appeals-complaints/appeals/original-medicare#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "if you also meet certain criteria",
+    "rewrite": ""
+   }
+  ],
+  "seconds": 2.23,
+  "tokens_in": 603,
+  "tokens_out": 37
+ }
+]

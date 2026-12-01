@@ -1,0 +1,173 @@
+[
+ {
+  "checker": "alibaba/qwen-3.5-35b-a3b",
+  "thinking": "off",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "file": "alibaba_qwen-3.5-35b-a3b-nothinking-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "sections": 91,
+  "not_answered": 0
+ },
+ {
+  "checker": "alibaba/qwen-3.5-35b-a3b",
+  "thinking": "off",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-plain3",
+  "file": "alibaba_qwen-3.5-35b-a3b-nothinking-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "file": "alibaba_qwen3.8-flash-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "sections": 91,
+  "not_answered": 0
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "low",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-low-plain3",
+  "file": "alibaba_qwen3.8-flash-low-on-alibaba_qwen3.8-flash-low-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "off",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-low-plain3",
+  "file": "alibaba_qwen3.8-flash-nothinking-on-alibaba_qwen3.8-flash-low-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "off",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-nothinking-plain3",
+  "file": "alibaba_qwen3.8-flash-nothinking-on-alibaba_qwen3.8-flash-nothinking-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "off",
+  "through": "Otari",
+  "run": "anthropic_claude-haiku-4.5-latest-plain3",
+  "file": "alibaba_qwen3.8-flash-nothinking-on-anthropic_claude-haiku-4.5-latest-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-haiku-4.5-latest",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "file": "anthropic_claude-haiku-4.5-latest-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "sections": 91,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-haiku-4.5-latest",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-plain3",
+  "file": "anthropic_claude-haiku-4.5-latest-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-haiku-4.5-latest",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-low-plain3",
+  "file": "anthropic_claude-haiku-4.5-latest-on-alibaba_qwen3.8-flash-low-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-haiku-4.5-latest",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-nothinking-plain3",
+  "file": "anthropic_claude-haiku-4.5-latest-on-alibaba_qwen3.8-flash-nothinking-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-haiku-4.5-latest",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "anthropic_claude-haiku-4.5-latest-plain3",
+  "file": "anthropic_claude-haiku-4.5-latest-on-anthropic_claude-haiku-4.5-latest-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-sonnet-5.5",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-low-plain3",
+  "file": "anthropic_claude-sonnet-5.5-on-alibaba_qwen3.8-flash-low-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-sonnet-5.5",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-nothinking-plain3",
+  "file": "anthropic_claude-sonnet-5.5-on-alibaba_qwen3.8-flash-nothinking-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "anthropic/claude-sonnet-5.5",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "anthropic_claude-haiku-4.5-latest-plain3",
+  "file": "anthropic_claude-sonnet-5.5-on-anthropic_claude-haiku-4.5-latest-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "google/gemini-3.7-flash",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "file": "google_gemini-3.7-flash-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  "sections": 91,
+  "not_answered": 0
+ },
+ {
+  "checker": "google/gemini-3.7-flash",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-plain3",
+  "file": "google_gemini-3.7-flash-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "google/gemini-3.7-flash",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-nothinking-plain3",
+  "file": "google_gemini-3.7-flash-on-alibaba_qwen3.8-flash-nothinking-plain3",
+  "sections": 147,
+  "not_answered": 0
+ },
+ {
+  "checker": "google/gemini-3.7-flash",
+  "thinking": "as it comes",
+  "through": "Otari",
+  "run": "anthropic_claude-haiku-4.5-latest-plain3",
+  "file": "google_gemini-3.7-flash-on-anthropic_claude-haiku-4.5-latest-plain3",
+  "sections": 147,
+  "not_answered": 0
+ }
+]
