@@ -44,3 +44,20 @@ footer { width: min(860px, 100vw - 32px); margin: 0 auto; padding: 20px 0 40px; 
   .lead { font-size: 20px; }
 }
 .after { margin-top: 12px; }
+.checks { list-style: none; padding: 0; margin-top: 28px; display: grid; gap: 14px; }
+.check { padding: 18px 18px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--white); }
+.check[data-status="not yet"] { background: transparent; border-color: var(--rule); }
+.check-head { display: flex; align-items: center; gap: 10px; }
+.num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--white); font: 700 15px/1 var(--plain); }
+.pill { padding: 4px 10px 5px; border-radius: 999px; font: 600 12.5px/1 var(--plain); background: var(--same); }
+.check[data-status="partly"] .pill { background: #d9d6cb; }
+.check[data-status="not yet"] .pill { background: transparent; box-shadow: inset 0 0 0 1.5px var(--soft); color: var(--soft); }
+.check[data-status="not yet"] .num { background: var(--soft); }
+.spec { margin-top: 12px; font: 400 17px/1.45 var(--official); }
+.spec + p { margin-top: 8px; font-size: 14.5px; color: var(--soft); }
+.run { margin-top: 12px; }
+.run button { appearance: none; min-height: 40px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--white); font: 600 14px/1.2 var(--plain); text-align: left; cursor: pointer; }
+.run button:disabled { opacity: 0.55; cursor: default; }
+.out { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #f1efe8; font: 400 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+.out[data-ok="false"] { box-shadow: inset 3px 0 0 var(--lost); }
+@media (min-width: 900px) { .check { padding: 22px 26px 20px; } .spec { font-size: 19px; } }

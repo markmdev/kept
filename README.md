@@ -86,6 +86,8 @@ With no key, "Watch a recorded run" feeds real rewrites and checker verdicts fro
 
 `results.html` computes every number it shows in the browser from the files in `benchmark/`: first how often the second agent missed a changed rule, then what reached the page on the page's own set-up, the checking models side by side, the code's refusals run by run (the same numbers `node benchmark/score.js` prints; a test holds them together), and the planted attacks.
 
+`conformance.html` goes through the specification's seven interoperability checks and runs each one this site shows, in the browser, on the same runtime with an in-browser stand-in model: the public files and their cross-site headers, one part through the internal writer and the page's own action, and an invalid network, a cycle, an over-budget request and a denied origin, each a small test network in `conformance/`. The three checks that need a second site are marked as not yet shown.
+
 Run it locally with the sponsor's server from the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) repository, which sends the cross-origin headers other agent sites need:
 
 ```
