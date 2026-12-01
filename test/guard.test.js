@@ -64,6 +64,11 @@ test("the same figures and limits in other words are accepted", () => {
     ["Pay by 5pm.", "Pay by 17:00."],
     ["The fee is £100-200.", "The fee is £100 to 200."],
     ["Your balance is −£100.", "You have a balance of -£100."],
+    ["If your pension is £86.45 a week or more, you will not get a payment.", "If your pension is at least £86.45 a week, you will not get a payment."],
+    ["You're not studying for 21 hours a week or more.", "You're not studying for 21 or more hours each week."],
+    ["Care costs that are less than or equal to 50% of your earnings.", "Care costs that are 50% or less of your earnings."],
+    ["Care costs that are less than or equal to 50% of your earnings.", "Care costs that are no more than 50% of your earnings."],
+    ["The carer must not be your spouse.", "The carer cannot be your spouse."],
   ]) assert.equal(check(original, rewrite).ok, true, rewrite);
 });
 

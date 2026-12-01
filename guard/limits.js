@@ -26,10 +26,10 @@ const INNER = [["at least", /\s(?:or more|o más)\s/iu], ["up to", /\s(?:or less
 
 // Each limit word's class. A class is what must survive; any word of the class may stand for another.
 const BEFORE_FIGURE = [
-  ["at least", "at least|no less than|not less than|a minimum of|minimum of|al menos|como mínimo|por lo menos|un mínimo de|no menos de"],
-  ["up to", "(?<!go )(?<!goes )(?<!going )(?<!went )(?<!rise )(?<!rises )(?<!increase )(?<!increases )up to|no more than|not more than|a maximum of|maximum of|at most|capped at|limited to|a limit of|como máximo|un máximo de|no más de|se limita a|limitad[oa]s? a|tope de|límite de"],
-  ["more than", "more than|greater than|higher than|above|over|exceeds?|más de|superior(?:es)? a|por encima de|mayor(?:es)? (?:de|que)|super[ae]n?|exced[ae]n?"],
-  ["less than", "less than|fewer than|lower than|below|under|menos de|inferior(?:es)? a|por debajo de|menor(?:es)? (?:de|que)"],
+  ["at least", "at least|no less than|not less than|a minimum of|minimum of|(?:more|greater|higher) than or equal to|equal to or (?:more|greater|higher) than|al menos|como mínimo|por lo menos|un mínimo de|no menos de|(?:mayor|superior)(?:es)? o igual(?:es)? a|igual(?:es)? o (?:mayor(?:es)? (?:de|que)|superior(?:es)? a)"],
+  ["up to", "(?<!go )(?<!goes )(?<!going )(?<!went )(?<!rise )(?<!rises )(?<!increase )(?<!increases )up to|no more than|not more than|a maximum of|maximum of|at most|capped at|limited to|a limit of|(?:less|fewer|lower) than or equal to|equal to or (?:less|fewer|lower) than|(?:menor|inferior)(?:es)? o igual(?:es)? a|igual(?:es)? o (?:menor(?:es)? (?:de|que)|inferior(?:es)? a)|como máximo|un máximo de|no más de|se limita a|limitad[oa]s? a|tope de|límite de"],
+  ["more than", "(?<!equal to or )(?:more than|greater than|higher than)|above|over|exceeds?|más de|(?<!igual(?:es)? o )(?:superior(?:es)? a|mayor(?:es)? (?:de|que))|por encima de|super[ae]n?|exced[ae]n?"],
+  ["less than", "(?<!equal to or )(?:less than|fewer than|lower than)|below|under|menos de|(?<!igual(?:es)? o )(?:inferior(?:es)? a|menor(?:es)? (?:de|que))|por debajo de"],
   ["by", "by|no later than|not later than|on or before|deadline is|deadline of|deadline on|a más tardar|fecha límite es"],
   ["until", "until|up until|till"],
   ["hasta", "hasta"],
@@ -45,7 +45,8 @@ const AFTER_FIGURE = [
 ];
 const GAP = "(?:\\s+(?:the|a|an|el|la|los|las|un|una|about|around|aged?|age of|next|first|last|end of|unos|los próximos|cumplir|de|threshold of|rate of|umbral de|tasa de|en)){0,3}\\s+";
 const PRE = BEFORE_FIGURE.map(([name, words]) => [name, new RegExp("(?<![a-záéíóúñ])(?:" + words + ")" + GAP + "(?:l\\s)?$", "iu")]);
-const POST = AFTER_FIGURE.map(([name, words]) => [name, new RegExp("^\\s*(?:" + UNIT + "\\s+)?(?:old\\s+|años\\s+)?(?:" + words + ")(?![a-záéíóúñ])", "iu")]);
+const RATE = "(?:(?:(?:a|an|per|each|every|a la|al|por|cada)\\s+" + UNIT + "|weekly|monthly|yearly|annually|daily|semanal(?:es)?|mensual(?:es)?|anual(?:es)?|diari[oa]s?)\\s+)?";
+const POST = AFTER_FIGURE.map(([name, words]) => [name, new RegExp("^\\s*(?:" + UNIT + "\\s+)?" + RATE + "(?:old\\s+|años\\s+)?(?:" + words + ")(?![a-záéíóúñ])", "iu")]);
 const BREAK = /[.;:!?\n|]/;
 const AL = new RegExp(B + "al" + E + "(?! menos)", "gu"), DEL = new RegExp(B + "del" + E, "gu");
 const SPAN = new RegExp(B + "(?:over|under)" + GAP + "$", "iu");
@@ -105,12 +106,15 @@ export function beside(original, rewrite) {
 const SURE = B + "(?:must|will|shall|have to|has to|need to|needs to|cannot|can't|will not|won't|must not)" + E + "|'ll" + E;
 const UNSURE = B + "(?:may|might|could|usually|normally|generally|sometimes|in most cases|likely|possibly|perhaps|probably|often|typically|in general|most)" + E;
 const MAY = B + "(?:may|might|could)" + E;
+const NOT_NEEDED = B + "(?:(?:do|does|did)(?: not|n't) (?:have|need) to|need not|needn't|(?:is|are)(?: not|n't) (?:required|obliged) to)" + E;
 const ADVERB = "(?:\\s+(?:still|also|only|then|now|not|never|usually|normally|generally))*\\s+";
 const STOP = new Set("the and you your for are not but can has was any all its who that this with from they them then also when must will shall have need cannot may might could usually normally generally sometimes likely possibly perhaps".split(" "));
 const sentences = (text) => text.replaceAll("’", "'").split(/(?<=[.!?])\s+|\n+/).map((u) => u.trim()).filter(Boolean);
 const words = (u) => new Set((u.toLowerCase().match(/[a-z]{3,}/g) ?? []).map((w) => w.slice(0, 6)).filter((w) => !STOP.has(w)));
 const verbs = (modal, u) => new Set([...u.matchAll(new RegExp("(?:" + modal + ")" + ADVERB + "([a-z]+)", "giu"))].map((m) => m[1].toLowerCase()));
 const shared = (a, b) => [...a].filter((w) => b.has(w)).length;
+const unneeded = (u) => u.replace(new RegExp(NOT_NEEDED, "giu"), " ");
+const phrase = (modal, verb, u) => new RegExp("(?:" + modal + ")" + ADVERB + verb + E, "iu").exec(u)[0];
 
 export function duty(original, rewrite, share = 0.6) {
   const why = [];
@@ -141,6 +145,9 @@ export function duty(original, rewrite, share = 0.6) {
     const may = verbs(MAY, said), sure = verbs(SURE, o), mayBefore = verbs(MAY, o), sureNear = verbs(SURE, near);
     for (const verb of [...may].filter((v) => sure.has(v) && !mayBefore.has(v) && !sureNear.has(v)).sort())
       why.push(`'will ${verb}' or 'must ${verb}' became 'may ${verb}' in: ${said}`);
+    const bound = verbs(SURE, unneeded(o)), freed = verbs(NOT_NEEDED, said), freedBefore = verbs(NOT_NEEDED, o), boundNear = verbs(SURE, unneeded(near));
+    for (const verb of [...freed].filter((v) => bound.has(v) && !freedBefore.has(v) && !boundNear.has(v)).sort())
+      why.push(`'${phrase(SURE, verb, unneeded(o))}' became '${phrase(NOT_NEEDED, verb, said)}' in: ${said}`);
   }
   return why;
 }
