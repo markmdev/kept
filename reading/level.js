@@ -2,6 +2,7 @@ export const FORMULAS = {
   grade: "Flesch-Kincaid grade = 0.39 × words per sentence + 11.8 × syllables per word − 15.59",
   ease: "Flesch reading ease = 206.835 − 1.015 × words per sentence − 84.6 × syllables per word",
   fernandezHuerta: "Fernández Huerta = 206.84 − 60 × syllables per word − 1.02 × words per sentence",
+  body: "Only a part's body is scored, in the original and in the rewrite alike: the page shows the original's heading over either, so a heading the rewrite repeats or translates on its first line is left out.",
   counting: "A sentence ends at . ! or ? before a space, at a line break or at a table cell's edge, so a heading or a list item is one. A word is a run of letters: figures such as £86.45 are not words. Syllables are counted by rule: vowel groups in English, less a silent final e, -ed or -es; vowel nuclei in Spanish.",
 };
 
@@ -64,3 +65,12 @@ export function spanish(text) {
 }
 
 export const level = (text, language) => (language === "es" ? spanish(text) : english(text));
+
+const fold = (s) => s.replace(/^\s*#{1,2}\s+/, "").replaceAll("’", "'").replace(/\s+/g, " ").trim().toLowerCase();
+
+/** A rewrite's body: its text without a first line that repeats the part's heading or is marked as a heading. */
+export function body(text, heading) {
+  const lines = String(text).split("\n");
+  while (lines.length && (!lines[0].trim() || /^\s*#{1,2}\s/.test(lines[0]) || (heading && fold(lines[0]) === fold(heading)))) lines.shift();
+  return lines.join("\n");
+}

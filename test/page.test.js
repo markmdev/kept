@@ -57,3 +57,18 @@ test("Kept's Compare marks the original column English and a Spanish rewrite's c
   assert.deepEqual([langs(rows[0], '<div class="o"'), langs(rows[0], '<div class="p"')], [[null], [null]]);
   for (const row of rows.slice(1)) assert.deepEqual([langs(row, '<div class="o"'), langs(row, '<div class="p"')], [["en"], ["es"]]);
 });
+
+test("a rewrite that returns Claro's English unchanged, with or without its heading, shows the same reading grade as the original", async () => {
+  const { $ } = fakeDocument();
+  await startPage({ ...claro, load: async () => claroPage(read("second/irs-simple-ira.json")) });
+  const s0 = reading.sections.get("s0");
+  assert.equal(s0.heading, "Withdrawals from SIMPLE IRAs");
+  for (const rewrite of [s0.text, `${s0.heading}\n${s0.text}`, `## ${s0.heading}\n\n${s0.text}`]) {
+    const run = reading.start("plain", ["s0"]);
+    assert.equal(reading.proposeRewrite("s0", rewrite, run).ok, true);
+    assert.equal(reading.getRewrite("s0", "checker", run).ok, true);
+    assert.equal(reading.recordCheck("s0", "same", [], "checker").ok, true);
+    const [, before, after] = /<p class="level">[^<]*<b>([\d.]+) → ([\d.]+)<\/b>/.exec($("#parts").innerHTML);
+    assert.equal(after, before, rewrite.slice(0, 40));
+  }
+});

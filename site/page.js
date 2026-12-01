@@ -8,7 +8,7 @@ import { shapeKeySheet } from "./sheet.js";
 import { readWithin } from "./run.js";
 import { words } from "./words.js";
 import { replaySeconds } from "./replay.js";
-import { english, level } from "../reading/level.js";
+import { body, english, level } from "../reading/level.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
@@ -173,12 +173,13 @@ function markLine(section) {
 }
 
 function readingLine(section) {
+  const rewrite = body(section.rewrite, section.heading);
   if (section.style === "es") {
-    const ease = level(section.rewrite, "es").fernandezHuerta;
+    const ease = level(rewrite, "es").fernandezHuerta;
     return ease === null ? "" : `<p class="level">${say().spanishEase(Math.round(ease))}</p>`;
   }
-  const before = english(`${section.heading ?? ""}\n${section.text}`).grade;
-  const after = level(section.rewrite, "en").grade;
+  const before = english(section.text).grade;
+  const after = level(rewrite, "en").grade;
   if (before === null || after === null) return "";
   return `<p class="level">${say().englishGrade(before.toFixed(1), after.toFixed(1))}</p>`;
 }
