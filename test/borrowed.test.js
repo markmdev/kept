@@ -199,10 +199,10 @@ test("Claro's build ships every module its page imports", async () => {
   const { execFileSync } = await import("node:child_process");
   const { existsSync, mkdtempSync, writeFileSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
-  const origins = new URL(`file://${mkdtempSync(`${tmpdir()}/claro-`)}/origins.json`);
-  writeFileSync(origins, JSON.stringify({ kept: "https://kept.test", second: "https://claro.test" }));
-  execFileSync("node", [new URL("../second/build.mjs", import.meta.url).pathname, origins.pathname]);
-  const dist = new URL("../second/dist/", import.meta.url);
+  const folder = mkdtempSync(`${tmpdir()}/claro-`);
+  writeFileSync(`${folder}/origins.json`, JSON.stringify({ kept: "https://kept.test", second: "https://claro.test" }));
+  execFileSync("node", [new URL("../second/build.mjs", import.meta.url).pathname, `${folder}/origins.json`, `${folder}/dist`]);
+  const dist = new URL(`file://${folder}/dist/`);
   const seen = new Set();
   const missing = [];
   const walk = (file) => {

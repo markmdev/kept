@@ -4,7 +4,7 @@ import { claroPage } from "../site/claro.js";
 
 const root = new URL("../", import.meta.url);
 const here = new URL("./", import.meta.url);
-const dist = new URL("dist/", here);
+const dist = process.argv[3] ? new URL(`file://${process.argv[3].replace(/\/?$/, "/")}`) : new URL("dist/", here);
 const origins = JSON.parse(readFileSync(process.argv[2] ?? new URL("origins.json", root), "utf8"));
 const withOrigins = (text) => text.replaceAll("KEPT_ORIGIN", origins.kept).replaceAll("SECOND_ORIGIN", origins.second);
 
