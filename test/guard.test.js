@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { pairs } from "../benchmark/load.js";
-import { compare, recount } from "../guard/facts.js";
+import { compare, counted, recount } from "../guard/facts.js";
 import { check, guard } from "../guard/index.js";
 import { beside, duty, lists } from "../guard/limits.js";
 
@@ -180,4 +180,20 @@ test("a numeric date is one date, in the order the source writes its dates", () 
   assert.deepEqual(check(original, "Send it by April 6, 2026.", { dateOrder: "mdy" }).reasons, []);
   assert.equal(check(original, "Send it by April 6, 2026.").ok, false);
   assert.deepEqual(check("Coverage lost on or after 12/18/2015.", "Coverage lost on or after 18/12/2015.", { dateOrder: "mdy" }).reasons, []);
+});
+
+test("'once a month' and 'monthly' are one figure given once, in either direction, but a second 'once a month' can't go", () => {
+  for (const [a, b] of [["You are paid once a month.", "You are paid monthly."], ["The one-per-year limit applies.", "The limit applies annually."]]) {
+    assert.deepEqual(check(a, b).reasons, [], b);
+    assert.deepEqual(check(b, a).reasons, [], a);
+  }
+  const said = check("You are paid once a month. You report your earnings once a month.", "You are paid once a month. You report your earnings.");
+  assert.match(said.reasons.join("; "), /given fewer times than in the original: 1\/mo/);
+});
+
+test("'once' before a counted noun or in a Spanish phrase is the Spanish eleven; alone in English it is one", () => {
+  assert.equal(check("Se permiten once transferencias al año.", "Se permite 1 transferencia al año.", { sameLanguage: false }).ok, false);
+  assert.equal(check("Se permiten 11 transferencias al año.", "Se permiten once transferencias al año.", { sameLanguage: false }).ok, true);
+  assert.deepEqual("once a year|once per month|once every week".split("|").map((t) => [...counted(t).keys()]), [["rate:1/y"], ["rate:1/mo"], ["rate:1/w"]]);
+  assert.deepEqual([...counted("once veces al año").keys()], ["rate:11/y"]);
 });

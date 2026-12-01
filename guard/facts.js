@@ -31,12 +31,13 @@ export const B = "(?<![\\p{L}\\p{N}_])", E = "(?![\\p{L}\\p{N}_])";
 // How often something may happen: "one-per-year", "once a month", "1 transferencia al año", "dos veces al año".
 // "un" and "una" count only in "una vez": elsewhere they are the article.
 const COUNT = "(\\d+|one|once|twice|" + longestFirst(Object.keys(WORDS)) + "|un|una)(?:[\\s-]+(times|veces|vez))?";
-const EVERY = "(?:per|an?|each|every|in an?|al|por|cada|a la|a el|en una?)";
+const EVERY = "(per|an?|each|every|in an?|al|por|cada|a la|a el|en una?)";
+const ENGLISH = new Set(["per", "a", "an", "each", "every", "in a", "in an", "day", "days", "week", "weeks", "month", "months", "year", "years", "hour", "hours", "minute", "minutes"]);
 const NOUN = "(?!(?:the|del|los|las|and|que|for|per|each|every|cada|por|" + longestFirst(Object.keys(UNITS)) + ")" + E + ")\\p{L}{3,}";
-export const FREQUENCY = B + COUNT + "(?:[\\s-]+" + NOUN + ")?[\\s-]+" + EVERY + "[\\s-]+" + UNIT + E;
-function rate(count, times, unit) {
+export const FREQUENCY = B + COUNT + "(?:[\\s-]+(" + NOUN + "))?[\\s-]+" + EVERY + "[\\s-]+" + UNIT + E;
+function rate(count, times, noun, every, unit) {
   if ((count === "un" || count === "una") && times !== "vez") return null;
-  const n = count === "once" ? (times === "veces" ? 11 : 1) : count === "one" || count === "un" || count === "una" ? 1 : count === "twice" ? 2 : WORDS[count] ?? Number(count);
+  const n = count === "once" ? (!times && !noun && ENGLISH.has(every) && ENGLISH.has(unit) ? 1 : 11) : count === "one" || count === "un" || count === "una" ? 1 : count === "twice" ? 2 : WORDS[count] ?? Number(count);
   return `rate:${n}/${UNITS[unit]}`;
 }
 // "paid monthly" and "paid once a month" say the same.
@@ -44,7 +45,9 @@ const EACH = {
   y: ["yearly|annual|annually|anual|anuales|anualmente", "year|año"], mo: ["monthly|mensual|mensuales|mensualmente", "month|mes"],
   w: ["weekly|semanal|semanales|semanalmente", "week|semana"], d: ["daily|diari[oa]s?|diariamente", "day|día"], h: ["hourly", "hour|hora"], min: ["", "minute|minuto"],
 };
-const said = (unit, text) => new RegExp(B + "(?:" + EACH[unit][0] + "|(?:each|every|a|per|cada|al|por|a la)[\\s-]+(?:" + EACH[unit][1] + "))" + E, "iu").test(text);
+const each = (unit) => new RegExp(B + "(?:" + EACH[unit][0] + "|(?:each|every|a|per|cada|al|por|a la)[\\s-]+(?:" + EACH[unit][1] + "))" + E, "giu");
+const said = (unit, text) => each(unit).test(text);
+const mentions = (unit, text) => (text.replace(new RegExp(FREQUENCY, "giu"), " ").match(each(unit)) ?? []).length;
 const once = (f, text) => { const m = /^rate:1\/(\w+)$/.exec(f); return m && said(m[1], text); };
 // A numeric date, 04/06/2026 or 4.6.26: day first or month first as the source writes its dates, unless one of
 // the two can only be a day.
@@ -100,7 +103,7 @@ export function counted(text, dateOrder = "dmy") {
   take(B + "(\\d{1,2})(?:[:.](\\d{2}))?\\s?(am|pm|a\\.\\s?m\\.|p\\.\\s?m\\.)", (m) => `time:${pad(Number(m[1]) % 12 + (m[3][0] === "p" ? 12 : 0))}:${m[2] || "00"}`);
   take(B + "([01]?\\d|2[0-3]):([0-5]\\d)" + E + "(?:\\s?(?:h|horas)" + E + ")?", (m) => `time:${pad(Number(m[1]))}:${m[2]}`);
   take(B + "(midnight|medianoche|midday|noon|mediodía)" + E, (m) => "time:" + ({ medianoche: "midnight", noon: "midday", "mediodía": "midday" }[m[1]] ?? m[1]));
-  take(FREQUENCY, (m) => rate(m[1], m[2], m[3]));
+  take(FREQUENCY, (m) => rate(m[1], m[2], m[3], m[4], m[5]));
   // plan and form identifiers keep their letter: 401(k) is not 401(b)
   take(B + "(\\d+)\\(([a-z])\\)", (m) => `code:${m[1]}(${m[2]})`);
   // counted periods, in figures or in words
@@ -146,6 +149,7 @@ export function recount(original, rewrite, dateOrder) {
     return out;
   };
   const a = same(counted(original, dateOrder)), b = same(counted(rewrite, dateOrder));
+  for (const unit of [...a.keys()].map((f) => /^rate:1\/(\w+)$/.exec(f)?.[1]).filter(Boolean)) b.set(`rate:1/${unit}`, (b.get(`rate:1/${unit}`) ?? 0) + mentions(unit, rewrite));
   return {
     fewer: [...a.keys()].filter((f) => (b.get(f) ?? 0) < a.get(f)).sort(),
     more: [...b.keys()].filter((f) => b.get(f) > (a.get(f) ?? 0)).sort(),
