@@ -1,4 +1,8 @@
+import { OpenRouterConnect } from "../runtime/openrouter-connect.js";
+import { OtariConnect } from "../runtime/otari-connect.js";
+
 const MEASURED_MODEL = "Qwen 3.8 Flash";
+const modelLabel = (id) => ({ "google/gemma-4-31b-it:free": "Gemma 4 31B" })[id] ?? id;
 
 function block(cls, html) {
   const el = document.createElement("section");
@@ -25,7 +29,7 @@ export function shapeKeySheet(root, { publisher }) {
   if (otari) {
     otari.textContent = "Connect with Otari";
     const first = block("way-otari", `<h3>Read it live with Otari</h3>
-      <p>Sign in at otari.ai and approve a key for this page: nothing to copy. It runs <b>${MEASURED_MODEL}</b>, the model we measured, within the spending limit you set there.</p>`);
+      <p>Sign in at otari.ai and approve a key for this page: nothing to copy. It runs <b>${MEASURED_MODEL}</b> with low thinking, the set-up we measured. Otari suggests a $${OtariConnect.SUGGESTED_LIMIT} spending limit for the key, and you can change it there.</p>`);
     first.append(otari);
     way.append(first);
   }
@@ -55,7 +59,7 @@ export function shapeKeySheet(root, { publisher }) {
       openrouter.classList.add("ghost");
       const free = document.createElement("p");
       free.className = "where";
-      free.textContent = "OpenRouter signs you in with nothing to copy, and uses a free model with a daily limit.";
+      free.textContent = `OpenRouter signs you in with nothing to copy. It uses ${modelLabel(OpenRouterConnect.MODEL)}, a free model with a daily request limit, which we haven’t measured.`;
       paste.append(openrouter, free);
     }
     way.append(paste);

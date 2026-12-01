@@ -56,4 +56,8 @@ for (const langchain of [false, true]) {
   test(`${runner} sends no thinking setting with a model the visitor chose`, async () => {
     assert.deepEqual(await oneTurn({ network: kept, modelOverride: "google/gemini-3.7-flash", langchain }), [["google/gemini-3.7-flash", undefined]]);
   });
+
+  test(`${runner} keeps the network's thinking when the visitor picks the network's own model, as Connect with Otari does`, async () => {
+    assert.deepEqual(await oneTurn({ network: kept, modelOverride: "alibaba/qwen3.8-flash", langchain }), [["alibaba/qwen3.8-flash", "low"]]);
+  });
 }

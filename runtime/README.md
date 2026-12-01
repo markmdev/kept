@@ -93,7 +93,8 @@ Edited files. Each one has a line near its top saying that it was changed:
 - `model.js`, `engine.js`, `runner.js`, `llm.js` and `langchain-runner.mjs` (and its
   bundle in `generated/`) send an agent's `llm_config.reasoning_effort` to the provider as
   `reasoning_effort`, beside the model it is declared with. A partner network gets this
-  site's front agent's setting along with its model. A model the visitor chose gets none.
+  site's front agent's setting along with its model. A model the visitor chose gets none,
+  unless it is the model this site names, as Connect with Otari picks: that keeps the site's setting.
 - `engine.js` and `runner.js` let a page run its network once per part, side by side:
   `engine.run(text, { alone, signal, onAgentCall })`. `alone` keeps the run out of the
   chat's history, both ways. `signal` cancels the run: its model calls, a partner
