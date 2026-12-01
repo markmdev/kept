@@ -40,8 +40,13 @@ function num(s) {
 }
 const pad = (n) => String(n).padStart(2, "0");
 
+export const halves = (text) => text
+  .replace(/(\d)\s?½/gu, "$1.5")
+  .replace(new RegExp("(?<![\\d.,])(\\d+)(\\s+(?:years?|años?|horas?|hours?))?\\s+(?:and a half|y medi[oa])" + E, "giu"), "$1.5$2");
+
 /** Each figure of a text in its fixed form, with how many times the text gives it: a Map. */
 export function counted(text) {
+  text = halves(text);
   text = text.replace(/(?<=[a-z,] )May(?![\p{L}\p{N}_])/gu, "mayo");      // "May" inside a sentence is the month; "may" is not
   text = text.replace(/^\s*\d{1,2}[.)]\s/gm, "");                         // the numbers of a numbered list are not the page's figures
   let t = " " + text.toLowerCase().replaceAll(" ", " ").replaceAll("’", "'").replaceAll("*", "") + " ";
