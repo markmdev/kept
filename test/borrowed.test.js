@@ -170,8 +170,8 @@ test("on Claro, Kept's writer gets Claro's own original from Claro's code, not t
     const copied = "Section s3. Style: Spanish.\n<original>\nNo hay multa de la Part D.\n</original>";
     const model = new CopyingFront(copied, S3_SPANISH);
     const engine = standIn(new Engine({ originUrl: CLARO }), model);
-    const config = parseHocon(withOrigins(readFileSync(new URL("../second/medicare_reader.hocon", import.meta.url), "utf8")));
-    engine.top = { network: new AgentNetwork(config, "medicare_reader"), base: CLARO, manifest: JSON.parse(withOrigins(readFileSync(new URL("../second/agent-manifest.json", import.meta.url), "utf8"))), llm: model };
+    const config = parseHocon(withOrigins(readFileSync(new URL("../second/claro_reader.hocon", import.meta.url), "utf8")));
+    engine.top = { network: new AgentNetwork(config, "claro_reader"), base: CLARO, manifest: JSON.parse(withOrigins(readFileSync(new URL("../second/agent-manifest.json", import.meta.url), "utf8"))), llm: model };
     engine.userRouter = { baseUrl: "https://router.test" };
     engine.onConsent = async () => "always";
     reading.start("es", ["s3"]);

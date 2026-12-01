@@ -2,9 +2,9 @@
   "brand": "Claro",
   "networks": [
     {
-      "name": "medicare_reader",
+      "name": "claro_reader",
       "front_man": "page_reader",
-      "hocon": "./medicare_reader.network.json",
+      "hocon": "./claro_reader.network.json",
       "description": "Reads a Medicare.gov page in plain English or Spanish with a writer and a second agent borrowed from Kept. The page checks their work with its own code before showing it.",
       "tags": [
         "agentified-website"
@@ -29,7 +29,7 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "medicare_reader",
+    "network": "claro_reader",
     "front_man": "page_reader",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
@@ -41,13 +41,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "medicare_reader",
+        "network": "claro_reader",
         "front_man": "page_reader",
         "aliases": [
-          "medicare_reader",
+          "claro_reader",
           "page_reader"
         ],
-        "url": "medicare_reader"
+        "url": "claro_reader"
       }
     ],
     "imports": [],

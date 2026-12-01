@@ -70,7 +70,7 @@ async function borrowAcrossOrigins({ ask }) {
   return {
     ok: !!fetched,
     lines: [
-      `The caller is Claro’s network medicare_reader, loaded from ${host(second)}, reading its part “${part.heading}”.`,
+      `The caller is Claro’s network claro_reader, loaded from ${host(second)}, reading its part “${part.heading}”.`,
       ...asked,
       fetched ? `Then it fetched ${fetched.fetchedUrls.manifest} and ${fetched.fetchedUrls.hocon.replace("/./", "/")}, the exact network named plain_words.` : "Nothing was fetched from Kept.",
       `Agents that ran, all in this tab: ${agents.join(", ")}.`,

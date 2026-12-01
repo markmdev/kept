@@ -1,6 +1,8 @@
 {
   "version": 1,
   "networks": {
-    "medicare_reader": {}
+    "claro_reader": {
+      "plain_words": "KEPT_ORIGIN/plain_words"
+    }
   }
 }

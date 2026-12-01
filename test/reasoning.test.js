@@ -11,7 +11,7 @@ import { runAgent } from "../runtime/runner.js";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const kept = new AgentNetwork(JSON.parse(read("kept.network.json")), "kept");
 const plainWords = new AgentNetwork(JSON.parse(read("plain_words.network.json")), "plain_words");
-const caller = new AgentNetwork({ ...parseHocon(read("second/medicare_reader.hocon")), llm_config: { model_name: "google/gemini-3.7-flash", reasoning_effort: "high" } }, "medicare_reader");
+const caller = new AgentNetwork({ ...parseHocon(read("second/claro_reader.hocon")), llm_config: { model_name: "google/gemini-3.7-flash", reasoning_effort: "high" } }, "claro_reader");
 
 let provider, router;
 const sent = [];

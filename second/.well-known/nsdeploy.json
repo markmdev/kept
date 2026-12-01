@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "medicare_reader",
+      "network": "claro_reader",
       "front_man": "page_reader",
       "aliases": [
-        "medicare_reader",
+        "claro_reader",
         "page_reader"
       ],
-      "url": "medicare_reader"
+      "url": "claro_reader"
     }
   ],
   "imports": [],

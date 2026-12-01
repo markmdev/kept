@@ -15,11 +15,11 @@ if (existsSync(new URL("benchmark/live", root))) cpSync(new URL("benchmark/live"
 if (existsSync(new URL("test-networks", here))) {
   cpSync(new URL("test-networks", here), new URL("test-networks", dist), { recursive: true });
 }
-for (const file of ["index.html", "agent-manifest.json", "agent-mcp.json", ".well-known/nsdeploy.json", ".well-known/nsdeploy-agent.json", "links.json", "_headers", "_redirects", "medicare_reader.hocon"]) {
+for (const file of ["index.html", "agent-manifest.json", "agent-mcp.json", ".well-known/nsdeploy.json", ".well-known/nsdeploy-agent.json", "links.json", "_headers", "_redirects", "claro_reader.hocon"]) {
   writeFileSync(new URL(file, dist), withOrigins(readFileSync(new URL(file, here), "utf8")));
 }
-const network = parseHocon(readFileSync(new URL("medicare_reader.hocon", dist), "utf8"));
-writeFileSync(new URL("medicare_reader.network.json", dist), `${JSON.stringify(network, null, 2)}\n`);
+const network = parseHocon(readFileSync(new URL("claro_reader.hocon", dist), "utf8"));
+writeFileSync(new URL("claro_reader.network.json", dist), `${JSON.stringify(network, null, 2)}\n`);
 const sections = JSON.parse(readFileSync(new URL("benchmark/sections.json", root), "utf8"));
 writeFileSync(new URL("page.json", dist), `${JSON.stringify(medicarePage(sections), null, 2)}\n`);
 writeFileSync(new URL("origins.json", dist), `${JSON.stringify(origins, null, 2)}\n`);

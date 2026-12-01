@@ -1,6 +1,6 @@
 /agent-manifest.json
   Access-Control-Allow-Origin: *
-/medicare_reader.network.json
+/claro_reader.network.json
   Access-Control-Allow-Origin: *
 /agent-mcp.json
   Access-Control-Allow-Origin: *
