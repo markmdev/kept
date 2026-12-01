@@ -110,7 +110,7 @@ export class Reading {
     if (section.state !== "writing") return { ok: false, reason: `Section ${section.id} is not waiting for a rewrite. Its answer is final.` };
     const rewrite = String(text || "").trim();
     if (!rewrite) return { ok: false, reason: "The rewrite is empty." };
-    const said = check(this.original(section), (section.heading ? `${section.heading}\n` : "") + rewrite, { sameLanguage: STYLES[section.style].sameLanguage });
+    const said = check(this.original(section), (section.heading ? `${section.heading}\n` : "") + rewrite, { sameLanguage: STYLES[section.style].sameLanguage, dateOrder: this.page.dateOrder });
     if (!said.ok) {
       this.set(section.id, { state: "held", rewrite, held: { by: "code", reasons: said.reasons } });
       return { ok: false, reasons: said.reasons, reason: "The page keeps this section in its original words. Do not offer another rewrite." };

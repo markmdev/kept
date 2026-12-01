@@ -10,6 +10,7 @@ export function claroPage(copy) {
     source: copy.source,
     publisher: copy.publisher,
     lang: "es",
+    dateOrder: "mdy",
     copied: copy.copied,
     updated: copy.updated,
     sections: copy.sections.map((s, n) => ({ id: `s${n}`, heading: s.heading, text: s.text })),

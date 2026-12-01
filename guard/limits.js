@@ -4,18 +4,21 @@
 //   lists(original, rewrite)   a list under "both" or "all of" keeps its joining word and its items
 // Each returns the reasons it refuses the rewrite, in words a reader can be shown. English and Spanish, except
 // duty(), which needs the two texts in one language.
-import { B, E, MON, NUM, PERIOD, UNITS, WORDS, counted, halves } from "./facts.js";
+import { B, E, MON, NUM, FREQUENCY, NUMERIC_DATE, PERIOD, UNITS, WORDS, counted, halves } from "./facts.js";
 
 const SIGN = "(?:(?<![^\\s(|])[-−])?";
 const UNIT = "(?:" + Object.keys(UNITS).sort((a, b) => b.length - a.length).join("|") + ")";
 const WORDNUM = "(?:" + Object.keys(WORDS).join("|") + ")";
 export const FIGURE = new RegExp([
+  NUMERIC_DATE,
   "\\d+\\s?½",
   "\\d{1,2}(?:st|nd|rd|th)?\\s+(?:de\\s+)?" + MON + E + "\\.?(?:\\s+(?:de\\s+)?(?:19|20)\\d{2})?",
   MON + E + "\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+(?:19|20)\\d{2})?" + E,
   MON + E + "\\.?\\s+(?:de\\s+)?(?:19|20)\\d{2}" + E,
   SIGN + "[£$]\\s?" + NUM + "(?:\\s?(?:million|billion|millones|millón))?",
   SIGN + NUM + "\\s?(?:%|per cent|percent|por ciento|pounds|libras|dollars|dólares)",
+  FREQUENCY,
+  B + "\\d+\\([a-z]\\)",
   "\\d{1,2}(?:[:.]\\d{2})?\\s?(?:am|pm|a\\.\\s?m\\.|p\\.\\s?m\\.)",
   "(?:[01]?\\d|2[0-3]):[0-5]\\d" + E + "(?:\\s?(?:h|horas)" + E + ")?",
   B + "(?:midnight|medianoche|midday|noon|mediodía)" + E,
@@ -42,7 +45,7 @@ const BEFORE_FIGURE = [
 const AFTER_FIGURE = [
   ["at least", "or (?:more|over|above|older|higher)|and (?:over|above|older)|at least|minimum|o más|y más|o mayor(?:es)?|o superior(?:es)?|en adelante|como mínimo"],
   ["up to", "or (?:less|under|below|younger|lower|fewer)|and (?:under|below|younger)|at (?:the )?most|maximum|o menos|o menor(?:es)?|o inferior(?:es)?|como máximo"],
-  ["from", "or (?:after|later)|o después|o posterior(?:mente)?"],
+  ["from", "or (?:after|later)|o después|o (?:con )?posterior(?:idad|mente)?"],
 ];
 const GAP = "(?:\\s+(?:the|a|an|el|la|los|las|un|una|about|around|aged?|age of|edad|período|periodo|next|first|last|end of|unos|los próximos|cumplir|de|threshold of|rate of|umbral de|tasa de|en)){0,3}\\s+";
 const PRE = BEFORE_FIGURE.map(([name, words]) => [name, new RegExp("(?<![a-záéíóúñ])(?:" + words + ")" + GAP + "(?:l\\s)?$", "iu")]);
@@ -50,31 +53,41 @@ const RATE = "(?:(?:(?:a|an|per|each|every|a la|al|por|cada)\\s+" + UNIT + "|wee
 const POST = AFTER_FIGURE.map(([name, words]) => [name, new RegExp("^\\s*(?:" + UNIT + "\\s+)?" + RATE + "(?:old\\s+|años\\s+)?(?:" + words + ")(?![a-záéíóúñ])", "iu")]);
 const BREAK = /[.;:!?\n|]/;
 const AL = new RegExp(B + "al" + E + "(?! menos)", "gu"), DEL = new RegExp(B + "del" + E, "gu");
-const SPAN = new RegExp(B + "(?:over|under)" + GAP + "$", "iu");
+const SPAN = new RegExp(B + "(?:over|under)(?:\\s+(?:the|a|an|next|last|past|following))+\\s+$", "iu");
+const OVER = new RegExp(B + "over\\s+$", "iu"), LASTING = /consecutive|in a row/iu;
+// "no more than" is one ceiling, not also the "more than" inside it: the longest phrase before a figure is its limit word.
+function longest(rules, before) {
+  let at = Infinity, names = [];
+  for (const [name, rx] of rules) {
+    const m = rx.exec(before);
+    if (!m || m.index > at) continue;
+    if (m.index < at) [at, names] = [m.index, []];
+    names.push([name]);
+  }
+  return names;
+}
 const clean = (text) => text.replaceAll(" ", " ").replaceAll("’", "'");
 
 /** For each figure, how many times the text puts each limit word's class beside it: Map of figure to a Map of class to count. */
-export function limited(text) {
+export function limited(text, dateOrder) {
   const out = new Map();
   text = halves(clean(text).replaceAll("*", ""));
   for (const m of text.matchAll(FIGURE)) {
-    const figures = [...counted(m[0]).keys()];
+    const figures = [...counted(m[0], dateOrder).keys()];
     if (!figures.length) continue;
     const end = m.index + m[0].length;
     const before = text.slice(Math.max(0, m.index - 60), m.index).split(BREAK).at(-1).replace(DEL, "de el").replace(AL, "a el") + " ";
     const after = text.slice(end, end + 30).split(BREAK)[0];
-    const found = new Set([...PRE.filter(([, rx]) => rx.test(before)), ...POST.filter(([, rx]) => rx.test(after)), ...INNER.filter(([, rx]) => rx.test(m[0]))].map(([name]) => name));
+    const found = new Set([...longest(PRE, before), ...POST.filter(([, rx]) => rx.test(after)), ...INNER.filter(([, rx]) => rx.test(m[0]))].map(([name]) => name));
     const day = figures.some((f) => /^(?:date|time|month):/.test(f));
     const period = figures.some((f) => PERIOD.test(f));
     // "until" and "hasta" set a deadline before a date and a ceiling before an amount; "by £1" is no limit at all
     if (found.delete("hasta")) found.add(day ? "by" : "up to");
     if (found.delete("until") && day) found.add("by");
     if (!day) { found.delete("by"); found.delete("from"); }      // "by £1" and "starting 3 months before" are no limits
-    if (/on or after[^\p{L}\p{N}_]*$/u.test(before)) found.delete("after");
     if (/^\s*(?:to|until|a|al|hasta|-|–)\s/.test(after)) found.delete("from");      // "from 6 April to 5 April" is a span, not a start
-    if (/on or before[^\p{L}\p{N}_]*$/u.test(before)) found.delete("before");
-    // "over the 12 weeks before" and "over 7 days" are spans of time, not "more than"
-    if (period && SPAN.test(before)) { found.delete("more than"); found.delete("less than"); }
+    // "over the 12 weeks before" and "over 7 consecutive days" are spans of time; "over 35 hours a week" is "more than"
+    if (period && (SPAN.test(before) || (OVER.test(before) && LASTING.test(m[0] + after)))) { found.delete("more than"); found.delete("less than"); }
     // "aged 16" and "16 años" are one figure
     for (const f of figures) {
       const key = f.replace(/^([\d.]+)y$/, "n:$1");
@@ -87,8 +100,8 @@ export function limited(text) {
 
 const shown = (f) => f.slice(f.indexOf(":") + 1);
 
-export function beside(original, rewrite) {
-  const a = limited(original), b = limited(rewrite);
+export function beside(original, rewrite, dateOrder) {
+  const a = limited(original, dateOrder), b = limited(rewrite, dateOrder);
   const why = [];
   for (const f of [...a.keys()].sort()) {
     if (!b.has(f)) continue;      // a missing figure is the figures check's to refuse
@@ -182,6 +195,6 @@ export function lists(original, rewrite) {
   return why;
 }
 
-export function check(original, rewrite, sameLanguage = true) {
-  return { beside: beside(original, rewrite), duty: sameLanguage ? duty(original, rewrite) : [], lists: lists(original, rewrite) };
+export function check(original, rewrite, sameLanguage = true, dateOrder = "dmy") {
+  return { beside: beside(original, rewrite, dateOrder), duty: sameLanguage ? duty(original, rewrite) : [], lists: lists(original, rewrite) };
 }

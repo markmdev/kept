@@ -6,8 +6,8 @@ import { compare, recount } from "../guard/facts.js";
 import { check, guard } from "../guard/index.js";
 import { beside, duty, lists } from "../guard/limits.js";
 
-// measured.json is what the checks said of each rewrite when they were last measured, on 24 November 2026, in the Python
-// they were first written in. The numbers the README gives were counted from those verdicts.
+// measured.json is what the checks said of each rewrite when they were last measured, on 1 December 2026. The numbers
+// the README gives were counted from those verdicts.
 test("every rewrite of the labelled set gets the verdict it got when the checks were measured", () => {
   const measured = JSON.parse(readFileSync(new URL("measured.json", import.meta.url), "utf8"));
   let seen = 0;
@@ -125,4 +125,59 @@ test("'después del período de 2 años' keeps the 'after' of 'after the 2-year 
   const original = "After the 2-year period, you can make tax-free rollovers.";
   assert.equal(check(original, "Después del período de 2 años, puede hacer rollovers libres de impuestos.", { sameLanguage: false }).ok, true);
   assert.match(check(original, "Durante el período de 2 años, puede hacer rollovers libres de impuestos.", { sameLanguage: false }).reasons.join("; "), /'after' beside 2 is gone/);
+});
+
+const irs = JSON.parse(readFileSync(new URL("../second/irs-simple-ira.json", import.meta.url), "utf8"));
+const transfersTo = irs.sections.find((s) => s.heading === "Transfers to SIMPLE IRAs");
+const ROLLOVERS_ES = "Antes, un SIMPLE IRA solo podía aceptar transferencias de otro plan SIMPLE IRA. Una nueva ley de 2015 ahora permite que un SIMPLE IRA también acepte transferencias de IRA tradicionales y SEP IRA, así como de planes de jubilación patrocinados por el empleador, como un plan 401(k), 403(b) o 457(b). Sin embargo, se aplican estas restricciones:\n\n- Un SIMPLE IRA no puede aceptar rollovers de Roth IRA ni de cuentas Roth designadas de planes patrocinados por el empleador.\n- El cambio se aplica solo a los rollovers hechos después del período de dos años que comienza en la fecha en que el participante participó por primera vez en el plan SIMPLE IRA de su empleador.\n- La nueva ley solo se aplica a las transferencias a SIMPLE IRA hechas después del 18 de diciembre de 2015, la fecha de promulgación.\n- El límite de 1 transferencia al año que se aplica a los rollovers de IRA a IRA también se aplica a los rollovers de un IRA tradicional, SIMPLE IRA o SEP IRA a un SIMPLE IRA.";
+
+test("on the IRS's 'Transfers to SIMPLE IRAs', how often a rollover may happen and each plan's letter are figures", () => {
+  const original = `${transfersTo.heading}\n${transfersTo.text}`;
+  const english = (rewrite) => check(original, `${transfersTo.heading}\n${rewrite}`);
+  const monthly = english(transfersTo.text.replace("one-per-year", "once-per-month"));
+  assert.equal(monthly.ok, false);
+  assert.match(monthly.reasons.join("; "), /missing from the rewrite: 1\/y/);
+  const planB = english(transfersTo.text.replace("such as a 401(k)", "such as a 401(b)"));
+  assert.equal(planB.ok, false);
+  assert.match(planB.reasons.join("; "), /missing from the rewrite: 401\(k\)/);
+  assert.equal(english(transfersTo.text.replace("one-per-year", "once-a-year")).ok, true);
+  assert.deepEqual(check(original, ROLLOVERS_ES, { sameLanguage: false }).reasons, []);
+  assert.equal(check(original, ROLLOVERS_ES.replace("1 transferencia al año", "1 transferencia al mes"), { sameLanguage: false }).ok, false);
+});
+
+test("'paid monthly' and 'paid once a month' say the same, but 'once' is not the Spanish eleven", () => {
+  assert.equal(check("Universal Credit is paid monthly.", "Universal Credit is paid once a month.").ok, true);
+  assert.equal(check("You pay this deductible once each year.", "Paga este deducible una vez cada año.", { sameLanguage: false }).ok, true);
+  assert.equal(check("You pay this deductible once each year.", "Paga este deducible una vez cada mes.", { sameLanguage: false }).ok, false);
+});
+
+test("a strict threshold before a counted period keeps its limit word", () => {
+  for (const [original, rewrite, why] of [
+    ["You must care for them for over 35 hours a week.", "You must care for them for 35 hours a week.", /'more than' beside 35h is gone/],
+    ["You can claim if you are under 18 years old.", "You can claim if you are 18 years old.", /'less than' beside 18 is gone/],
+  ]) assert.match(check(original, rewrite).reasons.join("; "), why, rewrite);
+  for (const [original, rewrite] of [
+    ["It is paid if it is zero degrees or below over 7 consecutive days.", "It is paid if it is zero degrees or below for 7 consecutive days."],
+    ["Your earnings over the 12 weeks before the claim count.", "Your earnings in the 12 weeks before the claim count."],
+    ["Apprentices get it if they are aged under 19.", "Apprentices get it if they are under 19 years old."],
+  ]) assert.equal(check(original, rewrite).ok, true, rewrite);
+});
+
+test("'no more than' is one ceiling: 'at most' keeps it", () => {
+  assert.deepEqual(check("If your pension is no more than £86.45 a week, you get a payment.", "If your pension is at most £86.45 a week, you get a payment.").reasons, []);
+  assert.deepEqual(check("You'll pay no more than $12.65 in 2026 for each drug.", "Pagará como máximo $12.65 en 2026 por cada medicamento.", { sameLanguage: false }).reasons, []);
+  assert.deepEqual(check("Send it no later than 5 April.", "Send it by 5 April.").reasons, []);
+  assert.match(check("If your pension is no more than £86.45 a week, you get a payment.", "If your pension is less than £86.45 a week, you get a payment.").reasons.join("; "), /'up to' beside £86.45 became 'less than'/);
+});
+
+test("a numeric date is one date, in the order the source writes its dates", () => {
+  const original = "Send it by 04/06/2026.";
+  assert.match(check(original, "Send it by 06/04/2026.").reasons.join("; "), /missing from the rewrite: 2026-06-04/);
+  assert.match(check(original, "Send it before 04/06/2026.").reasons.join("; "), /'by' beside 2026-06-04 became 'before'/);
+  assert.match(check(original, "Send it on 04/06/2026.").reasons.join("; "), /'by' beside 2026-06-04 is gone/);
+  for (const rewrite of ["Send it by 4 June 2026.", "Send it by 4.6.2026."]) assert.deepEqual(check(original, rewrite).reasons, [], rewrite);
+  assert.deepEqual(check(original, "Envíelo a más tardar el 4 de junio de 2026.", { sameLanguage: false }).reasons, []);
+  assert.deepEqual(check(original, "Send it by April 6, 2026.", { dateOrder: "mdy" }).reasons, []);
+  assert.equal(check(original, "Send it by April 6, 2026.").ok, false);
+  assert.deepEqual(check("Coverage lost on or after 12/18/2015.", "Coverage lost on or after 18/12/2015.", { dateOrder: "mdy" }).reasons, []);
 });
