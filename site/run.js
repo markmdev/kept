@@ -36,7 +36,7 @@ export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
   };
 }
 
-export async function readPart(engine, reading, id, style, signal, options) {
+async function runOnce(engine, reading, id, style, signal, options) {
   const stop = new AbortController();
   const run = engine.run(reading.writerRequest(id, style), { alone: true, signal: AbortSignal.any([signal, stop.signal]), onAgentCall: checkerInput(reading, id, options) });
   try {
@@ -44,4 +44,9 @@ export async function readPart(engine, reading, id, style, signal, options) {
   } finally {
     stop.abort();
   }
+}
+
+export async function readPart(engine, reading, id, style, signal, options) {
+  await runOnce(engine, reading, id, style, signal, options);
+  if (reading.find(id)?.state === "writing") await runOnce(engine, reading, id, style, signal, options);
 }

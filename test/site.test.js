@@ -225,3 +225,20 @@ test("the catch rate under the page's button is the measured one for the page's 
   const ours = measured().pageChecker;
   assert.deepEqual(CAUGHT, { caught: ours.caught, real: ours.real });
 });
+
+test("a writer that answers without handing over its rewrite gets one more try", async () => {
+  const page = pageOf("carers-allowance/eligibility");
+  reading.load(page);
+  const recording = await loadRecording("haiku-sonnet-15-nov", page, async (file) => read(file));
+  let skipped = 0;
+  class SkipsOnce extends ReplayModel {
+    async writer(step, id, recorded, messages) {
+      if (step === 0 && skipped++ === 0) return { content: "Done.", toolCalls: [] };
+      return super.writer(step, id, recorded, messages);
+    }
+  }
+  const readPart = keptEngine(new SkipsOnce(recording, { speed: 0 }));
+  reading.start("plain", ["s3"]);
+  await readPart("s3");
+  assert.equal(reading.sections.get("s3").state, "plain");
+});
