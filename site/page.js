@@ -6,6 +6,9 @@ import { ATTACKS, ObedientWriter, plan } from "./attack.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const AT_ONCE = 4;
+const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
+export const CAUGHT = { caught: 47, real: 53 };
+export const CAUGHT_LINE = `In our test set the second agent caught ${CAUGHT.caught} of ${CAUGHT.real} changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
 
 let site = null;
 const ui = { phase: "before", style: "plain", recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null };
