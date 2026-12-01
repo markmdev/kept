@@ -289,6 +289,7 @@ function firstRecording() {
 }
 
 async function go() {
+  if (ui.phase === "running") return;
   if (needsKey(ui.engine)) {
     const first = firstRecording();
     return first ? replay(first) : openSheet("agents");
@@ -312,6 +313,7 @@ async function standInEngine(model) {
 }
 
 async function attack(name) {
+  if (ui.phase === "running") return;
   closeSheet();
   const chosen = attackOf(name);
   ui.recorded = null;
@@ -321,6 +323,7 @@ async function attack(name) {
   if (ui.standIn) ui.style = "plain";
   ui.phase = "running";
   ui.open.clear();
+  reading.reset();
   if (ui.standIn) {
     const planned = plan(chosen, [...reading.sections.values()]);
     const engine = await standInEngine(site.attacks.standIn(planned, chosen));
@@ -333,17 +336,26 @@ async function attack(name) {
 }
 
 async function replay(name) {
+  if (ui.phase === "running") return;
   closeSheet();
   const entry = site.recorded.entries[name];
   ui.asked = ui.style;
   ui.showHeld = true;
-  const recording = await site.recorded.load(name, reading.page);
-  const engine = await standInEngine(site.recorded.model(recording));
   ui.attack = null;
   ui.recorded = name;
   ui.style = entry.style;
   ui.phase = "running";
   ui.open.clear();
+  ui.unrecorded = new Set();
+  reading.reset();
+  let recording, engine;
+  try {
+    recording = await site.recorded.load(name, reading.page);
+    engine = await standInEngine(site.recorded.model(recording));
+  } catch (error) {
+    back();
+    throw error;
+  }
   ui.unrecorded = new Set([...reading.sections.keys()].filter((id) => !recording.has(id)));
   await readAll(engine, entry.style, { ids: [...recording.keys()] });
   ui.phase = "after";

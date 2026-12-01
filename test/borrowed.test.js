@@ -35,7 +35,7 @@ class Scripted {
 
 async function borrow(id, model, style = "es") {
   const run = reading.start(style, [id]);
-  const composition = { onAgentCall: checkerInput(reading, id, { verdictInAnswer: true }) };
+  const composition = { onAgentCall: checkerInput(reading, id, run, { verdictInAnswer: true }) };
   const ctx = { network: borrowed, manifest: read("agent-manifest.json"), baseOrigin: "https://kept.test", displayOrigin: "kept.test", trace: new TraceBus(), isTop: false, frontMan: "plain_writer", history: [], llm: model, composition };
   await runAgent(ctx, "plain_writer", reading.writerRequest(id, style), null, []);
   reading.settle(id, run, { by: "unchecked", message: "The agents stopped before the second agent checked this part." });

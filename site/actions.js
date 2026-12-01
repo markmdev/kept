@@ -31,7 +31,7 @@ function onlyBy(agent, action, args, run, refusal) {
     const [call, ...others] = new Set(callers.map((caller) => caller.call));
     return run(others.length ? null : call);
   }
-  if (refusal) reading.hold(args.id, refusal(callers.map((caller) => caller.agent)));
+  if (refusal) reading.hold(args.id, refusal(callers.map((caller) => caller.agent)), reading.run);
   return { ok: false, reason: `Only ${agent} may call website_${action}.` };
 }
 

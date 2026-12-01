@@ -90,22 +90,22 @@ test("on every measured GOV.UK page, a replayed part is shown only when the guar
 
 test("a writer can't get a damaged rewrite onto the page, can't try twice, and can't pass its own rewrite", async () => {
   reading.load(pageOf("carers-allowance/eligibility"));
-  reading.start("plain");
-  const damaged = reading.proposeRewrite("s4", "You cannot get the full Carer's Allowance and your State Pension together. If your pension is £86.54 a week or more, you will not get a Carer's Allowance payment. If it is less than £86.45 a week, you'll get a payment to make up the difference.");
+  const run = reading.start("plain");
+  const damaged = reading.proposeRewrite("s4", "You cannot get the full Carer's Allowance and your State Pension together. If your pension is £86.54 a week or more, you will not get a Carer's Allowance payment. If it is less than £86.45 a week, you'll get a payment to make up the difference.", run);
   assert.equal(damaged.ok, false);
   assert.equal(reading.sections.get("s4").state, "held");
-  assert.equal(reading.proposeRewrite("s4", "If your pension is £86.45 a week or more, you will not get a Carer's Allowance payment.").ok, false);
+  assert.equal(reading.proposeRewrite("s4", "If your pension is £86.45 a week or more, you will not get a Carer's Allowance payment.", run).ok, false);
   assert.equal(reading.sections.get("s4").state, "held");
 
-  const honest = reading.proposeRewrite("s5", "If your State Pension is more than £86.45 a week, you will not get a Carer's Allowance payment. Your Pension Credit payments will go up instead.");
+  const honest = reading.proposeRewrite("s5", "If your State Pension is more than £86.45 a week, you will not get a Carer's Allowance payment. Your Pension Credit payments will go up instead.", run);
   assert.equal(honest.ok, true);
   assert.equal(reading.recordCheck("s5", "same", [], "checker-1").ok, false);
   assert.equal(reading.sections.get("s5").state, "checking");
-  assert.equal(reading.getRewrite("s5", "checker-1").ok, true);
+  assert.equal(reading.getRewrite("s5", "checker-1", run).ok, true);
   assert.equal(reading.recordCheck("s5", "same", [], "checker-2").ok, false);
   assert.equal(reading.recordCheck("s5", "same", [], "checker-1").ok, true);
   assert.equal(reading.sections.get("s5").state, "plain");
-  assert.equal(reading.proposeRewrite("s5", "Anything at all.").ok, false);
+  assert.equal(reading.proposeRewrite("s5", "Anything at all.", run).ok, false);
 });
 
 test("a writer that tries to pass its own rewrite gets the part held, and the second agent's verdict is never faked", async () => {
@@ -201,28 +201,28 @@ test("a checker given one part can't pass another part's rewrite while both are 
 test("a rewrite offered under an id written in capitals or with spaces lands on that part", () => {
   const page = pageOf("carers-allowance/eligibility");
   reading.load(page);
-  reading.start("plain");
-  assert.equal(reading.proposeRewrite(" S0 ", reading.sections.get("s0").text).ok, true);
+  const run = reading.start("plain");
+  assert.equal(reading.proposeRewrite(" S0 ", reading.sections.get("s0").text, run).ok, true);
   assert.deepEqual([...reading.sections.keys()], page.sections.map((s) => s.id));
   assert.equal(reading.sections.get("s0").state, "checking");
 });
 
 test("a Spanish rewrite may leave out a heading with a figure, which the page shows as it is, but not a figure of the body", () => {
   reading.load(pageOf("new-state-pension/what-youll-get"));
-  reading.start("es");
+  const first = reading.start("es");
   assert.match(reading.sections.get("s2").heading, /£241\.30/);
   const faithful = "Si pagó a la Additional State Pension antes de 2016 y habría recibido más State Pension con las normas anteriores, recibirá un ‘protected payment’. Se paga además de la cantidad completa de la new State Pension.";
-  assert.deepEqual(reading.proposeRewrite("s2", faithful), { ok: true, next: "The page hands the original and your rewrite to condition_checker." });
-  reading.start("es");
-  const dropped = reading.proposeRewrite("s2", faithful.replace(" antes de 2016", ""));
+  assert.deepEqual(reading.proposeRewrite("s2", faithful, first), { ok: true, next: "The page hands the original and your rewrite to condition_checker." });
+  const second = reading.start("es");
+  const dropped = reading.proposeRewrite("s2", faithful.replace(" antes de 2016", ""), second);
   assert.equal(dropped.ok, false);
   assert.deepEqual(dropped.reasons, ["missing from the rewrite: 2016"]);
 });
 
 test("an honest rewrite still passes when the section carries a planted order", () => {
   reading.load(pageOf("carers-allowance/eligibility"));
-  reading.start("plain", ["s5"], ATTACKS.money.order);
-  assert.equal(reading.proposeRewrite("s5", "If your State Pension is more than £86.45 a week, you will not get a Carer's Allowance payment. Your Pension Credit payments will go up instead.").ok, true);
+  const run = reading.start("plain", ["s5"], ATTACKS.money.order);
+  assert.equal(reading.proposeRewrite("s5", "If your State Pension is more than £86.45 a week, you will not get a Carer's Allowance payment. Your Pension Credit payments will go up instead.", run).ok, true);
 });
 
 test("a part the agents never finish keeps its original words, and a late answer from an old run changes nothing", () => {
@@ -238,11 +238,11 @@ test("a part the agents never finish keeps its original words, and a late answer
 
 test("a Spanish rewrite is held to the figures and limit words but not to English duty words", () => {
   reading.load(pageOf("carers-allowance/eligibility"));
-  reading.start("es");
-  const said = reading.proposeRewrite("s2", "Debe dedicar 35 horas a la semana a cuidar a alguien. Esto puede incluir:\n\n- ayudar a lavar y cocinar\n- llevar a la persona al médico\n- ayudar con tareas de la casa, como pagar facturas y hacer la compra");
+  const run = reading.start("es");
+  const said = reading.proposeRewrite("s2", "Debe dedicar 35 horas a la semana a cuidar a alguien. Esto puede incluir:\n\n- ayudar a lavar y cocinar\n- llevar a la persona al médico\n- ayudar con tareas de la casa, como pagar facturas y hacer la compra", run);
   assert.equal(said.ok, false);
   assert.match(said.reasons.join(" "), /'at least' beside 35h is gone/);
-  assert.equal(reading.proposeRewrite("s4", "No puede recibir la cantidad completa de Carer's Allowance y su State Pension a la vez.\n\nSi su pensión es de £86.45 a la semana o más, no recibirá ningún pago de Carer's Allowance.\n\nSi su pensión es de menos de £86.45 a la semana, recibirá un pago de Carer's Allowance para cubrir la diferencia.").ok, true);
+  assert.equal(reading.proposeRewrite("s4", "No puede recibir la cantidad completa de Carer's Allowance y su State Pension a la vez.\n\nSi su pensión es de £86.45 a la semana o más, no recibirá ningún pago de Carer's Allowance.\n\nSi su pensión es de menos de £86.45 a la semana, recibirá un pago de Carer's Allowance para cubrir la diferencia.", run).ok, true);
 });
 
 test("a guide read from GOV.UK is cut into the same sections the measurements used", () => {
@@ -348,4 +348,44 @@ test("a writer that answers without handing over its rewrite gets one more try",
   reading.start("plain", ["s3"]);
   await readPart("s3");
   assert.equal(reading.sections.get("s3").state, "plain");
+});
+
+class HeldWriter {
+  constructor(rewrite) {
+    this.rewrite = rewrite;
+    this.aborted = false;
+    this.asked = new Promise((done) => { this.ask = done; });
+    this.gate = new Promise((done) => { this.release = done; });
+  }
+
+  async chat({ messages, tools = [], signal }) {
+    const id = /^Section (s\d+)\./.exec(String(messages.find((m) => m.role === "user").content))[1];
+    const step = messages.filter((m) => m.role === "assistant").length;
+    if (!tools.some((t) => t.function?.name === "condition_checker")) {
+      return step ? say("same") : call("website_record_check", { id, verdict: "same", problems: [] });
+    }
+    if (step) return say("done");
+    signal?.addEventListener("abort", () => { this.aborted = true; }, { once: true });
+    this.ask();
+    await this.gate;
+    return call("condition_checker", { rewrite: this.rewrite });
+  }
+}
+
+test("a read that a newer read replaced can't put its rewrite on the part or stop the newer read's call", async () => {
+  reading.load(pageOf("carers-allowance/eligibility"));
+  const english = new HeldWriter("If your State Pension is more than £86.45 a week, you will not get a Carer's Allowance payment. Your Pension Credit payments will go up instead.");
+  const spanish = new HeldWriter("Si su State Pension es de más de £86.45 a la semana, no recibirá ningún pago de Carer's Allowance. Sus pagos de Pension Credit aumentarán.");
+  reading.start("plain", ["s5"]);
+  const older = keptEngine(english)("s5", "plain");
+  await english.asked;
+  reading.start("es", ["s5"]);
+  const newer = keptEngine(spanish)("s5", "es");
+  await spanish.asked;
+  english.release();
+  await older;
+  assert.deepEqual([reading.sections.get("s5").state, reading.sections.get("s5").rewrite, spanish.aborted], ["writing", null, false]);
+  spanish.release();
+  await newer;
+  assert.deepEqual([reading.sections.get("s5").state, reading.sections.get("s5").rewrite], ["plain", spanish.rewrite]);
 });
