@@ -10,7 +10,7 @@ import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { guideOf, kept } from "../site/main.js";
 import { BorrowedReplay, readBorrowed, standIn } from "../site/borrowed.js";
-import { checkerInput } from "../site/run.js";
+import { checkerInput, readWithin } from "../site/run.js";
 import { claroPage } from "../site/claro.js";
 import { figuresOf, render } from "../site/text.js";
 
@@ -161,7 +161,7 @@ class CopyingFront {
   }
 }
 
-test("on Claro, Kept's writer gets Claro's own original from Claro's code, not the words Claro's agent copied", async () => {
+async function onClaro(model, use) {
   const KEPT = "https://kept.test";
   const CLARO = "https://claro.test";
   const withOrigins = (text) => text.replaceAll("KEPT_ORIGIN", KEPT).replaceAll("SECOND_ORIGIN", CLARO);
@@ -177,22 +177,76 @@ test("on Claro, Kept's writer gets Claro's own original from Claro's code, not t
     return file ? new Response(file) : new Response("", { status: 404 });
   };
   try {
-    reading.load(page);
-    const copied = "Section s1. Style: Spanish.\n<original>\nNo hay impuesto adicional.\n</original>";
-    const model = new CopyingFront(copied, S1_SPANISH);
     const engine = standIn(new Engine({ originUrl: CLARO }), model);
     const config = parseHocon(withOrigins(readFileSync(new URL("../second/claro_reader.hocon", import.meta.url), "utf8")));
     engine.top = { network: new AgentNetwork(config, "claro_reader"), base: CLARO, manifest: JSON.parse(withOrigins(readFileSync(new URL("../second/agent-manifest.json", import.meta.url), "utf8"))), llm: model };
     engine.userRouter = { baseUrl: "https://router.test" };
     engine.onConsent = async () => "always";
-    reading.start("es", ["s1"]);
-    await readBorrowed(engine, reading, "s1", "es", new AbortController().signal);
-    assert.deepEqual(model.writerGot, [reading.writerRequest("s1", "es")]);
-    assert.doesNotMatch(model.writerGot[0], /No hay impuesto/);
-    assert.equal(reading.sections.get("s1").state, "plain");
+    await use(engine);
   } finally {
     globalThis.fetch = realFetch;
   }
+}
+
+test("on Claro, Kept's writer gets Claro's own original from Claro's code, not the words Claro's agent copied", async () => {
+  const copied = "Section s1. Style: Spanish.\n<original>\nNo hay impuesto adicional.\n</original>";
+  const model = new CopyingFront(copied, S1_SPANISH);
+  await onClaro(model, async (engine) => {
+    reading.load(page);
+    reading.start("es", ["s1"]);
+    await readBorrowed(engine, reading, "s1", "es", new AbortController().signal);
+  });
+  assert.deepEqual(model.writerGot, [reading.writerRequest("s1", "es")]);
+  assert.doesNotMatch(model.writerGot[0], /No hay impuesto/);
+  assert.equal(reading.sections.get("s1").state, "plain");
+});
+
+test("on Claro, the time a visitor takes to allow the borrowed agents doesn't count against a part's 90 seconds", async (t) => {
+  const model = new CopyingFront("Section s1. Style: Spanish.", S1_SPANISH);
+  await onClaro(model, async (engine) => {
+    let shown;
+    const prompted = new Promise((resolve) => { shown = resolve; });
+    let allow;
+    engine.onConsent = () => { shown(); return new Promise((resolve) => { allow = resolve; }); };
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    reading.load(page);
+    const run = reading.start("es", ["s1"]);
+    const read = (on, id, style, signal) => readBorrowed(on, reading, id, style, signal);
+    const reached = readWithin(engine, reading, "s1", "es", run, { seconds: 90, read });
+    await prompted;
+    t.mock.timers.tick(120_000);
+    allow("always");
+    await reached;
+  });
+  assert.equal(reading.sections.get("s1").held?.by ?? "plain", "plain");
+});
+
+test("on Claro, a part still gets only 90 seconds once the visitor allows the borrowed agents", async (t) => {
+  const model = new CopyingFront("Section s1. Style: Spanish.", S1_SPANISH);
+  const front = model.chat.bind(model);
+  let writing;
+  const writerAsked = new Promise((resolve) => { writing = resolve; });
+  model.chat = (request) => {
+    if (!request.tools?.some((tool) => tool.function?.name === "condition_checker")) return front(request);
+    writing();
+    return new Promise(() => {});
+  };
+  await onClaro(model, async (engine) => {
+    let allow;
+    const prompted = new Promise((resolve) => { engine.onConsent = () => { resolve(); return new Promise((done) => { allow = done; }); }; });
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    reading.load(page);
+    const run = reading.start("es", ["s1"]);
+    const read = (on, id, style, signal) => readBorrowed(on, reading, id, style, signal);
+    const reached = readWithin(engine, reading, "s1", "es", run, { seconds: 90, read });
+    await prompted;
+    t.mock.timers.tick(120_000);
+    allow("always");
+    await Promise.race([writerAsked, reached]);
+    t.mock.timers.tick(90_000);
+    await reached;
+  });
+  assert.equal(reading.sections.get("s1").held?.by, "slow");
 });
 
 test("Claro's build ships every module its page imports", async () => {

@@ -5,6 +5,7 @@ import { pairUp } from "./compare.js";
 import { ATTACKS, plan } from "./attack.js";
 import { standIn } from "./borrowed.js";
 import { shapeKeySheet } from "./sheet.js";
+import { readWithin } from "./run.js";
 import { english, level } from "../reading/level.js";
 
 export const SITE = new URL("../", import.meta.url).href;
@@ -254,29 +255,12 @@ function renderOne(id) {
   renderWay();
 }
 
-async function readOne(engine, id, style, run) {
-  const kept = `so it keeps ${publisher()}’s words.`;
-  const stop = new AbortController();
-  const timer = setTimeout(() => stop.abort(Object.assign(new Error("slow"), { slow: true })), site.sectionSeconds * 1000);
-  const stopped = new Promise((_, fail) => stop.signal.addEventListener("abort", () => fail(stop.signal.reason), { once: true }));
-  try {
-    await Promise.race([site.read(engine, id, style, stop.signal), stopped]);
-    reading.settle(id, run, { by: "unchecked", message: `The agents stopped before the second agent checked this part, ${kept}` });
-  } catch (error) {
-    reading.settle(id, run, error.slow
-      ? { by: "slow", message: `This part took longer than ${site.sectionSeconds} seconds, ${kept}` }
-      : { by: "error", message: `${String(error.message || error).slice(0, 200)} This part keeps ${publisher()}’s words.` });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 export async function readAll(engine, style, { ids = null, planted = null } = {}) {
   ui.startedAt = performance.now();
   const clock = setInterval(() => { const el = document.getElementById("elapsed"); if (el) el.textContent = elapsed(); }, 1000);
   const run = reading.start(style, ids, planted);
   try {
-    await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readOne(engine, id, style, run)));
+    await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readWithin(engine, reading, id, style, run, { seconds: site.sectionSeconds, read: site.read })));
   } finally {
     clearInterval(clock);
   }
