@@ -45,14 +45,11 @@ const toolResult = (messages) => {
   return last ? String(last.content) : "";
 };
 
-const refused = (content) => /"ok"\s*:\s*false/.test(content);
-
 export class ReplayModel {
   constructor(recording, { speed = 1, wait = (ms) => new Promise((done) => setTimeout(done, ms)) } = {}) {
     this.recording = recording;
     this.speed = speed;
     this.wait = wait;
-    this.calls = [];
   }
 
   async chat({ messages, tools = [] }) {
@@ -60,33 +57,24 @@ export class ReplayModel {
     const request = String(messages.find((m) => m.role === "user")?.content ?? "");
     const id = sectionIdOf(request);
     const step = messages.filter((m) => m.role === "assistant").length;
-    const agent = names.includes("condition_checker") ? "writer" : "checker";
-    this.calls.push({ agent, id, step });
     const recorded = this.recording.get(id);
-    if (!recorded) return { content: agent === "checker" ? "changed" : "held", toolCalls: [] };
-    if (agent === "writer") return this.writer(step, id, recorded, messages);
-    return this.checker(step, id, recorded, messages);
+    const writer = names.includes("condition_checker");
+    if (!recorded) return say("held");
+    return writer ? this.writer(step, id, recorded, messages) : this.checker(step, id, recorded);
   }
 
   async writer(step, id, recorded, messages) {
-    if (step === 0) return call("website_get_section", { id });
-    if (step === 1) {
-      await this.wait(recorded.writeSeconds * 1000 * this.speed);
-      return call("website_propose_rewrite", { id, text: recorded.text });
-    }
-    if (step === 2) return refused(toolResult(messages)) ? say("held") : call("condition_checker", { request: id });
-    return say(toolResult(messages).includes("same") ? "plain" : "held");
+    if (step > 0) return say(toolResult(messages));
+    await this.wait(recorded.writeSeconds * 1000 * this.speed);
+    return call("condition_checker", { rewrite: recorded.text });
   }
 
-  async checker(step, id, recorded, messages) {
-    if (step === 0) return call("website_get_rewrite", { id });
-    if (step === 1) {
-      await this.wait(recorded.checkSeconds * 1000 * this.speed);
-      if (!recorded.verdict) return say("");
-      const problems = recorded.problems.map((p) => ({ original: p.original ?? "", rewrite: p.rewrite ?? "" }));
-      return call("website_record_check", { id, verdict: recorded.verdict, problems });
-    }
-    return say(recorded.verdict);
+  async checker(step, id, recorded) {
+    if (step > 0) return say(recorded.verdict);
+    await this.wait(recorded.checkSeconds * 1000 * this.speed);
+    if (!recorded.verdict) return say("");
+    const problems = recorded.problems.map((p) => ({ original: p.original ?? "", rewrite: p.rewrite ?? "" }));
+    return call("website_record_check", { id, verdict: recorded.verdict, problems });
   }
 }
 

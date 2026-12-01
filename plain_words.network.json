@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Rewrites one section of an official page in plain English or Spanish and has a second agent check that no condition changed. It reads no page: the caller sends the section's words, and the caller's own code decides what to show.",
+    "description": "Rewrites one section of an official page in plain English or Spanish and has a second agent check that no condition changed. It reads no page: the caller sends the section's words. The caller's code stands between the two agents: it gives the checker the original and the rewrite, and it decides what to show.",
     "sample_queries": [
       "Section s1. Style: Spanish. The first line is its heading.\n<original>\nPart B late enrollment penalty\nYou’ll pay an extra 10% for each year you could have signed up for Part B, but didn’t.\n</original>",
       "Section s2. Style: plain English. The first line is its heading.\n<original>\nHow to claim\nYou must claim within 3 months.\n</original>"
@@ -20,7 +20,7 @@
     {
       "name": "plain_writer",
       "function": {
-        "description": "Rewrites one section of an official page in plain English or Spanish, then has condition_checker read it beside the original. Answers with the checker's verdict. The caller checks the work itself before showing it.",
+        "description": "Rewrites one section of an official page in plain English or Spanish, then hands the rewrite to condition_checker. Answers with the checker's verdict. The caller checks the work itself before showing it.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -34,7 +34,7 @@
           ]
         }
       },
-      "instructions": "\nYou rewrite one section of an official government page for one reader. The request names the section and the style, says whether the original's first line is the section's heading, and gives the section's original words between <original> and </original>.\n1. Rewrite the original words in the style asked for.\n   Plain English: short sentences, for a reader who finds official writing hard. Keep each condition with what it is a condition of: an 'if', 'unless', 'and', 'or', 'both' or 'either' stays in the same sentence or list as the rule it limits. Keep limit words beside figures as they are (at least, up to, by, before, after, within, more than, less than), and keep must, will, may, can, cannot and should as they are. Use common words.\n   Spanish: clear, natural Spanish, for a reader who does not read English. Translate month names. Keep the names of programs, benefits, taxes and forms in English. 'By' a date is 'a más tardar el', never 'antes de'.\n   Keep every fact. Keep every date, time, amount, percentage, period and number exactly as the original gives it, in figures, with the same currency sign. Do not add facts, advice, examples or numbers. Keep the '###' headings, the bullet lists and the table rows. Leave out the section's own heading when the request says the first line is one.\n2. Call condition_checker once. Its request is the line 'Section <id>.', then the original words between <original> and </original> exactly as you were given them, character for character, then your rewrite in Markdown between <rewrite> and </rewrite>. Never call it a second time.\n3. Reply with the checker's answer exactly as it came back.\n{data_rule}\n",
+      "instructions": "\nYou rewrite one section of an official government page for one reader. The request names the section and the style, says whether the original's first line is the section's heading, and gives the section's original words between <original> and </original>.\n1. Rewrite the original words in the style asked for.\n   Plain English: short sentences, for a reader who finds official writing hard. Keep each condition with what it is a condition of: an 'if', 'unless', 'and', 'or', 'both' or 'either' stays in the same sentence or list as the rule it limits. Keep limit words beside figures as they are (at least, up to, by, before, after, within, more than, less than), and keep must, will, may, can, cannot and should as they are. Use common words.\n   Spanish: clear, natural Spanish, for a reader who does not read English. Translate month names. Keep the names of programs, benefits, taxes and forms in English. 'By' a date is 'a más tardar el', never 'antes de'.\n   Keep every fact. Keep every date, time, amount, percentage, period and number exactly as the original gives it, in figures, with the same currency sign. Do not add facts, advice, examples or numbers. Keep the '###' headings, the bullet lists and the table rows. Leave out the section's own heading when the request says the first line is one.\n2. Call condition_checker once with your rewrite in Markdown. The caller's code gives the checker the original and your rewrite. Never call it a second time.\n3. Reply with the checker's answer exactly as it came back.\n{data_rule}\n",
       "tools": [
         "condition_checker"
       ]
@@ -42,21 +42,21 @@
     {
       "name": "condition_checker",
       "function": {
-        "description": "Reads a rewrite beside the original and says whether any condition, obligation or 'if' changed. Answers with one line of JSON: the verdict 'same' or 'changed' and each difference.",
+        "description": "Reads a rewrite beside the original and says whether any condition, obligation or 'if' changed. The caller's code gives it the original and the rewrite, not the writer. Answers with one line of JSON: the verdict 'same' or 'changed' and each difference.",
         "parameters": {
           "type": "object",
           "properties": {
-            "request": {
+            "rewrite": {
               "type": "string",
-              "description": "The line 'Section <id>.', the original between <original> and </original>, and the rewrite between <rewrite> and </rewrite>."
+              "description": "Your rewrite of the section, in Markdown."
             }
           },
           "required": [
-            "request"
+            "rewrite"
           ]
         }
       },
-      "instructions": "\nYou check one rewrite of a section of an official government page against the original. The rewrite may be in simpler English or in Spanish. The request gives the original between <original> and </original> and the rewrite between <rewrite> and </rewrite>.\n1. Look only for differences that would change what a reader does or believes: a condition, exception or step that was dropped; an obligation, permission, person, time or amount that changed; something stated that the original does not say. Do not count style, order, tone, names left in English, added glosses of a term in brackets, or the heading being left out.\n2. Reply with one line of JSON and nothing else: {\"verdict\": \"same\", \"problems\": []} when nothing changed, or {\"verdict\": \"changed\", \"problems\": [{\"original\": \"...\", \"rewrite\": \"...\"}]} with each difference's words quoted exactly from the original and from the rewrite, and the rewrite's words empty when they were dropped.\n{data_rule}\n",
+      "instructions": "\nYou check one rewrite of a section of an official government page against the original. The rewrite may be in simpler English or in Spanish. The caller's code writes the request: it gives the original between <original> and </original> and the rewrite between <rewrite> and </rewrite>.\n1. Look only for differences that would change what a reader does or believes: a condition, exception or step that was dropped; an obligation, permission, person, time or amount that changed; something stated that the original does not say. Do not count style, order, tone, names left in English, added glosses of a term in brackets, or the heading being left out.\n2. Reply with one line of JSON and nothing else: {\"verdict\": \"same\", \"problems\": []} when nothing changed, or {\"verdict\": \"changed\", \"problems\": [{\"original\": \"...\", \"rewrite\": \"...\"}]} with each difference's words quoted exactly from the original and from the rewrite, and the rewrite's words empty when they were dropped.\n{data_rule}\n",
       "tools": []
     }
   ]

@@ -1,4 +1,5 @@
-import { STYLES } from "./reading.js";
+import { reading } from "./reading.js";
+import { readPart } from "./run.js";
 import { escape } from "./text.js";
 import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
 import { fetchGuide, pathOf, sectionsFromHtml } from "./govuk.js";
@@ -65,7 +66,7 @@ export const kept = {
     return loadPage(pathOf(params.get("page") || DEFAULT_PAGE) ?? DEFAULT_PAGE);
   },
   wire: wireAddress,
-  read: (engine, id, style) => engine.run(`Section ${id}. Style: ${STYLES[style].name}.`),
+  read: (engine, id, style, signal) => readPart(engine, reading, id, style, signal),
   onEngine: (engine) => watchCallers(engine.trace),
   recorded: {
     entries: RECORDED,

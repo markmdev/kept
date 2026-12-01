@@ -2,7 +2,7 @@ import { Engine } from "../runtime/index.js";
 import { escape } from "./text.js";
 import { reading } from "./reading.js";
 import { watchCallers } from "./actions.js";
-import { guideOf } from "./main.js";
+import { guideOf, kept } from "./main.js";
 import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
 import { readBorrowed, standIn } from "./borrowed.js";
 import { medicarePage } from "./medicare.js";
@@ -37,13 +37,14 @@ async function internalAgentAndAction() {
   watchCallers(engine.trace);
   await engine.loadTop();
   engine.top.llm = new ReplayModel(await loadRecording("default-14-nov", page, fetchJson), { speed: 0 });
-  reading.start("plain", ["s2"]);
-  await engine.run("Section s2. Style: plain English.");
+  reading.start("plain", ["s1"]);
+  await kept.read(engine, "s1", "plain", new AbortController().signal);
   const steps = engine.trace.events
-    .filter((e) => e.phase === "start" && (e.kind === "agent" || (e.kind === "tool" && e.toolKind !== "agent")))
+    .filter((e) => e.phase === "start" && (e.kind === "agent" || e.kind === "tool"))
     .map((e) => (e.kind === "agent" ? `agent ${e.agent} runs` : `${e.tool} called`));
-  const held = reading.sections.get("s2").held;
-  return { ok: true, lines: [`Recorded words from ${RECORDED["default-14-nov"].label}, for the part “The type of care you provide”:`, ...steps, `The page’s action refused the rewrite: ${held.reasons.join("; ")}. The part keeps GOV.UK’s words.`] };
+  const section = reading.sections.get("s1");
+  const called = steps.includes("website_record_check called");
+  return { ok: called, lines: [`Recorded words from ${RECORDED["default-14-nov"].label}, for the part “${section.heading}”:`, ...steps, `The page’s code passed the rewrite to the second agent, which refused it with the page’s action record_check: “${section.held.problems[0]?.original ?? ""}”. The part keeps GOV.UK’s words.`] };
 }
 
 let known = null;
@@ -60,7 +61,7 @@ async function borrowAcrossOrigins({ ask }) {
   engine.onConsent = async (info) => { const said = await ask(info); asked.push(`Asked first: run ${info.peerLabel} from ${info.peerOrigin}? You chose “${said === "decline" ? "Don’t allow" : "Allow"}”.`); return said; };
   await engine.loadTop();
   reading.start("es", [part.id]);
-  await readBorrowed(engine, reading, part.id, "es");
+  await readBorrowed(engine, reading, part.id, "es", new AbortController().signal);
   const fetched = engine.trace.events.find((e) => e.kind === "remote_fetch" && e.phase === "end" && e.status === "ok");
   const agents = engine.trace.events.filter((e) => e.kind === "agent" && e.phase === "start").map((e) => `${e.agent} (${e.origin})`);
   const section = reading.sections.get(part.id);
@@ -182,7 +183,7 @@ const CHECKS = [
   {
     spec: "Call an internal agent and at least one grounded capability through MCP or a registered local site action.",
     status: "shown",
-    body: "The front agent hands each part to an internal writer agent, which calls the page’s registered action propose_rewrite. That action is the page’s own check.",
+    body: "The writer agent hands its rewrite to an internal checker agent. The page’s code stands between them: it checks the rewrite’s figures and gives the checker the original and the rewrite. The checker answers through the page’s registered action record_check.",
     runs: [{ label: "Run one part with recorded words", run: internalAgentAndAction }],
   },
   {

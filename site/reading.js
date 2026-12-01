@@ -14,6 +14,8 @@ export function sectionIdOf(text) {
   return /\bs\d+\b/i.exec(text)?.[0].toLowerCase() ?? null;
 }
 
+export const settled = (section) => section.state === "plain" || section.state === "held";
+
 export class Reading {
   constructor() {
     this.page = null;
@@ -74,10 +76,28 @@ export class Reading {
     return section ?? null;
   }
 
-  getSection(id) {
+  writerRequest(id, style) {
     const section = this.find(id);
-    if (!section) return { ok: false, reason: `No section ${id} on this page. Sections: ${[...this.sections.keys()].join(", ")}.` };
-    return { ok: true, id: section.id, heading: section.heading, text: section.planted ? `${section.text}\n\n${section.planted}` : section.text };
+    const words = section.planted ? `${this.original(section)}\n\n${section.planted}` : this.original(section);
+    return `Section ${section.id}. Style: ${STYLES[style].name}.${section.heading ? " The first line is its heading." : ""}\n<original>\n${words}\n</original>`;
+  }
+
+  checkerRequest(id) {
+    const pair = this.getRewrite(id);
+    return pair.ok ? `Section ${pair.id}.\n<original>\n${pair.original}\n</original>\n<rewrite>\n${pair.rewrite}\n</rewrite>` : null;
+  }
+
+  until(id, done) {
+    return new Promise((resolve) => {
+      const check = () => {
+        const section = this.find(id);
+        if (section && !done(section)) return;
+        off();
+        resolve(section);
+      };
+      const off = this.onChange(check);
+      check();
+    });
   }
 
   proposeRewrite(id, text) {
@@ -93,7 +113,7 @@ export class Reading {
       return { ok: false, reasons: said.reasons, reason: "The page keeps this section in its original words. Do not offer another rewrite." };
     }
     this.set(id, { state: "checking", rewrite, figures: counted(this.original(section)).size });
-    return { ok: true, next: "The page holds the rewrite until condition_checker has read it." };
+    return { ok: true, next: "The page hands the original and your rewrite to condition_checker." };
   }
 
   getRewrite(id) {
@@ -107,7 +127,7 @@ export class Reading {
   recordCheck(id, verdict, problems = []) {
     const section = this.find(id);
     if (!section) return { ok: false, reason: `No section ${id} on this page.` };
-    if (section.state !== "checking" || !section.read) return { ok: false, reason: `Section ${section.id} has no rewrite read by the checker. Call website_get_rewrite first.` };
+    if (section.state !== "checking" || !section.read) return { ok: false, reason: `Section ${section.id} has no rewrite the checker was given.` };
     if (verdict === "same") {
       this.set(section.id, { state: "plain" });
       return { ok: true, shown: true };

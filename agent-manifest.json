@@ -10,9 +10,8 @@
         "agentified-website"
       ],
       "sample_queries": [
-        "Section s2. Style: plain English.",
-        "Section s3. Style: Spanish.",
-        "Section s9. Style: plain English."
+        "Section s2. Style: plain English. The first line is its heading.\n<original>\nThe type of care you provide\nYou need to spend at least 35 hours a week caring for someone.\n</original>",
+        "Section s0. Style: Spanish.\n<original>\nYou could get Carer’s Allowance if all of the following apply.\n</original>"
       ]
     },
     {
@@ -89,9 +88,6 @@
     "module": "./site/actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_section",
-      "propose_rewrite",
-      "get_rewrite",
       "record_check"
     ]
   }

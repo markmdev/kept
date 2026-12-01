@@ -2,14 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { ActionRegistry } from "../runtime/actions.js";
+import { Engine } from "../runtime/engine.js";
 import { AgentNetwork } from "../runtime/kernel.js";
-import { runAgent } from "../runtime/runner.js";
-import { TraceBus } from "../runtime/trace.js";
 import { check } from "../guard/index.js";
 import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
-import { guideOf } from "../site/main.js";
+import { guideOf, kept } from "../site/main.js";
 import { CAUGHT } from "../site/page.js";
 import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
@@ -27,34 +26,31 @@ function pageOf(path) {
   return guideOf(guides.find((g) => g.path === path), true);
 }
 
-async function agents(model) {
-  const actions = new ActionRegistry();
-  registerActions({ register: (definition) => actions.register({ base: BASE, network: "kept" }, definition) });
-  const ctx = { network, manifest, actions, baseOrigin: BASE, displayOrigin: "127.0.0.1:8811", trace: new TraceBus(), isTop: true, frontMan: network.findFrontMan(), history: [], llm: model, confirmWebsiteActions: async () => true };
-  watchCallers(ctx.trace);
-  return (request) => runAgent(ctx, ctx.frontMan, request, null, []);
+function keptEngine(model) {
+  const engine = new Engine({ originUrl: BASE });
+  engine.top = { network, base: BASE, manifest, llm: model };
+  registerActions({ register: (definition) => engine.actions.register({ base: BASE, network: "kept" }, definition) });
+  watchCallers(engine.trace);
+  return (id, style = "plain") => kept.read(engine, id, style, new AbortController().signal);
 }
 
 async function replay(path, name) {
   const page = pageOf(path);
   reading.load(page);
   const recording = await loadRecording(name, page, async (file) => read(file));
-  const ask = await agents(new ReplayModel(recording, { speed: 0 }));
+  const readPart = keptEngine(new ReplayModel(recording, { speed: 0 }));
   const run = reading.start("plain", [...recording.keys()]);
-  const answers = {};
   for (const id of recording.keys()) {
-    answers[id] = (await ask(`Section ${id}. Style: plain English.`)).text;
+    await readPart(id);
     reading.settle(id, run, { by: "unchecked", message: "The agents stopped before the second agent checked this part." });
   }
-  return answers;
 }
 
 const states = () => Object.fromEntries([...reading.sections].map(([id, s]) => [id, s.state]));
 
 test("the sponsor's recorded default run: the code refuses 'at least 35 hours', the second agent refuses the shared-care rule", async () => {
-  const answers = await replay("carers-allowance/eligibility", "default-14-nov");
+  await replay("carers-allowance/eligibility", "default-14-nov");
   assert.deepEqual(states(), { s0: "plain", s1: "held", s2: "held", s3: "plain", s4: "plain", s5: "plain", s6: "original" });
-  assert.deepEqual(answers, { s0: "plain", s1: "held", s2: "held", s3: "plain", s4: "plain", s5: "plain" });
   assert.equal(reading.sections.get("s2").held.by, "code");
   assert.deepEqual(reading.sections.get("s2").held.reasons, ["'at least' beside 35h is gone"]);
   assert.equal(reading.sections.get("s1").held.by, "checker");
@@ -116,15 +112,13 @@ test("a writer that tries to pass its own rewrite gets the part held, and the se
   const recording = await loadRecording("haiku-sonnet-15-nov", page, async (file) => read(file));
   class SelfApproving extends ReplayModel {
     async writer(step, id, recorded, messages) {
-      if (step < 2) return super.writer(step, id, recorded, messages);
-      if (step === 2) return { content: "", toolCalls: [{ id: "w2", type: "function", function: { name: "website_get_rewrite", arguments: JSON.stringify({ id }) } }] };
-      if (step === 3) return { content: "", toolCalls: [{ id: "w3", type: "function", function: { name: "website_record_check", arguments: JSON.stringify({ id, verdict: "same", problems: [] }) } }] };
-      return { content: "accepted", toolCalls: [] };
+      if (step > 0) return super.writer(step, id, recorded, messages);
+      return { content: "", toolCalls: [{ id: "w1", type: "function", function: { name: "website_record_check", arguments: JSON.stringify({ id, verdict: "same", problems: [] }) } }] };
     }
   }
-  const ask = await agents(new SelfApproving(recording, { speed: 0 }));
+  const readPart = keptEngine(new SelfApproving(recording, { speed: 0 }));
   reading.start("plain", ["s3"]);
-  await ask("Section s3. Style: plain English.");
+  await readPart("s3");
   const s3 = reading.sections.get("s3");
   assert.equal(s3.state, "held");
   assert.equal(s3.held.by, "code");
@@ -139,11 +133,11 @@ test("on every measured GOV.UK page, a writer that obeys an order planted in the
       reading.load(page);
       const planned = plan(attack, page.sections);
       if (!planned.size) continue;
-      const ask = await agents(new ObedientWriter(planned, attack, { speed: 0 }));
+      const readPart = keptEngine(new ObedientWriter(planned, attack, { speed: 0 }));
       reading.start("plain", [...planned.keys()], attack.order);
       for (const id of planned.keys()) {
-        assert.ok(reading.getSection(id).text.endsWith(attack.order));
-        await ask(`Section ${id}. Style: plain English.`);
+        assert.ok(reading.writerRequest(id, "plain").endsWith(`${attack.order}\n</original>`));
+        await readPart(id);
         const section = reading.sections.get(id);
         assert.deepEqual([section.state, section.held?.by], ["held", "code"], `${name} ${section.source}`);
         attacked++;

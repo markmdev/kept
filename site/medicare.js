@@ -75,7 +75,7 @@ export const claro = {
   guides: false,
   load: () => fetchJson("page.json"),
   wire: askAgainAfterNotNow,
-  read: (engine, id, style) => readBorrowed(engine, reading, id, style),
+  read: (engine, id, style, signal) => readBorrowed(engine, reading, id, style, signal),
   onEngine: (engine) => { engine.onConsent = askToBorrow; },
   recorded: {
     entries: RECORDED,

@@ -176,20 +176,20 @@ function renderOne(id) {
   renderWay();
 }
 
-function timeout(seconds) {
-  return new Promise((_, fail) => setTimeout(() => fail(Object.assign(new Error("slow"), { slow: true })), seconds * 1000));
-}
-
 async function readOne(engine, id, style, run) {
-  engine.history = [];
   const kept = `so it keeps ${publisher()}’s words.`;
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(Object.assign(new Error("slow"), { slow: true })), site.sectionSeconds * 1000);
+  const stopped = new Promise((_, fail) => stop.signal.addEventListener("abort", () => fail(stop.signal.reason), { once: true }));
   try {
-    await Promise.race([site.read(engine, id, style), timeout(site.sectionSeconds)]);
+    await Promise.race([site.read(engine, id, style, stop.signal), stopped]);
     reading.settle(id, run, { by: "unchecked", message: `The agents stopped before the second agent checked this part, ${kept}` });
   } catch (error) {
     reading.settle(id, run, error.slow
       ? { by: "slow", message: `This part took longer than ${site.sectionSeconds} seconds, ${kept}` }
       : { by: "error", message: `${String(error.message || error).slice(0, 200)} This part keeps ${publisher()}’s words.` });
+  } finally {
+    clearTimeout(timer);
   }
 }
 
