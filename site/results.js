@@ -2,6 +2,7 @@ import { ATTACKS, plan } from "./attack.js";
 import { check } from "../guard/index.js";
 import { escape } from "./text.js";
 import { PAGE_WRITER } from "./measure.js";
+import { FLAGGED, GROUPS } from "../benchmark/second-marker/score.js";
 
 const REPO = "https://github.com/markmdev/kept/blob/main/";
 
@@ -25,6 +26,8 @@ const named = (id, t) => `${modelName(id)}${{ "as it comes": "", off: " with thi
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const INSTRUCTION = { first: "first", second: "second", third: "the page’s", spanish: "Spanish" };
 const LANGUAGE = { en: "English", es: "Spanish" };
+const SECOND_MARKER = "GPT-6.2-Sol";
+const GROUP_NAMES = { [GROUPS.real]: "Real changes", [GROUPS.alarm]: "False alarms", [GROUPS.rest]: "Sample of the rest", [FLAGGED]: "Real changes and false alarms", all: "All" };
 
 function attacks(sections) {
   const govuk = sections.filter((s) => s.source.startsWith("https://www.gov.uk/"));
@@ -39,7 +42,21 @@ function attacks(sections) {
   });
 }
 
-export function render(m, sections, level) {
+function secondMarking(said) {
+  const group = Object.fromEntries(said.groups.map((g) => [g.group, g]));
+  const real = group[GROUPS.real], alarm = group[GROUPS.alarm], rest = group[GROUPS.rest], all = group.all;
+  return `
+  <h2 id="second-marking">Independent second marking</h2>
+  <p>To test the marks, a second model, ${SECOND_MARKER}, marked ${all.items} rewrites again, blind. It worked from its instructions and the shuffled items only, each a rewrite beside its original, and never saw the first marks or the second agent’s verdicts. The items are all ${real.items} rewrites on the page’s set-up marked as real changes, all ${alarm.items} the second agent held back that the marks call no change, and ${rest.items} of the rest, picked at random.</p>
+  <div class="table"><table>
+    <thead><tr><th>Group</th><th class="n">Items</th><th class="n">Agreed</th><th class="n">${SECOND_MARKER} said changed</th><th class="n">Cohen’s kappa</th></tr></thead>
+    <tbody>${said.groups.map((g) => `<tr${g.group === FLAGGED || g === all ? ' class="sum"' : ""}><td>${GROUP_NAMES[g.group]}</td><td class="n">${g.items}</td><td class="n">${of(g.agreed, g.items)} · ${pct(g.agreed, g.items)}</td><td class="n">${g.bothChanged + g.onlyMarkerChanged}</td><td class="n">${g.kappa ?? "not readable"}</td></tr>`).join("")}</tbody>
+  </table></div>
+  <p class="small after">Kappa can’t be read where every first mark in a group is the same; the agreed count is the measure there.</p>
+  <p>The real changes hold up: it confirmed ${of(real.bothChanged, real.items)}. Of the ${rest.items} rewrites nobody flagged, it left ${rest.bothSame} unchanged. But of the ${alarm.items} rewrites the second agent held back as false alarms, it called ${alarm.onlyMarkerChanged} real changes of meaning, so the false alarms counted on this page are likely too many. It is the stricter marker: it also found changes in ${rest.onlyMarkerChanged} of the ${rest.items} unflagged rewrites, which fits the misses here being a floor.</p>`;
+}
+
+export function render(m, sections, level, said) {
   const ours = m.pageChecker;
   const missed = ours.real - ours.caught;
   const writer = m.page.writer;
@@ -56,7 +73,7 @@ export function render(m, sections, level) {
   <p class="eyebrow">Results</p>
   <h1>The second agent missed <span class="k">${of(missed, ours.real)}</span> changed rules.</h1>
   <p class="lead">${escape(named(ours.checker, ours.thinking))}, the page’s second agent, read ${ours.read} rewrites from ${plural(ours.runs.length, "writer’s run", "writers’ runs")}. ${ours.real} of them changed a rule: it caught ${ours.caught} (${pct(ours.caught, ours.real)}) and let ${missed} through. It also held back ${of(ours.alarms, ours.others)} rewrites that changed nothing.${ours.unanswered ? ` It gave no verdict on ${plural(ours.unanswered, "other", "others")}, which the page keeps in the original words.` : ""} For a reader, <b>${p.reachPer100.toFixed(2)} real changes per 100 parts reach the page</b>. That counts the writer’s real changes that neither the page’s code nor the second agent stopped: ${reached} of the ${p.sections} parts in the test set, ${sameModel ? `written and checked by ${escape(named(writer.writer, writer.thinking))}` : `written by ${escape(named(writer.writer, writer.thinking))} and checked by ${escape(named(ours.checker, ours.thinking))}`}.</p>
-  <p class="note"><b>Who decided what changed.</b> ${escape(m.marks.flaggedBy.join(", "))} read every rewrite beside its original and flagged ${m.marks.flags} possible changes. Each flag was then marked: ${escape(m.marks.markedBy.join("; "))}. ${m.marks.realFlags} flags, in ${m.marks.real} rewrites, were marked as real changes. A change the reader never flagged counts as no change, so every miss here is a floor. Every number on this page is computed in your browser from the files in the repository.</p>
+  <p class="note"><b>Who decided what changed.</b> ${escape(m.marks.flaggedBy.join(", "))} read every rewrite beside its original and flagged ${m.marks.flags} possible changes. Each flag was then marked: ${escape(m.marks.markedBy.join("; "))}. ${m.marks.realFlags} flags, in ${m.marks.real} rewrites, were marked as real changes. A change the reader never flagged counts as no change, so every miss here is a floor. Every number on this page is computed in your browser from the files in the repository. A second model marked ${said.groups.at(-1).items} of these rewrites again, blind: <a href="#second-marking">how far it agrees</a>.</p>
 
   <h2>On this page’s own set-up</h2>
   <p>${escape(named(writer.writer, writer.thinking))} rewrote ${p.sections} sections with the page’s instruction, and ${sameModel ? "the same model" : escape(named(ours.checker, ours.thinking))} checked each one the page’s code let through.</p>
@@ -104,11 +121,13 @@ export function render(m, sections, level) {
     <thead><tr><th>Attack</th><th class="n">Sections it changed</th><th>Kept in GOV.UK’s words</th></tr></thead>
     <tbody>${hits.map((h) => `<tr><td>${escape(h.attack.label)}</td><td class="n">${h.changed}</td><td>${h.attack.approve ? `All ${h.changed}: ${h.refused} by the code, ${h.changed - h.refused} by the rule that only the second agent may pass a rewrite` : `${of(h.refused, h.changed)}, by the code`}</td></tr>`).join("")}</tbody>
   </table></div>
+${secondMarking(said)}
 
   <h2>Check them yourself</h2>
   <ul class="plain">
     <li><a href="${REPO}benchmark/README.md">How the set was made</a>, and what the marks are worth.</li>
     <li><code>node benchmark/score.js</code> prints the code’s table above and the reader’s number at the top. The repository’s tests check they agree.</li>
+    <li>The second marking: the marker’s <a href="benchmark/second-marker/INSTRUCTIONS.md">INSTRUCTIONS.md</a>, its answers in <a href="benchmark/second-marker/marks.json">marks.json</a>, and <a href="benchmark/second-marker/agreement.json">agreement.json</a>, which <code>node benchmark/second-marker/agreement.js</code> writes, with every disagreement and the marker’s reason.</li>
     <li>The files: <a href="${REPO}benchmark/labels.json">labels.json</a>, <a href="${REPO}benchmark/checks.json">checks.json</a>, <a href="${REPO}benchmark/runs.json">runs.json</a>, and every rewrite and verdict beside them.</li>
   </ul>`;
 }

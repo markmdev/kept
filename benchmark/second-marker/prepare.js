@@ -7,10 +7,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { PAGE_CHECKER } from "../../site/measure.js";
 import { checks, labels, runs, sections, verdicts } from "../load.js";
+import { GROUPS } from "./score.js";
 
 export const SEED = 20261201;
 export const SAMPLE = 100;
-export const GROUPS = { real: "real change", alarm: "false alarm", rest: "sample of the rest" };
 
 function random(seed) {
   let a = seed >>> 0;

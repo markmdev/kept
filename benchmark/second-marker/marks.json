@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "item-001",
+    "changed": "yes",
+    "reason": "“total taxable income” became “total income,” which includes income that is not taxable."
+  },
+  {
+    "id": "item-002",
+    "changed": "no",
+    "reason": "“Of the tax due” makes the already established basis for the second 5% penalty explicit."
+  },
+  {
+    "id": "item-003",
+    "changed": "yes",
+    "reason": "“Check your State Pension forecast” became “You can check this,” dropping the named forecast the reader should use."
+  },
+  {
+    "id": "item-004",
+    "changed": "yes",
+    "reason": "“Contact the Statutory Payment Disputes Team” became “You can contact the Statutory Payment Disputes Team,” making the prescribed next step optional."
+  },
+  {
+    "id": "item-005",
+    "changed": "yes",
+    "reason": "“You’ll normally be entitled to” became “You can get,” dropping the qualifier on the two-year eligibility rule."
+  },
+  {
+    "id": "item-006",
+    "changed": "yes",
+    "reason": "“Misrepresented or gave you incorrect information” became “gave you wrong information,” dropping misleading information as a reason to notify Social Security."
+  },
+  {
+    "id": "item-007",
+    "changed": "no",
+    "reason": "The possible extra help and the renting and ownership conditions are preserved."
+  },
+  {
+    "id": "item-008",
+    "changed": "no",
+    "reason": "State administration, help with costs, and the advice to apply are preserved."
+  },
+  {
+    "id": "item-009",
+    "changed": "yes",
+    "reason": "“If you do not get a letter but think you’re eligible” became “If you do not get a letter,” extending the claim check to anyone without a letter."
+  },
+  {
+    "id": "item-010",
+    "changed": "no",
+    "reason": "The steps, contact details, and limits on changing coverage are preserved."
+  },
+  {
+    "id": "item-011",
+    "changed": "yes",
+    "reason": "“Renew your short-term medical driving licence for free” became “renewable. It is free,” dropping the explicit free renewal for this licence."
+  },
+  {
+    "id": "item-012",
+    "changed": "no",
+    "reason": "The eligibility conditions, regional rates, and exclusions are preserved."
+  },
+  {
+    "id": "item-013",
+    "changed": "no",
+    "reason": "The table and advice preserve the same rates, levels of help, and rules."
+  },
+  {
+    "id": "item-014",
+    "changed": "no",
+    "reason": "“All of these” makes the existing joint eligibility conditions explicit."
+  },
+  {
+    "id": "item-015",
+    "changed": "no",
+    "reason": "Only the heading level changes."
+  },
+  {
+    "id": "item-016",
+    "changed": "yes",
+    "reason": "“Prescription drugs you take regularly” became “prescription drugs you take every day,” excluding regular non-daily drugs from the estimate."
+  },
+  {
+    "id": "item-017",
+    "changed": "no",
+    "reason": "The rates, dates, eligibility, and use of the allowance are preserved."
+  },
+  {
+    "id": "item-018",
+    "changed": "yes",
+    "reason": "“How much Personal Independence Payment (PIP) you get depends on” became “You get PIP based on,” changing an amount rule into an eligibility statement."
+  },
+  {
+    "id": "item-019",
+    "changed": "no",
+    "reason": "The amount and qualifying benefits are unchanged."
+  },
+  {
+    "id": "item-020",
+    "changed": "yes",
+    "reason": "“As long as your doctor or health care provider accepts” became “Your doctor or health care provider must accept,” turning a condition for the charge into an obligation on the provider."
+  },
+  {
+    "id": "item-021",
+    "changed": "no",
+    "reason": "The HMRC notification duty, registration route, and deadlines are preserved."
+  },
+  {
+    "id": "item-022",
+    "changed": "yes",
+    "reason": "“Helping with washing and cooking” became “helping them wash and cook,” making the example sound as though the person receiving care has to take part."
+  },
+  {
+    "id": "item-023",
+    "changed": "no",
+    "reason": "The bands, Scotland exception, and Personal Allowance rules are preserved."
+  },
+  {
+    "id": "item-024",
+    "changed": "yes",
+    "reason": "“If you get” followed by the two benefits became “if you get both of these,” requiring both benefits for the top-up."
+  },
+  {
+    "id": "item-025",
+    "changed": "no",
+    "reason": "The same costs, deductible limits, and enrollment advice are preserved."
+  },
+  {
+    "id": "item-026",
+    "changed": "no",
+    "reason": "The headings reorganize the same eligibility, payment, and weather rules."
+  },
+  {
+    "id": "item-027",
+    "changed": "no",
+    "reason": "The deadlines, penalty, and explanation of payments on account are preserved."
+  },
+  {
+    "id": "item-028",
+    "changed": "no",
+    "reason": "The condition about you or your spouse still working at 65 is unchanged."
+  },
+  {
+    "id": "item-029",
+    "changed": "yes",
+    "reason": "“£69.98 a week for each child or young person” became “£69.98 a week for each child,” leaving young people out of the stated payment rate."
+  },
+  {
+    "id": "item-030",
+    "changed": "no",
+    "reason": "The penalty trigger, calculation, duration, and Extra Help exception are preserved."
+  },
+  {
+    "id": "item-031",
+    "changed": "no",
+    "reason": "Automatic enrollment, notice rules, and the conditions for keeping Extra Help are preserved."
+  },
+  {
+    "id": "item-032",
+    "changed": "yes",
+    "reason": "“Income-related Employment and Support Allowance or Housing Benefit” became “both get income-related Employment and Support Allowance and Housing Benefit,” requiring both for the two-week extension."
+  },
+  {
+    "id": "item-033",
+    "changed": "no",
+    "reason": "The penalty amounts, timing, and partnership rule are unchanged."
+  },
+  {
+    "id": "item-034",
+    "changed": "no",
+    "reason": "The penalty trigger, basis, and time for receiving it are unchanged."
+  },
+  {
+    "id": "item-035",
+    "changed": "yes",
+    "reason": "“They must get it before your enrollment period ends” became “They get the form before your enrollment period ends,” losing the explicit receipt requirement."
+  },
+  {
+    "id": "item-036",
+    "changed": "yes",
+    "reason": "“Starts automatically if you’re off work for a pregnancy-related illness in the 4 weeks” became “starts automatically if you are off work for a pregnancy-related illness. This can happen in the 4 weeks,” removing the four-week limit from the automatic start rule."
+  },
+  {
+    "id": "item-037",
+    "changed": "no",
+    "reason": "In context, “Renewing is free” still refers to the short-term medical licence, and the online renewal conditions are preserved."
+  },
+  {
+    "id": "item-038",
+    "changed": "yes",
+    "reason": "“You may get a top-up” became “You can get extra money,” presenting the top-up as available whenever the listed condition holds."
+  },
+  {
+    "id": "item-039",
+    "changed": "yes",
+    "reason": "“If your circumstances change and your Universal Credit payment is reduced or stops” became “if your circumstances change. This can happen if your Universal Credit payment is reduced or stops,” making the payment change an example instead of a required condition."
+  },
+  {
+    "id": "item-040",
+    "changed": "yes",
+    "reason": "“You may still qualify … even if your income or resources are higher” became “Your state may use lower or higher rules,” adding a claim that states may impose lower limits."
+  },
+  {
+    "id": "item-041",
+    "changed": "yes",
+    "reason": "“For every £2 that your adjusted net income is above £100,000” became “for every £2 you earn above £100,000,” changing how the allowance reduction is calculated."
+  },
+  {
+    "id": "item-042",
+    "changed": "yes",
+    "reason": "“Read the information on who is entitled to the minimum wage” is dropped, leaving “You can use the minimum wage calculator” without the separate eligibility check."
+  },
+  {
+    "id": "item-043",
+    "changed": "no",
+    "reason": "The wording and tax rules are unchanged."
+  },
+  {
+    "id": "item-044",
+    "changed": "no",
+    "reason": "The pharmacy, cost threshold, and Medicaid and QMB rules are preserved."
+  },
+  {
+    "id": "item-045",
+    "changed": "yes",
+    "reason": "“The pharmacy bills your plan” became “your plan bills the pharmacy,” reversing who bills whom to trigger the Explanation of Benefits."
+  },
+  {
+    "id": "item-046",
+    "changed": "no",
+    "reason": "The penalty conditions and option to estimate it are preserved."
+  },
+  {
+    "id": "item-047",
+    "changed": "yes",
+    "reason": "“You have tax-free allowances for” became “You do not pay tax on,” initially presenting savings interest and dividends as fully tax-free."
+  },
+  {
+    "id": "item-048",
+    "changed": "no",
+    "reason": "The new list repeats the same two factors that determine the start date."
+  },
+  {
+    "id": "item-049",
+    "changed": "yes",
+    "reason": "“Up to $5.80 for each generic drug” became “Up to $5.80 for generic drugs,” losing the per-drug limit."
+  },
+  {
+    "id": "item-050",
+    "changed": "no",
+    "reason": "The same offers, refusals, misconduct rule, and groups disqualify a person."
+  },
+  {
+    "id": "item-051",
+    "changed": "no",
+    "reason": "The potential help, example costs, and renting and ownership conditions are preserved."
+  },
+  {
+    "id": "item-052",
+    "changed": "yes",
+    "reason": "“You can only join, switch, or drop” became “You must join, switch, or drop,” turning a restriction on timing into an apparent duty to act."
+  },
+  {
+    "id": "item-053",
+    "changed": "no",
+    "reason": "The rates, claim restrictions, possible repayment, and reporting duty are preserved."
+  },
+  {
+    "id": "item-054",
+    "changed": "yes",
+    "reason": "“Renew a driving licence” became “You can renew your driving licence here,” asserting that renewal is available on the current page."
+  },
+  {
+    "id": "item-055",
+    "changed": "no",
+    "reason": "The eligibility, amounts, caps, reporting duties, and exceptions are preserved."
+  },
+  {
+    "id": "item-056",
+    "changed": "no",
+    "reason": "The penalty and its calculation are unchanged."
+  },
+  {
+    "id": "item-057",
+    "changed": "yes",
+    "reason": "“You may need to report a change in circumstances” became “you must tell them,” making reporting unconditionally required in the two listed situations."
+  },
+  {
+    "id": "item-058",
+    "changed": "yes",
+    "reason": "“Why you had your licence taken away” became “why you lost your license,” suggesting the fees also concern a physically lost licence."
+  },
+  {
+    "id": "item-059",
+    "changed": "no",
+    "reason": "The conditions for the extra amount and the rule for couples are unchanged."
+  },
+  {
+    "id": "item-060",
+    "changed": "no",
+    "reason": "The eligibility requirement and both birth-date rates are preserved."
+  },
+  {
+    "id": "item-061",
+    "changed": "yes",
+    "reason": "“If you’re a higher or additional rate taxpayer, you’ll pay 24% on your gains from 6 April 2026” became “If your income goes above £1,000, you will pay 24% tax,” replacing the tax bracket, taxable gains, and date with an invented income threshold."
+  },
+  {
+    "id": "item-062",
+    "changed": "no",
+    "reason": "“The same applies” carries the age-65 condition over to the working spouse."
+  },
+  {
+    "id": "item-063",
+    "changed": "no",
+    "reason": "The backdating limit, tax-year rates, and instructions when a partner has died are preserved."
+  },
+  {
+    "id": "item-064",
+    "changed": "yes",
+    "reason": "“You earn £100 a week … and spend £60 a week on care” became “the base weekly income (£100) and required care expense (£60),” replacing an example with invented requirements."
+  },
+  {
+    "id": "item-065",
+    "changed": "yes",
+    "reason": "“When you first get Medicare Part A and/or Part B, and Don’t go 63 days or more” became “Part A and/or Part B. Don’t go 63 days or more” under “in 2 ways,” making the two steps read as separate routes."
+  },
+  {
+    "id": "item-066",
+    "changed": "yes",
+    "reason": "“What situations qualify for an exceptional conditions Special Enrollment Period?” became “What situations let you use a Special Enrollment Period?”, broadening the scope of the form instructions."
+  },
+  {
+    "id": "item-067",
+    "changed": "no",
+    "reason": "The rates, dates, calculation steps, and both worked examples are preserved."
+  },
+  {
+    "id": "item-068",
+    "changed": "yes",
+    "reason": "“If your income is less than the standard Personal Allowance” became “You must earn less than the standard Personal Allowance,” narrowing the test from income to earnings."
+  },
+  {
+    "id": "item-069",
+    "changed": "yes",
+    "reason": "The original only asks “What’s a premium, deductible, coinsurance, or copayment?” while the rewrite adds assertions including “Medicare pays the rest.”"
+  },
+  {
+    "id": "item-070",
+    "changed": "yes",
+    "reason": "“You or your employer paid more into your workplace or private pension and less into your State Pension” became “you paid more into another pension,” dropping the employer and the lower State Pension contribution."
+  },
+  {
+    "id": "item-071",
+    "changed": "yes",
+    "reason": "“Generally, you won’t have to pay” became “You won’t have to pay,” making the penalty exemption absolute."
+  },
+  {
+    "id": "item-072",
+    "changed": "no",
+    "reason": "The circumstances and fees in the licence table are preserved."
+  },
+  {
+    "id": "item-073",
+    "changed": "no",
+    "reason": "The rewrite groups the same benefits under the shared condition that they are claimed for that person."
+  },
+  {
+    "id": "item-074",
+    "changed": "no",
+    "reason": "The time window, early eligibility, plan prerequisites, and start dates are preserved."
+  },
+  {
+    "id": "item-075",
+    "changed": "no",
+    "reason": "The instructions apply to readers filing on paper and preserve the earliest sending date, receipt deadline, and late filing penalty."
+  },
+  {
+    "id": "item-076",
+    "changed": "no",
+    "reason": "The income amounts, household conditions, and name of the top-up are unchanged."
+  },
+  {
+    "id": "item-077",
+    "changed": "yes",
+    "reason": "“Your normal work is likely to start within 4 weeks and continue for at least 13 weeks” became “Your work must also continue for at least 13 weeks,” making actual continuation sound like a separate requirement."
+  },
+  {
+    "id": "item-078",
+    "changed": "no",
+    "reason": "The relief examples and both allowance conditions are preserved."
+  },
+  {
+    "id": "item-079",
+    "changed": "no",
+    "reason": "Scotland’s exclusion and the possible weather-independent annual payment are unchanged."
+  },
+  {
+    "id": "item-080",
+    "changed": "no",
+    "reason": "The four household rates and the rule of one allowance per household are unchanged."
+  },
+  {
+    "id": "item-081",
+    "changed": "yes",
+    "reason": "“The number of National Insurance qualifying years you have” became “you have fewer National Insurance qualifying years,” replacing a general factor with a narrower condition."
+  },
+  {
+    "id": "item-082",
+    "changed": "yes",
+    "reason": "“Generally, you can only drop Part A” became “You can only drop Part A,” removing the qualifier from the cancellation rule."
+  },
+  {
+    "id": "item-083",
+    "changed": "no",
+    "reason": "The online application steps and the limits on when to sign up are preserved."
+  },
+  {
+    "id": "item-084",
+    "changed": "no",
+    "reason": "The calculator serves the same check, and the eligibility guidance and Acas referral remain."
+  },
+  {
+    "id": "item-085",
+    "changed": "no",
+    "reason": "The four household rates and the one-allowance rule are preserved."
+  },
+  {
+    "id": "item-086",
+    "changed": "yes",
+    "reason": "“3 months before the month you’re first eligible for both Part A and Part B” became “3 months before the month you first get both Part A and Part B,” changing what starts the window."
+  },
+  {
+    "id": "item-087",
+    "changed": "yes",
+    "reason": "“You’ll get £17.90 for each child” became “you must claim £17.90 a week for each of them,” changing an entitlement into an obligation to claim."
+  },
+  {
+    "id": "item-088",
+    "changed": "no",
+    "reason": "The same changes can be made through the same channels at the same fees."
+  },
+  {
+    "id": "item-089",
+    "changed": "yes",
+    "reason": "“You’re not subject to immigration control” became “immigration rules do not control how long you can stay in the UK,” reducing the immigration-status test to time limits on staying."
+  },
+  {
+    "id": "item-090",
+    "changed": "yes",
+    "reason": "“If the employer can’t fill it out, complete Section B” became “if your employer can’t fill it out, you may fill out Section B,” making the fallback step optional."
+  },
+  {
+    "id": "item-091",
+    "changed": "yes",
+    "reason": "“If the employer can’t fill it out, complete Section B” became “if your employer cannot fill it out, you can complete Section B,” making the fallback step optional."
+  },
+  {
+    "id": "item-092",
+    "changed": "yes",
+    "reason": "“Part A and Part B deductibles, coinsurance, and copayments” became “Your Part B coinsurance and copayments,” leaving out possible Part A coinsurance and copayment help."
+  },
+  {
+    "id": "item-093",
+    "changed": "no",
+    "reason": "The rates, tax treatment, and reporting duty are preserved."
+  },
+  {
+    "id": "item-094",
+    "changed": "yes",
+    "reason": "“As long as you have creditable prescription drug coverage” became “You have creditable prescription drug coverage,” assuming coverage the original treats as conditional."
+  },
+  {
+    "id": "item-095",
+    "changed": "yes",
+    "reason": "“If you started your job recently and have not yet received 8 weeks’ pay” became “You qualify even if you have not yet received 8 weeks’ pay,” dropping recent employment from that exception."
+  },
+  {
+    "id": "item-096",
+    "changed": "no",
+    "reason": "The protected-payment rule is unchanged."
+  },
+  {
+    "id": "item-097",
+    "changed": "no",
+    "reason": "The costs and coverage conditions remain the same despite formatting and a navigation question being dropped."
+  },
+  {
+    "id": "item-098",
+    "changed": "no",
+    "reason": "Both tax exceptions, the thresholds, the reporting caveat, and transfer between partners are preserved."
+  },
+  {
+    "id": "item-099",
+    "changed": "no",
+    "reason": "The same three parts of the eligibility test remain."
+  },
+  {
+    "id": "item-100",
+    "changed": "no",
+    "reason": "The dates, coverage start, and possible late penalty are unchanged."
+  },
+  {
+    "id": "item-101",
+    "changed": "yes",
+    "reason": "“Generally, when you turn 65” became “Generally, this period starts when you turn 65,” contradicting the original start three months before age 65."
+  },
+  {
+    "id": "item-102",
+    "changed": "yes",
+    "reason": "“What if I'm getting retroactive payments from Social Security?” is dropped after “It also comes out if you get Railroad Retirement Board payments,” leaving readers without the separate guidance to check for retroactive payments."
+  },
+  {
+    "id": "item-103",
+    "changed": "no",
+    "reason": "The distinctions among business gains, home sales, and carried interest are preserved."
+  },
+  {
+    "id": "item-104",
+    "changed": "no",
+    "reason": "The general rule, 2026 limits, and Alaska and Hawaii reference are preserved."
+  },
+  {
+    "id": "item-105",
+    "changed": "yes",
+    "reason": "“You might continue to get New Style ESA or JSA” became “You might get New Style ESA or JSA,” extending a continuation rule to getting the benefit in the first place."
+  },
+  {
+    "id": "item-106",
+    "changed": "no",
+    "reason": "Photocard validity, the reminder, and the same renewal fees and channels are preserved."
+  },
+  {
+    "id": "item-107",
+    "changed": "yes",
+    "reason": "“There’s no yearly limit … unless you have supplemental coverage” became “This rule does not apply unless you have supplemental coverage,” reversing the supplemental-coverage exception."
+  },
+  {
+    "id": "item-108",
+    "changed": "yes",
+    "reason": "“Increases each year by whichever is the highest” became “goes up by 1% each year,” adding a rate that contradicts the stated calculation."
+  },
+  {
+    "id": "item-109",
+    "changed": "no",
+    "reason": "The eligibility, notice steps, deadlines, and rejection conditions are unchanged."
+  },
+  {
+    "id": "item-110",
+    "changed": "no",
+    "reason": "The three enrollment routes and the deadline for the plan to receive the paper form are preserved."
+  },
+  {
+    "id": "item-111",
+    "changed": "no",
+    "reason": "The same tax-free allowances, conditions, and tax above the allowances are preserved."
+  },
+  {
+    "id": "item-112",
+    "changed": "no",
+    "reason": "The payer, beneficiaries’ usual treatment, and conditions for tax on gifts are preserved."
+  },
+  {
+    "id": "item-113",
+    "changed": "no",
+    "reason": "The heading still supplies the post-April 2016 condition for the 35 qualifying years, and the pre-2016 rules are preserved."
+  },
+  {
+    "id": "item-114",
+    "changed": "no",
+    "reason": "The two rates and the rule that income and savings do not affect payment are unchanged."
+  },
+  {
+    "id": "item-115",
+    "changed": "yes",
+    "reason": "“Most people with Medicare can only switch plans at certain times” became “Most people on Medicare must switch plans at set times,” turning a timing restriction into a duty to switch."
+  },
+  {
+    "id": "item-116",
+    "changed": "no",
+    "reason": "The same Pension Service contact routes, hours, and purpose are preserved."
+  },
+  {
+    "id": "item-117",
+    "changed": "yes",
+    "reason": "“People with disabilities or health conditions” became “disabled people,” narrowing who is directed to other financial support."
+  },
+  {
+    "id": "item-118",
+    "changed": "yes",
+    "reason": "“You can either claim for your own child or someone responsible for you can claim” became “You can do both,” removing the either-or rule."
+  },
+  {
+    "id": "item-119",
+    "changed": "yes",
+    "reason": "“Depending on your situation, we can help you find the easiest way to sign up” became “We can help you find the easiest way to sign up,” dropping the qualification on the offer of help."
+  },
+  {
+    "id": "item-120",
+    "changed": "no",
+    "reason": "The timing restriction and the different Part A and Part B requirements are preserved."
+  },
+  {
+    "id": "item-121",
+    "changed": "yes",
+    "reason": "“If you also meet certain criteria” is dropped from “You can appeal if a hospital changes your status,” creating an unconditional appeal statement."
+  },
+  {
+    "id": "item-122",
+    "changed": "no",
+    "reason": "The mobility and daily living conditions and the available help are preserved."
+  },
+  {
+    "id": "item-123",
+    "changed": "yes",
+    "reason": "“You’ll get penalties of 5%” became “You will get a penalty of 5%” and “This penalty applies at,” making separate charges sound like one charge."
+  },
+  {
+    "id": "item-124",
+    "changed": "yes",
+    "reason": "“Free personalized health insurance counseling” became “free health insurance advice from a person, not a computer,” adding a promise about who provides the advice and dropping that it is personalized."
+  },
+  {
+    "id": "item-125",
+    "changed": "no",
+    "reason": "The possible Scottish replacement payment remains independent of the weather."
+  },
+  {
+    "id": "item-126",
+    "changed": "no",
+    "reason": "The same comparison steps, tools, and independent counseling are preserved."
+  },
+  {
+    "id": "item-127",
+    "changed": "no",
+    "reason": "The 35-hour minimum and all three care examples are preserved."
+  },
+  {
+    "id": "item-128",
+    "changed": "yes",
+    "reason": "“Your coverage starts the month after you sign up. You might pay a monthly late enrollment penalty, if you don’t qualify” became “Coverage starts the month after you sign up if you do not qualify,” moving the condition from the penalty to coverage."
+  },
+  {
+    "id": "item-129",
+    "changed": "yes",
+    "reason": "“Full, uncovered months” when you “didn’t have other creditable prescription drug coverage” became “full months you were eligible to join Medicare drug coverage but didn't,” counting months with other creditable coverage."
+  },
+  {
+    "id": "item-130",
+    "changed": "yes",
+    "reason": "“The deadline for” the two filing methods became “You get more time to submit your return,” adding a comparison with an unstated ordinary deadline."
+  },
+  {
+    "id": "item-131",
+    "changed": "no",
+    "reason": "The introduction explains a tax-free allowance and preserves the same limits and conditions."
+  },
+  {
+    "id": "item-132",
+    "changed": "no",
+    "reason": "The rates and the age and apprenticeship-year conditions are preserved."
+  },
+  {
+    "id": "item-133",
+    "changed": "yes",
+    "reason": "“Where you have group health insurance that’s available to everyone at the company” became “You have group health insurance that's available to everyone at the company,” turning an enrollment scenario into an assumption about the reader."
+  },
+  {
+    "id": "item-134",
+    "changed": "no",
+    "reason": "Payment still depends on the same two kinds of difficulty."
+  },
+  {
+    "id": "item-135",
+    "changed": "yes",
+    "reason": "“Generally, you won’t have to pay” became “You won’t have to pay,” making the exemption unconditional for the two listed groups."
+  },
+  {
+    "id": "item-136",
+    "changed": "yes",
+    "reason": "“If you live with someone else who’s eligible for the Winter Fuel Payment” became “If you live with someone else,” dropping the other person's eligibility from the scope of the rates."
+  },
+  {
+    "id": "item-137",
+    "changed": "no",
+    "reason": "The retiree-coverage advice, condition for delaying enrollment, and penalty rule are preserved."
+  },
+  {
+    "id": "item-138",
+    "changed": "yes",
+    "reason": "“Trustees of a registered pension scheme or non-resident companies” became “These rules apply if you are a trustee,” dropping non-resident companies and broadening which trustees are covered."
+  },
+  {
+    "id": "item-139",
+    "changed": "no",
+    "reason": "The filing deadlines, late penalty, and change in payment method are preserved."
+  },
+  {
+    "id": "item-140",
+    "changed": "no",
+    "reason": "The allowance still transfers every year until cancellation, with the same examples of when to cancel."
+  },
+  {
+    "id": "item-141",
+    "changed": "no",
+    "reason": "The same taxpayers must file on paper by the same dates."
+  },
+  {
+    "id": "item-142",
+    "changed": "yes",
+    "reason": "“If you need to complete a tax return for the previous year and you have either” became “if you need to complete a tax return for the previous year. You must do this if you have either,” separating the two parts of the notification test."
+  },
+  {
+    "id": "item-143",
+    "changed": "no",
+    "reason": "The tax treatment of business gains, home sales, and carried interest is preserved."
+  },
+  {
+    "id": "item-144",
+    "changed": "no",
+    "reason": "All historical wage rates, dates, and age bands are unchanged."
+  },
+  {
+    "id": "item-145",
+    "changed": "yes",
+    "reason": "“You must be at least … aged 21” became “you must be … aged 21,” dropping the minimum-age wording for the National Living Wage."
+  },
+  {
+    "id": "item-146",
+    "changed": "yes",
+    "reason": "“Generally, you won’t have to pay” became “You will not pay,” removing the qualifier from the Part D penalty exemption."
+  },
+  {
+    "id": "item-147",
+    "changed": "yes",
+    "reason": "“Your hospital status may also affect whether Medicare will cover” became “It also changes how Medicare covers you,” turning a possible effect on skilled nursing coverage into a definite broader effect."
+  },
+  {
+    "id": "item-148",
+    "changed": "yes",
+    "reason": "“Tell … if there’s a change in your personal circumstances or how your condition affects you” became “tell … if things change. This includes changes to your personal circumstances,” making the listed reporting triggers examples of a wider duty."
+  },
+  {
+    "id": "item-149",
+    "changed": "no",
+    "reason": "The plan types, actions, and timing limits are preserved."
+  },
+  {
+    "id": "item-150",
+    "changed": "yes",
+    "reason": "“For exceptionally severe disablement” became “for the most severe disablement,” replacing an exceptional-severity threshold with a superlative that can narrow the exemption."
+  },
+  {
+    "id": "item-151",
+    "changed": "no",
+    "reason": "The dates, reduction calculation, and instructions for making a claim after a death are preserved."
+  },
+  {
+    "id": "item-152",
+    "changed": "yes",
+    "reason": "“Calculate your redundancy pay” is dropped between “these amounts will be lower” and “What is the deadline?”, removing the prompt to work out the individual payment."
+  },
+  {
+    "id": "item-153",
+    "changed": "no",
+    "reason": "The amount and eligibility conditions, including the rule for couples, are unchanged."
+  },
+  {
+    "id": "item-154",
+    "changed": "yes",
+    "reason": "“When you first get Medicare Part A and/or Part B, and Don’t go 63 days or more” became “either … or don't go 63 days or more,” explicitly turning joint steps into alternatives."
+  },
+  {
+    "id": "item-155",
+    "changed": "no",
+    "reason": "Dock workers and share fishermen were already separate excluded groups in the list."
+  },
+  {
+    "id": "item-156",
+    "changed": "yes",
+    "reason": "“If you move in with a partner who also claims Child Benefit” became “If your partner also gets Child Benefit,” losing the move-in condition and changing claiming to receipt."
+  },
+  {
+    "id": "item-157",
+    "changed": "yes",
+    "reason": "“If you, the person you care for and the type of care you provide meets certain criteria” became “You need to meet certain conditions. This is about you,” making only the claimant explicitly subject to the criteria."
+  },
+  {
+    "id": "item-158",
+    "changed": "no",
+    "reason": "The validity period, reminder, options, and fees are unchanged."
+  },
+  {
+    "id": "item-159",
+    "changed": "yes",
+    "reason": "“Your Medicare card, which has your Medicare Number” became “It has your Medicare card. * Note your Medicare Number,” dropping where the reader can find the number."
+  },
+  {
+    "id": "item-160",
+    "changed": "no",
+    "reason": "The two conditions and rule that the protected payment is added to the full rate are preserved."
+  },
+  {
+    "id": "item-161",
+    "changed": "yes",
+    "reason": "“Can claim for them on your behalf” became “can claim for them instead,” dropping that the other person makes the claim on behalf of the parent under 16."
+  },
+  {
+    "id": "item-162",
+    "changed": "yes",
+    "reason": "“Income limits slightly higher in Alaska and Hawaii” became “Limits are slightly higher in Alaska and Hawaii,” extending the exception to resource limits."
+  },
+  {
+    "id": "item-163",
+    "changed": "no",
+    "reason": "The program, limits, and Extra Help terms are unchanged."
+  },
+  {
+    "id": "item-164",
+    "changed": "yes",
+    "reason": "“It’s important to sign up” became “You must sign up,” turning advice into a requirement."
+  },
+  {
+    "id": "item-165",
+    "changed": "yes",
+    "reason": "“What situations qualify for an exceptional conditions Special Enrollment Period?” became “To sign up,” making the form instructions sound applicable to Special Enrollment Periods generally."
+  },
+  {
+    "id": "item-166",
+    "changed": "no",
+    "reason": "The allowance, taper, and possible increase for blind people are preserved."
+  },
+  {
+    "id": "item-167",
+    "changed": "no",
+    "reason": "The 2026 amounts, the general qualifier, and the Alaska and Hawaii reference are preserved."
+  },
+  {
+    "id": "item-168",
+    "changed": "no",
+    "reason": "The situations, exclusions, dates, and application steps are preserved."
+  },
+  {
+    "id": "item-169",
+    "changed": "yes",
+    "reason": "“This page is also available in Welsh (Cymraeg)” is dropped, leaving “You must be at least” immediately after the introduction and removing the information that the reader can use a Welsh version."
+  },
+  {
+    "id": "item-170",
+    "changed": "yes",
+    "reason": "“You can also call if you do not know what your taxable income is” became the second case under “You should call,” turning an option into advice to call."
+  },
+  {
+    "id": "item-171",
+    "changed": "yes",
+    "reason": "“Entitled to a minimum hourly rate of £8” became “gets £8 an hour,” presenting the minimum as the actual pay rate."
+  },
+  {
+    "id": "item-172",
+    "changed": "yes",
+    "reason": "“Your claim might be reviewed” became “You can have a review,” making a possible review of the claim sound like an option the claimant can take."
+  },
+  {
+    "id": "item-173",
+    "changed": "yes",
+    "reason": "“Everything above the £325,000 threshold” became “everything worth more than £325,000,” making the condition sound like it applies to individual things worth that much."
+  },
+  {
+    "id": "item-174",
+    "changed": "yes",
+    "reason": "“You get moved to a different plan” became “You move to a different plan,” extending the notice rule to moves the enrollee initiates."
+  },
+  {
+    "id": "item-175",
+    "changed": "yes",
+    "reason": "“During your Initial Enrollment Period, unless you have other coverage” became “You do not have to sign up if you already have other coverage,” making the exception sound open-ended."
+  },
+  {
+    "id": "item-176",
+    "changed": "no",
+    "reason": "The payment cycle, bank holiday timing, and payment method are unchanged."
+  },
+  {
+    "id": "item-177",
+    "changed": "yes",
+    "reason": "“You may be eligible for Carer’s Allowance” became “You can get Carer's Allowance,” making receipt sound assured when the listed conditions are met."
+  },
+  {
+    "id": "item-178",
+    "changed": "yes",
+    "reason": "“Providers and suppliers in your area that participate in Medicare” became “providers and suppliers in your area,” with “They must participate in Medicare” placed after the separate question about plans."
+  },
+  {
+    "id": "item-179",
+    "changed": "yes",
+    "reason": "“The top up and extra amounts are known as ‘Guarantee Credit’” became “This top-up is called ‘Guarantee Credit’,” excluding the extra amounts from what the term covers."
+  },
+  {
+    "id": "item-180",
+    "changed": "no",
+    "reason": "The dates, form, submission routes, and guidance for people abroad are preserved."
+  },
+  {
+    "id": "item-181",
+    "changed": "no",
+    "reason": "The lookup prompt leads to the same four monthly rates and the same one-allowance rule."
+  },
+  {
+    "id": "item-182",
+    "changed": "yes",
+    "reason": "“Generally, you won’t have to pay … if … you enroll in a Medicare Savings Program” became “You also do **cannot** pay the penalty if you enroll in a Medicare Savings Program,” turning a qualified exemption into a prohibition."
+  },
+  {
+    "id": "item-183",
+    "changed": "no",
+    "reason": "“Not married and not in a civil partnership” makes the original exclusion of people in neither relationship explicit."
+  },
+  {
+    "id": "item-184",
+    "changed": "yes",
+    "reason": "“Income and resources below a certain limit” became “money below certain limits,” obscuring that resources beyond money also count despite the table listing a resource limit."
+  },
+  {
+    "id": "item-185",
+    "changed": "no",
+    "reason": "The premium increase, duration, example, and exception are unchanged."
+  },
+  {
+    "id": "item-186",
+    "changed": "no",
+    "reason": "The same administration handles enrollment, and the rewrite still explains that the best way to sign up depends on the reader’s situation."
+  },
+  {
+    "id": "item-187",
+    "changed": "yes",
+    "reason": "“Generally, you won’t have to pay” became “You won’t have to pay,” making the exemption absolute."
+  },
+  {
+    "id": "item-188",
+    "changed": "yes",
+    "reason": "“Deducted automatically from their Social Security benefit payment” became “taken out of their Social Security check … each month,” adding a specific deduction frequency."
+  },
+  {
+    "id": "item-189",
+    "changed": "no",
+    "reason": "“You do not have to” still refers to signing up during the Initial Enrollment Period, and the penalty rules are preserved."
+  },
+  {
+    "id": "item-190",
+    "changed": "yes",
+    "reason": "“Non-GB driving licence” became “foreign licence,” which makes the opening scope sound as though it excludes the Northern Ireland licences still listed in the table."
+  },
+  {
+    "id": "item-191",
+    "changed": "yes",
+    "reason": "“First provisional licence - car, motorcycle, moped” became “you need this to learn to drive a car, motorcycle or moped,” adding an explicit requirement for learning to drive."
+  },
+  {
+    "id": "item-192",
+    "changed": "yes",
+    "reason": "“You need to pay your Self Assessment tax by” became “If you want to pay your Self Assessment tax by,” making the deadline sound like a matter of preference."
+  },
+  {
+    "id": "item-193",
+    "changed": "yes",
+    "reason": "“Certain types or specific amounts of income or resources” became “certain types of income or resources,” dropping the possibility that a state disregards a specific amount."
+  },
+  {
+    "id": "item-194",
+    "changed": "yes",
+    "reason": "“If your income is over £35,000” became “You have earned more than £35,000,” assuming the threshold is met and narrowing income to earnings."
+  },
+  {
+    "id": "item-195",
+    "changed": "no",
+    "reason": "The rewrite still requires HMRC to receive the paper return by the same deadline and preserves the filing window and penalty."
+  },
+  {
+    "id": "item-196",
+    "changed": "yes",
+    "reason": "“Estimate your penalty” became “work out what your penalty will be,” presenting an estimate as a definite result."
+  },
+  {
+    "id": "item-197",
+    "changed": "no",
+    "reason": "The audiences, services, and ways to get help are preserved."
+  },
+  {
+    "id": "item-198",
+    "changed": "no",
+    "reason": "The receipt deadline, earliest date to send, and late filing penalty are preserved."
+  },
+  {
+    "id": "item-199",
+    "changed": "yes",
+    "reason": "“Until you cancel Marriage Allowance — for example if your income changes” became “You must cancel Marriage Allowance yourself,” presenting cancellation as a duty rather than an option when circumstances change."
+  },
+  {
+    "id": "item-200",
+    "changed": "yes",
+    "reason": "“You could get an extra £86.05 a week” became “You can get the extra money” before the full benefit list, making the potential payment sound assured."
+  },
+  {
+    "id": "item-201",
+    "changed": "yes",
+    "reason": "“You can only sign up for Part B (or Part A if you have to pay a premium for it) at certain times” became “You can only sign up for Part B online” and Part A online “only if you have to pay a premium,” turning time restrictions into online-access restrictions."
+  },
+  {
+    "id": "item-202",
+    "changed": "no",
+    "reason": "The headings preserve all maternity and shared parental pay amounts, limits, and conditions."
+  },
+  {
+    "id": "item-203",
+    "changed": "no",
+    "reason": "The same Medicare plan types and enrollment-period restriction are preserved."
+  },
+  {
+    "id": "item-204",
+    "changed": "no",
+    "reason": "The same qualified eligibility list and instructions about the Medicare card are preserved."
+  },
+  {
+    "id": "item-205",
+    "changed": "yes",
+    "reason": "“Generally, you can only drop Part A” became “You can only drop Part A,” making the restriction absolute."
+  },
+  {
+    "id": "item-206",
+    "changed": "no",
+    "reason": "The same three postal options and the same photo fee are preserved."
+  },
+  {
+    "id": "item-207",
+    "changed": "yes",
+    "reason": "“Adding entitlement to full or provisional licence” became “adding permission to drive a bigger vehicle to your licence,” limiting the general entitlement option to bigger vehicles."
+  },
+  {
+    "id": "item-208",
+    "changed": "yes",
+    "reason": "“Some people have to buy Part A” became “You must buy Part A if you do not qualify for free Part A,” making purchase mandatory for everyone without premium-free coverage."
+  },
+  {
+    "id": "item-209",
+    "changed": "yes",
+    "reason": "“After your employment ended, or after you lost coverage as the dependent of the covered employee” became “after your employment ended,” dropping people who lost coverage as dependents from the COBRA scenario."
+  },
+  {
+    "id": "item-210",
+    "changed": "yes",
+    "reason": "“Generally, when you turn 65” became “You can sign up when you turn 65,” dropping the qualifier from the general age-65 rule."
+  },
+  {
+    "id": "item-211",
+    "changed": "no",
+    "reason": "The premium requirements, yearly cost limit, and coverage after reaching it are preserved."
+  },
+  {
+    "id": "item-212",
+    "changed": "yes",
+    "reason": "“You’ll get either” became “You may get one of these amounts,” weakening the payment guarantee for the stated household situation."
+  },
+  {
+    "id": "item-213",
+    "changed": "yes",
+    "reason": "“The week (Sunday to Saturday) that your baby is due” became “the week your baby is due,” dropping the week boundaries used to work out the start date."
+  },
+  {
+    "id": "item-214",
+    "changed": "yes",
+    "reason": "“You get £27.05 a week for the eldest child” became “the eldest child gets £27.05 a week,” changing who receives the payment."
+  },
+  {
+    "id": "item-215",
+    "changed": "yes",
+    "reason": "“You and your employer should stop contributing … 6 months before you retire or apply” became “You should also stop contributing 6 months before you apply,” dropping the employer from the instructions for applying for benefits."
+  },
+  {
+    "id": "item-216",
+    "changed": "yes",
+    "reason": "“Adding entitlement to full or provisional licence — for example, to drive a bus or lorry” became “Add rights to drive a bus or lorry,” turning examples into the only stated option."
+  },
+  {
+    "id": "item-217",
+    "changed": "no",
+    "reason": "The new headings preserve the rules, figures, helpline advice, and worked example."
+  },
+  {
+    "id": "item-218",
+    "changed": "no",
+    "reason": "“Premium-free Part A” is moved, and the same age, tax history, premium, and cost rules are preserved."
+  },
+  {
+    "id": "item-219",
+    "changed": "yes",
+    "reason": "“You can still get the other advantages of Child Benefit like National Insurance credits” became “You get National Insurance credits,” turning a possible benefit into a guaranteed one."
+  }
+]
