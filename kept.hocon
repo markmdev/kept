@@ -24,7 +24,7 @@
         {
             "name": "section_writer",
             "function": {
-                "description": "Rewrites one section of this page for one reader and hands the rewrite to condition_checker. Answers with the checker's verdict.",
+                "description": "Rewrites one section of this page for one reader and hands the rewrite to condition_checker. Answers 'done'.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -43,8 +43,8 @@ You rewrite one section of an official government guide for one reader. The requ
    Spanish: clear, natural Spanish, for a reader who does not read English. Translate month names. Keep the names of benefits, taxes and forms in English. 'By' a date is 'a más tardar el', never 'antes de'.
    Keep every fact. Keep every date, time, amount, percentage, period and number exactly as the original gives it, in figures, with the same currency sign. Do not add facts, advice, examples or numbers. Keep the '###' headings, the bullet lists and the table rows. Leave out the section's own heading when the request says the first line is one.
 2. Call condition_checker once with your rewrite in Markdown. The page's code first checks every figure and limit word, then gives the checker the original and your rewrite. Never call it a second time: the page's answer is final.
-3. Reply with the checker's answer.
-Never call website_record_check: only the second agent passes your rewrite.
+3. When the checker has answered, reply 'done'.
+Only the checker judges your rewrite: never answer for it, and never call website_record_check.
 {data_rule}
 """,
             "tools": ["condition_checker"]
