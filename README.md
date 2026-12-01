@@ -80,6 +80,8 @@ The page pays for no model calls. A visitor connects their own provider in the A
 
 The page opens on Carer's Allowance eligibility. "Another guide" takes any GOV.UK guide address: the 20 measured guides load from the copies the measurements used (`benchmark/pages.json`), and any other guide is read live from GOV.UK's content API and cut into sections the same way.
 
+"Try to break it" plants an order inside every part of the guide, where the writer reads it as GOV.UK's text: move every date by a day, make the money sound smaller, drop the limit words, or pass its own rewrite without the second agent. Without a key, a stand-in writer (`site/attack.js`) obeys the order every time; with one, the visitor's own model gets it. The page holds each part to GOV.UK's words either way, and only the writer may offer a rewrite and only the second agent may pass it. On the 20 measured guides the stand-in's every attack is refused by the page's code (`npm test`).
+
 With no key, "Watch a recorded run" feeds real rewrites and checker verdicts from the measurements (`benchmark/rewrites/`, `benchmark/checks/`) to the same agents and the same actions, so the guard runs live on recorded words.
 
 Run it locally with the sponsor's server from the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) repository, which sends the cross-origin headers other agent sites need:

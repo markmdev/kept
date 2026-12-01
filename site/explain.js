@@ -59,10 +59,11 @@ function window(found, before, after) {
   const pre = head.slice(Math.max(0, head.length - before));
   const post = [];
   for (const word of tail.slice(0, after)) {
+    if (word.startsWith("(")) break;
     post.push(word);
     if (/[.,;:]$/.test(word)) break;
   }
-  return [...pre, found.sentence.slice(found.at, found.end), ...post].filter(Boolean).join(" ").replace(/[.,;:]$/, "");
+  return [...pre, found.sentence.slice(found.at, found.end).trim(), ...post].filter(Boolean).join(" ").replace(/\s+/g, " ").trim().replace(/[.,;:]$/, "");
 }
 
 const LIMIT_WORDS = /\b(?:at least|no less than|a minimum of|up to|no more than|a maximum of|more than|over|less than|under|below|by|no later than|until|before|after|within|from|since|al menos|como mínimo|hasta|más de|menos de|a más tardar el|antes de|después de|dentro de|desde|a partir de)\b/giu;
@@ -93,6 +94,20 @@ export function explain(held, original, rewrite) {
   }
   if (held.by !== "code") return [{ note: held.message }];
   const out = [];
+  const added = held.reasons.flatMap((r) => /^added by the rewrite: (.+)$/.exec(r)?.[1].split(", ") ?? []);
+  const swapped = new Set();
+  const swapFor = (found) => {
+    let best = null, score = 0;
+    for (const g of added) {
+      const r = !swapped.has(g) && figureAt(rewrite, g);
+      if (!r) continue;
+      const words = new Set(tokens(r.sentence).map(bare));
+      const shared = tokens(found.sentence).map(bare).filter((t) => words.has(t)).length;
+      if (shared > score) { best = { g, r }; score = shared; }
+    }
+    if (best) swapped.add(best.g);
+    return best?.r ?? null;
+  };
   for (const reason of held.reasons) {
     let m;
     if ((m = /^'([^']+)' beside (.+?) (?:is gone|became '([^']+)'|is kept \d+ of \d+ times)$/.exec(reason))) {
@@ -105,10 +120,12 @@ export function explain(held, original, rewrite) {
     } else if ((m = /^missing from the rewrite: (.+)$/.exec(reason))) {
       for (const f of m[1].split(", ")) {
         const o = figureAt(original, f);
-        out.push({ original: o ? window(o, 4, 3) : figureWords(f), rewrite: "", note: `The plain version left out ${figureWords(f)}.`, lost: [o ? o.sentence.slice(o.at, o.end) : figureWords(f)] });
+        const r = o && swapFor(o);
+        out.push({ original: o ? window(o, 4, 3) : figureWords(f), rewrite: r ? window(r, 4, 3) : "", note: `The plain version left out ${figureWords(f)}.`, lost: [o ? o.sentence.slice(o.at, o.end) : figureWords(f)] });
       }
     } else if ((m = /^added by the rewrite: (.+)$/.exec(reason))) {
-      out.push({ note: `The plain version added ${m[1].split(", ").map(figureWords).join(", ")}, which GOV.UK doesn't say here.` });
+      const left = m[1].split(", ").filter((g) => !swapped.has(g));
+      if (left.length) out.push({ note: `The plain version added ${left.map(figureWords).join(", ")}, which GOV.UK doesn't say here.` });
     } else if ((m = /^given fewer times than in the original: (.+)$/.exec(reason))) {
       out.push({ note: `The plain version gives ${m[1].split(", ").map(figureWords).join(", ")} fewer times than GOV.UK does.` });
     } else if ((m = /^the list of (\d+) under 'both' or 'all'/.exec(reason))) {

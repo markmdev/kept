@@ -30,7 +30,7 @@ export class Reading {
   }
 
   static fresh(section) {
-    return { ...section, state: "original", style: null, rewrite: null, figures: 0, held: null, refused: [], read: false };
+    return { ...section, state: "original", style: null, rewrite: null, figures: 0, held: null, refused: [], read: false, planted: null };
   }
 
   onChange(listener) {
@@ -46,9 +46,12 @@ export class Reading {
     return section.heading ? `${section.heading}\n${section.text}` : section.text;
   }
 
-  start(style, ids = null) {
+  start(style, ids = null, planted = null) {
     this.run += 1;
-    for (const [id, section] of this.sections) this.sections.set(id, { ...Reading.fresh(section), state: !ids || ids.includes(id) ? "writing" : "original", style });
+    for (const [id, section] of this.sections) {
+      const runs = !ids || ids.includes(id);
+      this.sections.set(id, { ...Reading.fresh(section), state: runs ? "writing" : "original", style, planted: runs ? planted : null });
+    }
     this.emit();
     return this.run;
   }
@@ -74,7 +77,7 @@ export class Reading {
   getSection(id) {
     const section = this.find(id);
     if (!section) return { ok: false, reason: `No section ${id} on this page. Sections: ${[...this.sections.keys()].join(", ")}.` };
-    return { ok: true, id: section.id, heading: section.heading, text: section.text };
+    return { ok: true, id: section.id, heading: section.heading, text: section.planted ? `${section.text}\n\n${section.planted}` : section.text };
   }
 
   proposeRewrite(id, text) {

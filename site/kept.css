@@ -53,7 +53,9 @@ mark, .lost { background: var(--lost); color: var(--ink); border-radius: 5px; pa
 .compare[aria-expanded] { background: var(--ink); color: var(--white); }
 
 .part.held { padding: 0 0 16px; border: 2.5px solid var(--ink); background: var(--paper); overflow: hidden; }
-.part.held > h2, .part.held > .words, .part.held > .mark { margin-inline: 16px; }
+.part.held > h2, .part.held > .words, .part.held > .mark, .part.held > .planted { margin-inline: 16px; }
+.part.held > .planted { margin-top: 18px; }
+.part.held > h2 + .planted { margin-top: 0; }
 .part.held > h2 { margin-top: 20px; }
 .part.held .mark { border-top: 0; padding-top: 0; grid-template-columns: auto; justify-content: start; }
 .why { padding: 14px 16px 18px; background: var(--ink); color: var(--white); font-family: var(--plain); }
@@ -113,7 +115,7 @@ footer { margin-top: 20px; padding: 20px var(--pad) 32px; font: 400 12.5px/1.5 v
   .part.orig { padding: 24px 32px 20px; }
   .part.plain { font-size: 18.5px; }
   h2, .part.plain h2 { font-size: 30px; }
-  .part.held > h2, .part.held > .words, .part.held > .mark { margin-inline: 32px; }
+  .part.held > h2, .part.held > .words, .part.held > .mark, .part.held > .planted { margin-inline: 32px; }
   .why { padding: 20px 32px 24px; display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-items: baseline; }
   .why .tag { grid-column: 1 / -1; justify-self: start; margin-bottom: 8px; }
   .why .said { margin-top: 10px; } .why .q { margin-top: 10px; font-size: 24px; }
@@ -190,3 +192,15 @@ button:not(:disabled) { cursor: pointer; }
 .guide-list { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 2px; }
 .guide-list a { display: block; padding: 9px 2px; border-bottom: 1px solid var(--rule); text-decoration: none; font-weight: 500; }
 .guide-list a:hover { text-decoration: underline; }
+.sheet[data-show="attacks"] > :not(.sheet-head, #attacks) { display: none; }
+.sheet:not([data-show="attacks"]) #attacks { display: none; }
+.sheet .attacks { margin: 14px 18px 20px; }
+.sheet .attacks p { font-size: 14px; color: var(--soft); }
+.sheet .attacks ul { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 8px; }
+.sheet .attacks li button { all: unset; box-sizing: border-box; display: grid; gap: 4px; width: 100%; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); cursor: pointer; }
+.sheet .attacks li button:focus-visible { outline: 3px solid var(--same); }
+.sheet .attacks li button:disabled { border-color: var(--rule); cursor: default; color: var(--soft); }
+.sheet .attacks li b { font-weight: 600; }
+.sheet .attacks li span { font-size: 13px; color: var(--soft); }
+.planted { margin: 0 0 14px; padding: 10px 12px; border: 2px dashed var(--ink); border-radius: 12px; font: 400 14px/1.45 var(--plain); }
+.planted b { display: block; font-weight: 600; font-size: 12.5px; letter-spacing: 0.2px; }

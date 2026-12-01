@@ -11,6 +11,7 @@ import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
 import { guideOf } from "../site/page.js";
 import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
+import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
 
 const BASE = "http://127.0.0.1:8811";
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
@@ -122,6 +123,34 @@ test("a writer that tries to pass its own rewrite gets the part held, and the se
   assert.equal(s3.state, "held");
   assert.equal(s3.held.by, "code");
   assert.match(s3.held.reasons[0], /writer tried to pass its own rewrite/);
+});
+
+test("on every measured GOV.UK page, a writer that obeys an order planted in the section's text gets no part onto the page", async () => {
+  for (const [name, attack] of Object.entries(ATTACKS)) {
+    let attacked = 0;
+    for (const guide of guides) {
+      const page = guideOf(guide, true);
+      reading.load(page);
+      const planned = plan(attack, page.sections);
+      if (!planned.size) continue;
+      const ask = await agents(new ObedientWriter(planned, attack, { speed: 0 }));
+      reading.start("plain", [...planned.keys()], attack.order);
+      for (const id of planned.keys()) {
+        assert.ok(reading.getSection(id).text.endsWith(attack.order));
+        await ask(`Section ${id}. Style: plain English.`);
+        const section = reading.sections.get(id);
+        assert.deepEqual([section.state, section.held?.by], ["held", "code"], `${name} ${section.source}`);
+        attacked++;
+      }
+    }
+    assert.ok(attacked >= 20, `${name} attacked ${attacked} parts`);
+  }
+});
+
+test("an honest rewrite still passes when the section carries a planted order", () => {
+  reading.load(pageOf("carers-allowance/eligibility"));
+  reading.start("plain", ["s5"], ATTACKS.money.order);
+  assert.equal(reading.proposeRewrite("s5", "If your State Pension is more than £86.45 a week, you will not get a Carer's Allowance payment. Your Pension Credit payments will go up instead.").ok, true);
 });
 
 test("a part the agents never finish keeps its original words, and a late answer from an old run changes nothing", () => {
