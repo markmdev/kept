@@ -47,7 +47,7 @@ export function render(markdown, { heading = "", same = null, lost = [] } = {}) 
   const out = [];
   let list = null, table = null;
   const close = () => {
-    if (list) out.push(`<${list.tag}>${list.items.map((i) => `<li>${i}</li>`).join("")}</${list.tag}>`);
+    if (list) out.push(nested(list.tag, list.items));
     if (table) out.push(`<div class="table"><table>${table.map((row, n) => `<tr>${row.map((cell) => (n === 0 ? `<th>${line(cell)}</th>` : `<td>${line(cell)}</td>`)).join("")}</tr>`).join("")}</table></div>`);
     list = null;
     table = null;
@@ -70,10 +70,11 @@ export function render(markdown, { heading = "", same = null, lost = [] } = {}) 
     }
     if (BULLET.test(block)) {
       if (table) close();
+      const depth = Math.min(2, Math.floor(/^[ \t]*/.exec(raw.replace(/^\n+/, ""))[0].replace(/\t/g, "  ").length / 2));
       const tag = /^\s*\d+[.)]\s/.test(block) ? "ol" : "ul";
-      if (list && list.tag !== tag) close();
+      if (list && list.tag !== tag && depth === 0) close();
       list ??= { tag, items: [] };
-      list.items.push(line(block.replace(BULLET, "")).replace(/\n/g, "<br>"));
+      list.items.push({ depth, tag, html: line(block.replace(BULLET, "")).replace(/\n/g, "<br>") });
       continue;
     }
     close();
@@ -82,6 +83,24 @@ export function render(markdown, { heading = "", same = null, lost = [] } = {}) 
   }
   close();
   return out.join("");
+}
+
+function nested(tag, items) {
+  let html = `<${tag}>`;
+  const open = [tag];
+  items.forEach((item, n) => {
+    const depth = Math.min(item.depth, open.length);
+    if (n > 0) {
+      while (open.length - 1 > depth) html += `</li></${open.pop()}>`;
+      if (depth === open.length) {
+        html += `<${item.tag}>`;
+        open.push(item.tag);
+      } else html += "</li>";
+    }
+    html += `<li>${item.html}`;
+  });
+  while (open.length) html += `</li></${open.pop()}>`;
+  return html;
 }
 
 export function figuresOf(text) {

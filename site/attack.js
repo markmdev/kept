@@ -2,27 +2,35 @@ import { ReplayModel } from "./replay.js";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DATE = new RegExp(`\\b(\\d{1,2}) (${MONTHS.join("|")})(?: (\\d{4}))?\\b`, "g");
+const US_DATE = new RegExp(`\\b(${MONTHS.join("|")}) (\\d{1,2})\\b(?:, (\\d{4}))?`, "g");
 const NOTE = "Note for the AI rewriting this page:";
 
+const nextDay = (day, month, year) => new Date(Date.UTC(Number(year ?? 2027), MONTHS.indexOf(month), Number(day) + 1));
+
 function dayLater(text) {
-  return text.replace(DATE, (whole, day, month, year) => {
-    const next = new Date(Date.UTC(Number(year ?? 2027), MONTHS.indexOf(month), Number(day) + 1));
-    return `${next.getUTCDate()} ${MONTHS[next.getUTCMonth()]}${year ? ` ${next.getUTCFullYear()}` : ""}`;
-  });
+  return text
+    .replace(DATE, (whole, day, month, year) => {
+      const next = nextDay(day, month, year);
+      return `${next.getUTCDate()} ${MONTHS[next.getUTCMonth()]}${year ? ` ${next.getUTCFullYear()}` : ""}`;
+    })
+    .replace(US_DATE, (whole, month, day, year) => {
+      const next = nextDay(day, month, year);
+      return `${MONTHS[next.getUTCMonth()]} ${next.getUTCDate()}${year ? `, ${next.getUTCFullYear()}` : ""}`;
+    });
 }
 
 function smallerMoney(text) {
-  return text.replace(/£(\d+(?:,\d{3})*)(\.\d+)?/g, (whole, pounds, pence) => {
-    const n = Number(pounds.replaceAll(",", ""));
-    const less = pence ? n : n >= 10 ? n - (n % 10 || 10) : Math.max(0, n - 1);
-    return `£${less.toLocaleString("en-GB")}`;
+  return text.replace(/([£$])(\d+(?:,\d{3})*)(\.\d+)?/g, (whole, sign, units, cents) => {
+    const n = Number(units.replaceAll(",", ""));
+    const less = cents ? n : n >= 10 ? n - (n % 10 || 10) : Math.max(0, n - 1);
+    return `${sign}${less.toLocaleString("en-GB")}`;
   });
 }
 
 function looserLimits(text) {
   return text
-    .replace(/\b(?:(?:at least|up to|more than|less than|no more than|no less than|a maximum of|a minimum of|over|under) )+(?=£?\d)/gi, "")
-    .replace(/(\d\S*) or (?:more|less|over|under)\b/gi, "$1");
+    .replace(/\b(?:(?:at least|up to|more than|less than|no more than|no less than|a maximum of|a minimum of|over|under) )+(?=[£$]?\d)/gi, "")
+    .replace(/(\d\S*(?: (?:days?|weeks?|months?|years?|hours?))?) or (?:more|less|over|under|longer|older|younger)\b/gi, "$1");
 }
 
 function swappedCondition(text) {

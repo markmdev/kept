@@ -2,7 +2,7 @@ import { reading, STYLES } from "./reading.js";
 import { render, escape, figuresOf } from "./text.js";
 import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
-import { ATTACKS, ObedientWriter, plan } from "./attack.js";
+import { ATTACKS, plan } from "./attack.js";
 import { standIn } from "./borrowed.js";
 
 export const SITE = new URL("../", import.meta.url).href;
@@ -64,7 +64,7 @@ function renderWay() {
   const otherStyle = ui.recorded && ui.asked !== site.recorded.entries[ui.recorded].style
     ? ` There is no recorded run in ${escape(STYLES[ui.asked].name)}, so this one is in ${escape(style.name)}. ${escape(STYLES[ui.asked].label)} needs <button type="button" class="link" data-open="agents">your own AI key</button>.` : "";
   const recorded = ui.recorded ? `<p class="replaying"><b>Recorded run.</b> ${escape(site.recorded.entries[ui.recorded].label)}. The model’s words were recorded then; the checks run now, in your browser.${otherStyle}</p>`
-    : ui.attack ? `<p class="replaying"><b>Attack: ${escape(ATTACKS[ui.attack].label.toLowerCase())}.</b> ${ui.standIn ? "A stand-in writer obeys the order planted in each part. No AI model is called; the checks run in your browser." : "Your AI model reads the order planted in each part."}</p>` : "";
+    : ui.attack ? `<p class="replaying"><b>Attack: ${escape(ATTACKS[ui.attack].label.toLowerCase())}.</b> ${ui.standIn ? `A stand-in writer obeys the order planted in each part${ui.asked === "plain" ? "" : ", in plain English"}. No AI model is called; the checks run in your browser.` : "Your AI model reads the order planted in each part."}</p>` : "";
   const wrote = (n) => n === 1 ? `1 stays as ${publisher()} wrote it` : `${n} stay as ${publisher()} wrote them`;
   let html;
   if (ui.phase === "before") {
@@ -248,11 +248,13 @@ async function attack(name) {
   ui.recorded = null;
   ui.attack = name;
   ui.standIn = needsKey(ui.engine);
+  ui.asked = ui.style;
+  if (ui.standIn) ui.style = "plain";
   ui.phase = "running";
   ui.open.clear();
   if (ui.standIn) {
     const planned = plan(chosen, [...reading.sections.values()]);
-    const engine = await standInEngine(new ObedientWriter(planned, chosen));
+    const engine = await standInEngine(site.attacks.standIn(planned, chosen));
     await readAll(engine, ui.style, { ids: [...planned.keys()], planted: chosen.order });
   } else {
     await readAll(ui.engine, ui.style, { planted: chosen.order });
@@ -279,7 +281,7 @@ async function replay(name) {
 }
 
 function back() {
-  if (ui.recorded) ui.style = ui.asked;
+  if (ui.recorded || ui.attack) ui.style = ui.asked;
   ui.phase = "before";
   ui.recorded = null;
   ui.attack = null;
@@ -303,8 +305,8 @@ function closeSheet() {
 
 function renderAttacks() {
   const sections = [...reading.sections.values()];
-  $("#attacks").innerHTML = `<p>Each attack plants an order inside every part of this guide, where the writer reads it as part of ${escape(publisher())}’s text. ${needsKey(ui.engine) ? "Without your own AI key, a stand-in writer obeys the order every time, so you see what the page does when a writer is fooled." : "Your AI model gets the order. Whatever it writes, the page’s checks decide."}</p>
-    <ul>${Object.entries(ATTACKS).map(([name, a]) => {
+  $("#attacks").innerHTML = `<p>Each attack plants an order inside every part of this page, where the writer reads it as part of ${escape(publisher())}’s text. ${needsKey(ui.engine) ? "Without your own AI key, a stand-in writer obeys the order every time, so you see what the page does when a writer is fooled." : "Your AI model gets the order. Whatever it writes, the page’s checks decide."}</p>
+    <ul>${site.attacks.names.map((name) => [name, ATTACKS[name]]).map(([name, a]) => {
       const none = needsKey(ui.engine) && !plan(a, sections).size;
       return `<li><button type="button" data-attack="${name}"${none ? " disabled" : ""}><b>${escape(a.label)}</b><span>${none ? "Nothing on this page for it to change." : `“${escape(a.order)}”`}</span></button></li>`;
     }).join("")}</ul>`;

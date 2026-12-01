@@ -67,11 +67,11 @@ const RECORDED = {
 export const claro = {
   name: "Claro",
   style: "es",
-  sectionSeconds: 120,
+  sectionSeconds: 90,
   keyFigure: "$202.90",
   caught: CAUGHT_LINE.replace("the second agent", "Kept’s second agent"),
   intro: '<p class="borrowed">The page does not trust the agents that rewrite it. The agents come from another site. The check that accepts or refuses their work is the page’s own.</p>',
-  attacks: false,
+  attacks: { names: ["dates", "money", "limits"], standIn: (planned) => new BorrowedReplay(planned) },
   guides: false,
   load: () => fetchJson("page.json"),
   wire: askAgainAfterNotNow,

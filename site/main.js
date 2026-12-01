@@ -4,6 +4,7 @@ import { escape } from "./text.js";
 import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
 import { fetchGuide, pathOf, sectionsFromHtml } from "./govuk.js";
 import { watchCallers } from "./actions.js";
+import { ObedientWriter } from "./attack.js";
 import { CAUGHT_LINE, fetchJson, startPage } from "./page.js";
 
 const DEFAULT_PAGE = "carers-allowance/eligibility";
@@ -59,7 +60,7 @@ export const kept = {
   sectionSeconds: 60,
   keyFigure: "£204",
   caught: CAUGHT_LINE,
-  attacks: true,
+  attacks: { names: ["dates", "money", "limits", "approve"], standIn: (planned, attack) => new ObedientWriter(planned, attack) },
   guides: true,
   async load(params) {
     renderGuides(await measured());
