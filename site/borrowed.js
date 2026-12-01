@@ -1,4 +1,4 @@
-import { CHECKER, readPart } from "./run.js";
+import { BORROWED, CHECKER, readPart } from "./run.js";
 
 const idOf = (request) => /^\s*Section (s\d+)\b/i.exec(request)?.[1].toLowerCase() ?? null;
 
@@ -11,7 +11,7 @@ export function standIn(engine, model) {
 }
 
 export function readBorrowed(engine, reading, id, style, signal) {
-  return readPart(engine, reading, id, style, signal, { verdictInAnswer: true });
+  return readPart(engine, reading, id, style, signal, { borrowed: true });
 }
 
 let sequence = 0;
@@ -32,7 +32,7 @@ export class BorrowedReplay {
     const step = messages.filter((m) => m.role === "assistant").length;
     const id = idOf(request);
     const recorded = this.recording.get(id);
-    if (names.includes("plain_words")) return step === 0 ? call("plain_words", { request }) : say(lastTool(messages));
+    if (names.includes(BORROWED)) return step === 0 ? call(BORROWED, { request }) : say(lastTool(messages));
     if (names.includes(CHECKER)) {
       if (step > 0) return say(lastTool(messages));
       await this.wait(recorded.writeSeconds * 1000 * this.speed);

@@ -36,9 +36,20 @@ export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
   };
 }
 
-async function runOnce(engine, reading, id, style, signal, options) {
+export const BORROWED = "plain_words";
+
+export function borrowedInput(reading, id, style) {
+  const checker = checkerInput(reading, id, { verdictInAnswer: true });
+  return (call) => (call.agent === BORROWED ? { request: reading.writerRequest(id, style) } : checker(call));
+}
+
+async function runOnce(engine, reading, id, style, signal, borrowed) {
   const stop = new AbortController();
-  const run = engine.run(reading.writerRequest(id, style), { alone: true, signal: AbortSignal.any([signal, stop.signal]), onAgentCall: checkerInput(reading, id, options) });
+  const run = engine.run(borrowed ? reading.partLine(id, style) : reading.writerRequest(id, style), {
+    alone: true,
+    signal: AbortSignal.any([signal, stop.signal]),
+    onAgentCall: borrowed ? borrowedInput(reading, id, style) : checkerInput(reading, id),
+  });
   try {
     await Promise.race([run, reading.until(id, settled)]);
   } finally {
@@ -46,7 +57,7 @@ async function runOnce(engine, reading, id, style, signal, options) {
   }
 }
 
-export async function readPart(engine, reading, id, style, signal, options) {
-  await runOnce(engine, reading, id, style, signal, options);
-  if (reading.find(id)?.state === "writing") await runOnce(engine, reading, id, style, signal, options);
+export async function readPart(engine, reading, id, style, signal, { borrowed = false } = {}) {
+  await runOnce(engine, reading, id, style, signal, borrowed);
+  if (reading.find(id)?.state === "writing") await runOnce(engine, reading, id, style, signal, borrowed);
 }

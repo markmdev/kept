@@ -76,10 +76,14 @@ export class Reading {
     return section ?? null;
   }
 
+  partLine(id, style) {
+    return `Section ${this.find(id).id}. Style: ${STYLES[style].name}.`;
+  }
+
   writerRequest(id, style) {
     const section = this.find(id);
     const words = section.planted ? `${this.original(section)}\n\n${section.planted}` : this.original(section);
-    return `Section ${section.id}. Style: ${STYLES[style].name}.${section.heading ? " The first line is its heading." : ""}\n<original>\n${words}\n</original>`;
+    return `${this.partLine(id, style)}${section.heading ? " The first line is its heading." : ""}\n<original>\n${words}\n</original>`;
   }
 
   checkerRequest(id) {

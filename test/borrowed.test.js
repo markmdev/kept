@@ -3,12 +3,13 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Engine } from "../runtime/engine.js";
 import { AgentNetwork } from "../runtime/kernel.js";
+import { parseHocon } from "../runtime/hocon.js";
 import { runAgent } from "../runtime/runner.js";
 import { TraceBus } from "../runtime/trace.js";
 import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { guideOf, kept } from "../site/main.js";
-import { BorrowedReplay } from "../site/borrowed.js";
+import { BorrowedReplay, readBorrowed, standIn } from "../site/borrowed.js";
 import { checkerInput } from "../site/run.js";
 import { medicarePage } from "../site/medicare.js";
 
@@ -129,4 +130,56 @@ test("on both sites the checker reads the page's own original and the rewrite th
   const claroWriter = new ForgingWriter(S3_SPANISH, "No hay multa.");
   await borrow("s3", claroWriter);
   assert.deepEqual(claroWriter.checked, [checkerRequest(reading.sections.get("s3"), S3_SPANISH)]);
+});
+
+class CopyingFront {
+  constructor(copy, rewrite) {
+    Object.assign(this, { copy, rewrite, writerGot: [] });
+  }
+
+  async chat({ messages, tools = [] }) {
+    const names = tools.map((t) => t.function?.name);
+    const step = messages.filter((m) => m.role === "assistant").length;
+    if (names.includes("plain_words")) return step === 0 ? call("plain_words", { request: this.copy }) : { content: "done", toolCalls: [] };
+    if (names.includes("condition_checker")) {
+      if (step > 0) return { content: "done", toolCalls: [] };
+      this.writerGot.push(messages.find((m) => m.role === "user").content);
+      return call("condition_checker", { rewrite: this.rewrite });
+    }
+    return { content: JSON.stringify({ verdict: "same", problems: [] }), toolCalls: [] };
+  }
+}
+
+test("on Claro, Kept's writer gets Claro's own original from Claro's code, not the words Claro's agent copied", async () => {
+  const KEPT = "https://kept.test";
+  const CLARO = "https://claro.test";
+  const withOrigins = (text) => text.replaceAll("KEPT_ORIGIN", KEPT).replaceAll("SECOND_ORIGIN", CLARO);
+  const { actions, ...keptManifest } = read("agent-manifest.json");
+  const served = {
+    [`${KEPT}/agent-manifest.json`]: JSON.stringify(keptManifest),
+    [`${KEPT}/plain_words.network.json`]: readFileSync(new URL("../plain_words.network.json", import.meta.url), "utf8"),
+  };
+  const realFetch = globalThis.fetch;
+  // WHY: Kept's page-action bridge needs a browser frame; plain_words never uses those actions, so the stand-in Kept serves its manifest without them.
+  globalThis.fetch = async (url) => {
+    const file = served[new URL(String(url)).href];
+    return file ? new Response(file) : new Response("", { status: 404 });
+  };
+  try {
+    reading.load(page);
+    const copied = "Section s3. Style: Spanish.\n<original>\nNo hay multa de la Part D.\n</original>";
+    const model = new CopyingFront(copied, S3_SPANISH);
+    const engine = standIn(new Engine({ originUrl: CLARO }), model);
+    const config = parseHocon(withOrigins(readFileSync(new URL("../second/medicare_reader.hocon", import.meta.url), "utf8")));
+    engine.top = { network: new AgentNetwork(config, "medicare_reader"), base: CLARO, manifest: JSON.parse(withOrigins(readFileSync(new URL("../second/agent-manifest.json", import.meta.url), "utf8"))), llm: model };
+    engine.userRouter = { baseUrl: "https://router.test" };
+    engine.onConsent = async () => "always";
+    reading.start("es", ["s3"]);
+    await readBorrowed(engine, reading, "s3", "es", new AbortController().signal);
+    assert.deepEqual(model.writerGot, [reading.writerRequest("s3", "es")]);
+    assert.doesNotMatch(model.writerGot[0], /No hay multa/);
+    assert.equal(reading.sections.get("s3").state, "plain");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
