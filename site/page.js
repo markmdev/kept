@@ -11,7 +11,7 @@ export const CAUGHT = { caught: 47, real: 53 };
 export const CAUGHT_LINE = `In our test set the second agent caught ${CAUGHT.caught} of ${CAUGHT.real} changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
 
 let site = null;
-const ui = { phase: "before", style: "plain", recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null };
+const ui = { phase: "before", style: "plain", recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
 
 const $ = (selector) => document.querySelector(selector);
 export const fetchJson = async (path) => {
@@ -24,6 +24,8 @@ const longDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "nume
 const publisher = () => reading.page.publisher;
 const refusedOnly = () => [...reading.sections.values()].every((s) => s.state !== "held" || s.held.by === "code" || s.held.by === "checker");
 const versionOf = (style) => `${STYLES[style].name} version`;
+const inState = (state) => [...reading.sections.values()].filter((s) => s.state === state).length;
+const elapsed = () => `${Math.round((performance.now() - ui.startedAt) / 1000)} s`;
 
 function titleParts(title) {
   const at = title.indexOf(": ");
@@ -68,8 +70,9 @@ function renderWay() {
       <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${site.caught}</p>
       ${site.intro ?? ""}${links()}`;
   } else if (ui.phase === "running") {
-    html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>Reading · ${c.plain + c.held} of ${total}</button></div>
-      ${recorded}<p class="sum"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${c.busy ? ` · ${c.busy} being checked` : ""}</p>`;
+    const writing = inState("writing"), checking = inState("checking");
+    html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>Reading · ${c.plain + c.held} of ${total} · <span id="elapsed">${elapsed()}</span></button></div>
+      ${recorded}<p class="sum"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${writing ? ` · ${writing} being written` : ""}${checking ? ` · ${checking} being checked` : ""}</p>`;
   } else {
     const refusedAll = c.held === 1 ? `The page refused it, so it stays as ${publisher()} wrote it.` : `The page refused ${c.held === c.plain + c.held ? "all " : ""}${c.held}, so they stay as ${publisher()} wrote them.`;
     const summary = ui.attack && ui.standIn
@@ -141,8 +144,10 @@ function part(section) {
     const words = open && section.rewrite ? compareRows(section, false, lost) : `<div class="words">${render(section.text, { lost })}</div>`;
     return `<section class="part held${open ? " open" : ""}" id="${section.id}">${band(section)}${h}${words}${section.rewrite ? `<p class="mark">${compareButton(section)}</p>` : ""}</section>`;
   }
-  const status = { writing: `Writing ${section.style === "es" ? "a Spanish" : "a plain"} version…`, checking: "A second agent is checking it…" }[section.state];
-  return `<section class="part orig${status ? " busy" : ""}" id="${section.id}">${status ? `<p class="status" role="status">${status}</p>` : ""}${h}<div class="words">${render(section.text)}</div></section>`;
+  const step = { writing: 1, checking: 2 }[section.state];
+  const label = step === 1 ? `Writing ${section.style === "es" ? "a Spanish" : "a plain"} version` : `Checking it against ${escape(publisher())}’s words`;
+  const status = step ? `<p class="status" role="status" data-step="${step}"><span class="steps" aria-hidden="true"><i></i><i></i></span><b>${label}</b> <span class="of">Step ${step} of 2</span></p>` : "";
+  return `<section class="part orig${step ? " busy" : ""}" id="${section.id}">${status}${h}<div class="words">${render(section.text)}</div></section>`;
 }
 
 function renderMap() {
@@ -194,8 +199,14 @@ async function readOne(engine, id, style, run) {
 }
 
 export async function readAll(engine, style, { ids = null, planted = null } = {}) {
+  ui.startedAt = performance.now();
+  const clock = setInterval(() => { const el = document.getElementById("elapsed"); if (el) el.textContent = elapsed(); }, 1000);
   const run = reading.start(style, ids, planted);
-  await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readOne(engine, id, style, run)));
+  try {
+    await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readOne(engine, id, style, run)));
+  } finally {
+    clearInterval(clock);
+  }
 }
 
 function needsKey(engine) {

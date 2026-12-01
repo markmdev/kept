@@ -140,9 +140,15 @@ button:not(:disabled) { cursor: pointer; }
 .replaying { padding: 10px 12px; border-radius: 12px; background: #d9d6cb; font-size: 13.5px; line-height: 1.45; }
 .replaying b { font-weight: 600; }
 .part.busy { position: relative; }
-.part .status { display: inline-block; margin-bottom: 10px; padding: 4px 10px 5px; border-radius: 999px; background: #d9d6cb; font: 500 12.5px/1.2 var(--plain); color: var(--ink); animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: 0.55; } }
-@media (prefers-reduced-motion: reduce) { .part .status { animation: none; } }
+.part .status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 14px; font: 400 14px/1.3 var(--plain); color: var(--soft); }
+.part .status b { font-weight: 600; color: var(--ink); }
+.part .status .steps { display: flex; gap: 4px; }
+.part .status .steps i { width: 22px; height: 6px; border-radius: 3px; background: #d9d6cb; }
+.part .status[data-step="1"] .steps i:first-child, .part .status[data-step="2"] .steps i:last-child { background: var(--ink); animation: pulse 1.4s ease-in-out infinite; }
+.part .status[data-step="2"] .steps i:first-child { background: var(--ink); }
+.map .segs [data-state="writing"] i, .map .segs [data-state="checking"] i { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .part .status .steps i, .map .segs i { animation: none; } }
 .why .by { margin-top: 6px; font: 400 12.5px/1.3 var(--plain); color: #a9abb5; }
 .why .q .lost, .why .q mark { color: var(--ink); }
 .why .q.note { font-size: 17px; letter-spacing: -0.2px; }
