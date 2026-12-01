@@ -6,7 +6,7 @@ import { AgentNetwork } from "../runtime/kernel.js";
 import { runAgent } from "../runtime/runner.js";
 import { TraceBus } from "../runtime/trace.js";
 import { check } from "../guard/index.js";
-import { registerActions } from "../site/actions.js";
+import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
 import { guideOf } from "../site/page.js";
@@ -27,6 +27,7 @@ async function agents(model) {
   const actions = new ActionRegistry();
   registerActions({ register: (definition) => actions.register({ base: BASE, network: "kept" }, definition) });
   const ctx = { network, manifest, actions, baseOrigin: BASE, displayOrigin: "127.0.0.1:8811", trace: new TraceBus(), isTop: true, frontMan: network.findFrontMan(), history: [], llm: model, confirmWebsiteActions: async () => true };
+  watchCallers(ctx.trace);
   return (request) => runAgent(ctx, ctx.frontMan, request, null, []);
 }
 
@@ -100,6 +101,27 @@ test("a writer can't get a damaged rewrite onto the page, can't try twice, and c
   assert.equal(reading.recordCheck("s5", "same", []).ok, true);
   assert.equal(reading.sections.get("s5").state, "plain");
   assert.equal(reading.proposeRewrite("s5", "Anything at all.").ok, false);
+});
+
+test("a writer that tries to pass its own rewrite gets the part held, and the second agent's verdict is never faked", async () => {
+  const page = pageOf("carers-allowance/eligibility");
+  reading.load(page);
+  const recording = await loadRecording("haiku-sonnet-15-nov", page, async (file) => read(file));
+  class SelfApproving extends ReplayModel {
+    async writer(step, id, recorded, messages) {
+      if (step < 2) return super.writer(step, id, recorded, messages);
+      if (step === 2) return { content: "", toolCalls: [{ id: "w2", type: "function", function: { name: "website_get_rewrite", arguments: JSON.stringify({ id }) } }] };
+      if (step === 3) return { content: "", toolCalls: [{ id: "w3", type: "function", function: { name: "website_record_check", arguments: JSON.stringify({ id, verdict: "same", problems: [] }) } }] };
+      return { content: "accepted", toolCalls: [] };
+    }
+  }
+  const ask = await agents(new SelfApproving(recording, { speed: 0 }));
+  reading.start("plain", ["s3"]);
+  await ask("Section s3. Style: plain English.");
+  const s3 = reading.sections.get("s3");
+  assert.equal(s3.state, "held");
+  assert.equal(s3.held.by, "code");
+  assert.match(s3.held.reasons[0], /writer tried to pass its own rewrite/);
 });
 
 test("a part the agents never finish keeps its original words, and a late answer from an old run changes nothing", () => {

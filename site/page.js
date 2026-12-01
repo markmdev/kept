@@ -4,6 +4,7 @@ import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
 import { RECORDED, loadRecording, ReplayModel } from "./replay.js";
 import { fetchGuide, pathOf, sectionsFromHtml } from "./govuk.js";
+import { watchCallers } from "./actions.js";
 
 const SITE = new URL("../", import.meta.url).href;
 const DEFAULT_PAGE = "carers-allowance/eligibility";
@@ -224,6 +225,7 @@ async function replay(name) {
   closeSheet();
   const { Engine } = await import("../runtime/index.js");
   const engine = new Engine({ originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href, trace: ui.booted?.trace });
+  watchCallers(engine.trace);
   await engine.loadTop();
   const recording = await loadRecording(name, reading.page, fetchJson);
   engine.top.llm = new ReplayModel(recording);
@@ -276,6 +278,7 @@ async function bootAgents() {
     const { boot } = await import("../runtime/index.js");
     ui.booted = await boot("#agent-app", { originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href });
     ui.engine = ui.booted.engine;
+    watchCallers(ui.engine.trace);
     status.textContent = needsKey(ui.engine) ? "Connect an AI provider below to rewrite this page with your own key." : "Your AI provider is connected.";
   } catch (error) {
     status.textContent = "The agents could not load. You can still read the page and watch a recorded run.";

@@ -113,6 +113,12 @@ export class Reading {
     return { ok: true, shown: false };
   }
 
+  hold(id, reason) {
+    const section = this.find(id);
+    if (!section || (section.state !== "writing" && section.state !== "checking")) return;
+    this.set(section.id, { state: "held", held: { by: "code", reasons: [reason] } });
+  }
+
   settle(id, run, why) {
     const section = this.find(id);
     if (!section || run !== this.run || section.state === "plain" || section.state === "held") return;
