@@ -7,6 +7,8 @@ import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
 import { readBorrowed, standIn } from "./borrowed.js";
 import { medicarePage } from "./medicare.js";
 import { browserMockCompletion } from "../runtime/llm.js";
+import { OtariConnect } from "../runtime/otari-connect.js";
+import { loadTabByokSetup } from "../runtime/byok.js";
 
 const SITE = new URL("../", import.meta.url).href.replace(/\/$/, "");
 const fetchJson = async (path) => {
@@ -91,15 +93,50 @@ async function watched(run) {
   window.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === "string" ? input : input.url, location.href);
     const auth = new Headers(init.headers ?? (input instanceof Request ? input.headers : undefined)).get("authorization");
-    seen.push({ host: url.host, path: url.pathname, method: init.method ?? "GET", key: auth ? auth.slice(-4) : null });
-    if (url.host === "router.invalid") {
-      const body = JSON.parse(init.body);
-      return streamed(browserMockCompletion(body.messages, body.tools));
-    }
-    return real(input, init);
+    const body = typeof init.body === "string" && init.body.startsWith("{") ? JSON.parse(init.body) : null;
+    const request = { host: url.host, path: url.pathname, method: init.method ?? "GET", key: auth ? auth.slice(-4) : null, model: body?.model ?? null, thinking: body?.reasoning_effort ?? null, status: null };
+    seen.push(request);
+    if (url.host === "router.invalid") return streamed(browserMockCompletion(body.messages, body.tools));
+    const response = await real(input, init);
+    request.status = response.status;
+    return response;
   };
   try { await run(); } finally { window.fetch = real; }
   return seen;
+}
+
+async function defaultPath({ key }) {
+  if (!key) return { ok: false, lines: ["Paste your Otari key first. It stays in this tab and goes only to Otari."] };
+  const manifest = await fetchJson("agent-manifest.json");
+  const network = await fetchJson(manifest.networks[0].hocon);
+  const declared = { router: manifest.llm_router.base_url, model: network.llm_config.model_name, thinking: network.llm_config.reasoning_effort };
+  const router = key.startsWith(OtariConnect.EU_KEY_PREFIX) ? OtariConnect.EU_ROUTER : declared.router;
+  const pages = await fetchJson("benchmark/pages.json");
+  reading.load(guideOf(pages.find((p) => p.path === "carers-allowance/eligibility"), true));
+  const engine = new Engine({ originUrl: SITE, byokKey: key, routerOverride: router === declared.router ? "" : router });
+  watchCallers(engine.trace);
+  const started = performance.now();
+  const seen = await watched(async () => {
+    await engine.loadTop();
+    reading.start("plain", ["s1"]);
+    await kept.read(engine, "s1", "plain", new AbortController().signal);
+  });
+  const calls = seen.filter((r) => r.method === "POST" && r.model);
+  const others = seen.filter((r) => !calls.includes(r));
+  const section = reading.sections.get("s1");
+  const routerHost = host(router);
+  const ok = calls.length > 0 && calls.every((r) => r.host === routerHost && r.model === declared.model && r.thinking === declared.thinking && r.key === key.slice(-4) && r.status === 200);
+  return {
+    ok,
+    lines: [
+      `The site’s manifest names the router ${declared.router}. Its network names the model ${declared.model}, thinking ${declared.thinking}.`,
+      router === declared.router ? "No router or model was picked in this tab, so the runtime used those." : `Your key is for Otari’s EU region, so the runtime used Otari’s EU address, ${router}, with the same model.`,
+      `Your key ends ${key.slice(-4)}.`,
+      ...calls.map((r, n) => `Model call ${n + 1}: ${r.method} ${r.host}${r.path} · ${r.model} · thinking ${r.thinking} · key ends ${r.key} · HTTP ${r.status}`),
+      `Other requests: ${others.length}, all for this site’s public files on ${[...new Set(others.map((r) => r.host))].join(", ")}, ${others.some((r) => r.key) ? "and one carried the key" : "none with the key"}.`,
+      `The part “${section.heading}” ${section.state === "plain" ? "is in plain words: the page’s code and the second agent both passed it" : `kept GOV.UK’s words: ${section.held?.message ?? section.held?.reasons?.join("; ") ?? section.held?.by}`}. ${((performance.now() - started) / 1000).toFixed(1)} s.`,
+    ],
+  };
 }
 
 async function keyStaysHome({ ask }) {
@@ -171,14 +208,15 @@ const CHECKS = [
   {
     spec: "Publish a two-agent HOCON network and a manifest from an ordinary HTTPS web host.",
     status: "shown",
-    body: "The manifest, the three-agent network, its link map and the agent MCP card are plain files on a static host, readable from any site.",
+    body: "The manifest, the two-agent network, its link map and the agent MCP card are plain files on a static host, readable from any site.",
     runs: [{ label: "Fetch the public files", run: publicFiles }],
   },
   {
     spec: "Load and run that network in a browser with the site’s published default router and model; if BYOK is offered, also demonstrate the user-selected path.",
-    status: "partly",
-    body: "With your own key, the agents run in this tab on the provider you connect, and the key goes only to that provider: tested end to end in the browser against a stand-in provider. The site’s own paid path, with no key, waits for a relay that holds the site’s key.",
-    runs: [],
+    status: "shown",
+    body: "The published default router is Otari and the default model is Qwen 3.8 Flash. Connect with Otari and the network runs in this tab on that default. Pick another provider and it runs on yours. The run below sends one part of the Carer’s Allowance guide through the default with your own Otari key, and prints every request it made. It costs a fraction of a cent.",
+    proof: { label: "The page’s recorded run of 1 December, on the same router and model", href: "./?replay=qwen-low-1-dec" },
+    runs: [{ label: "Run one part on the default router and model", run: defaultPath, key: true }],
   },
   {
     spec: "Call an internal agent and at least one grounded capability through MCP or a registered local site action.",
@@ -228,7 +266,8 @@ function render() {
       <p class="spec">“${escape(c.spec)}”</p>
       <p>${escape(c.body)}</p>
       ${c.link ? `<p><a data-origin="${c.link.href}" href="#">${escape(c.link.label)}</a></p>` : ""}
-      ${c.runs.map((r, k) => `<div class="run" id="run-${i}-${k}"><button type="button" data-check="${i}" data-run="${k}">${escape(r.label)}</button><pre class="out" id="out-${i}-${k}" hidden></pre></div>`).join("")}
+      ${c.proof ? `<p><a href="${c.proof.href}">${escape(c.proof.label)}</a></p>` : ""}
+      ${c.runs.map((r, k) => `<div class="run" id="run-${i}-${k}">${r.key ? `<label class="key">Your Otari key <input type="password" id="key-${i}-${k}" autocomplete="off" spellcheck="false" placeholder="otk_…"></label>` : ""}<button type="button" data-check="${i}" data-run="${k}">${escape(r.label)}</button><pre class="out" id="out-${i}-${k}" hidden></pre></div>`).join("")}
     </li>`).join("");
 }
 
@@ -240,7 +279,8 @@ document.addEventListener("click", async (event) => {
   out.hidden = false;
   out.textContent = "Running…";
   try {
-    const result = await CHECKS[button.dataset.check].runs[button.dataset.run].run({ ask: asker(button.parentElement) });
+    const key = document.getElementById(`key-${button.dataset.check}-${button.dataset.run}`)?.value.trim();
+    const result = await CHECKS[button.dataset.check].runs[button.dataset.run].run({ ask: asker(button.parentElement), key });
     out.textContent = result.lines.join("\n");
     out.dataset.ok = String(result.ok);
   } catch (error) {
@@ -266,6 +306,8 @@ function asker(place) {
 }
 
 render();
+const saved = loadTabByokSetup().key;
+for (const input of document.querySelectorAll(".run input[type=password]")) if (saved?.startsWith("otk_")) input.value = saved;
 origins().then((o) => {
   for (const a of document.querySelectorAll("a[data-origin]")) a.href = `${o[a.dataset.origin]}/`;
 });

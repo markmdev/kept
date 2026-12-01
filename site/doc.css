@@ -57,6 +57,8 @@ footer { width: min(860px, 100vw - 32px); margin: 0 auto; padding: 20px 0 40px; 
 .spec { margin-top: 12px; font: 400 17px/1.45 var(--official); }
 .spec + p { margin-top: 8px; font-size: 14.5px; color: var(--soft); }
 .run { margin-top: 12px; }
+.run .key { display: grid; gap: 6px; max-width: 360px; margin-bottom: 10px; font: 600 14px/1.3 var(--plain); }
+.run .key input { min-height: 40px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--white); font: 400 14px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .run button { appearance: none; min-height: 40px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--white); font: 600 14px/1.2 var(--plain); text-align: left; cursor: pointer; }
 .run button:disabled { opacity: 0.55; cursor: default; }
 .out { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #f1efe8; font: 400 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
