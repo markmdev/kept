@@ -7,6 +7,8 @@ const read = (name) => JSON.parse(readFileSync(new URL(name, here), "utf8"));
 export const sections = Object.fromEntries(read("sections.json").map((s) => [s.id, s]));
 export const runs = read("runs.json");
 export const labels = read("labels.json");
+export const checks = read("checks.json");
+export const verdicts = (file) => read(`checks/${file}.json`);
 
 /** Every rewrite of every run: { run, id, original, rewrite, sameLanguage, reader }. */
 export function* pairs() {

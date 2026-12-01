@@ -1,15 +1,8 @@
-import { measure } from "./measure.js";
 import { ATTACKS, plan } from "./attack.js";
 import { check } from "../guard/index.js";
 import { escape } from "./text.js";
 
-const SITE = new URL("../", import.meta.url).href;
 const REPO = "https://github.com/markmdev/kept/blob/main/";
-const fetchJson = async (path) => {
-  const response = await fetch(new URL(path, SITE));
-  if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return response.json();
-};
 
 const pct = (n, d) => (d ? `${Math.round((100 * n) / d)}%` : "–");
 const of = (n, d) => `${n} of ${d}`;
@@ -44,23 +37,24 @@ function attacks(sections) {
   });
 }
 
-function render(m, sections) {
+export function render(m, sections) {
   const ours = m.pageChecker;
   const missed = ours.real - ours.caught;
   const writer = m.page.writer;
   const p = m.page;
   const reached = p.shownChanged;
+  const sameModel = writer.writer === ours.checker && writer.thinking === ours.thinking;
   const fresh = m.guard.fresh;
   const hits = attacks(sections);
   const checkerRows = [...m.checkers].sort((a, b) => b.caught / b.real - a.caught / a.real);
   return `
   <p class="eyebrow">Results</p>
   <h1>The second agent missed <span class="k">${of(missed, ours.real)}</span> changed rules.</h1>
-  <p class="lead">${escape(named(ours.checker, ours.thinking))}, the page’s second agent, read ${ours.read} rewrites from ${plural(ours.runs.length, "writer’s run", "writers’ runs")}. ${ours.real} of them changed a rule: it caught ${ours.caught} (${pct(ours.caught, ours.real)}) and let ${missed} through. It also held back ${of(ours.alarms, ours.others)} rewrites that changed nothing.${ours.unanswered ? ` It gave no verdict on ${plural(ours.unanswered, "other", "others")}, which the page keeps in the original words.` : ""}</p>
+  <p class="lead">${escape(named(ours.checker, ours.thinking))}, the page’s second agent, read ${ours.read} rewrites from ${plural(ours.runs.length, "writer’s run", "writers’ runs")}. ${ours.real} of them changed a rule: it caught ${ours.caught} (${pct(ours.caught, ours.real)}) and let ${missed} through. It also held back ${of(ours.alarms, ours.others)} rewrites that changed nothing.${ours.unanswered ? ` It gave no verdict on ${plural(ours.unanswered, "other", "others")}, which the page keeps in the original words.` : ""} For a reader, <b>${p.reachPer100.toFixed(2)} real changes per 100 parts reach the page</b>. That counts the writer’s real changes that neither the page’s code nor the second agent stopped: ${reached} of the ${p.sections} parts in the test set, ${sameModel ? `written and checked by ${escape(named(writer.writer, writer.thinking))}` : `written by ${escape(named(writer.writer, writer.thinking))} and checked by ${escape(named(ours.checker, ours.thinking))}`}.</p>
   <p class="note"><b>Who decided what changed.</b> ${escape(m.marks.flaggedBy.join(", "))} read every rewrite beside its original and flagged ${m.marks.flags} possible changes. Each flag was then marked: ${escape(m.marks.markedBy.join("; "))}. ${m.marks.realFlags} flags, in ${m.marks.real} rewrites, were marked as real changes. A change the reader never flagged counts as no change, so every miss here is a floor. Every number on this page is computed in your browser from the files in the repository.</p>
 
   <h2>On this page’s own set-up</h2>
-  <p>${escape(named(writer.writer, writer.thinking))} rewrote ${p.sections} sections with the page’s instruction, and ${writer.writer === ours.checker && writer.thinking === ours.thinking ? "the same model" : escape(named(ours.checker, ours.thinking))} checked each one the page’s code let through.</p>
+  <p>${escape(named(writer.writer, writer.thinking))} rewrote ${p.sections} sections with the page’s instruction, and ${sameModel ? "the same model" : escape(named(ours.checker, ours.thinking))} checked each one the page’s code let through.</p>
   <div class="stats">
     <div class="stat"><b>${p.real}</b><span>rewrites changed a rule</span></div>
     <div class="stat"><b>${p.byCode}</b><span>refused by the page’s code</span></div>
@@ -97,24 +91,7 @@ function render(m, sections) {
   <h2>Check them yourself</h2>
   <ul class="plain">
     <li><a href="${REPO}benchmark/README.md">How the set was made</a>, and what the marks are worth.</li>
-    <li><code>node benchmark/score.js</code> prints the code’s table above. The repository’s tests check the two agree.</li>
+    <li><code>node benchmark/score.js</code> prints the code’s table above and the reader’s number at the top. The repository’s tests check they agree.</li>
     <li>The files: <a href="${REPO}benchmark/labels.json">labels.json</a>, <a href="${REPO}benchmark/checks.json">checks.json</a>, <a href="${REPO}benchmark/runs.json">runs.json</a>, and every rewrite and verdict beside them.</li>
   </ul>`;
 }
-
-async function start() {
-  const main = document.querySelector("#results");
-  try {
-    const [sections, runs, labels, checks] = await Promise.all(["sections", "runs", "labels", "checks"].map((f) => fetchJson(`benchmark/${f}.json`)));
-    const [rewrites, verdicts] = await Promise.all([
-      Promise.all(runs.map(async (r) => [r.run, await fetchJson(`benchmark/rewrites/${r.run}.json`)])).then(Object.fromEntries),
-      Promise.all(checks.map(async (c) => [c.file, await fetchJson(`benchmark/checks/${c.file}.json`)])).then(Object.fromEntries),
-    ]);
-    main.innerHTML = render(measure({ sections, runs, labels, rewrites, checks, verdicts }), sections);
-  } catch (error) {
-    main.querySelector("h1").textContent = "The measured set couldn’t be read";
-    console.error(error);
-  }
-}
-
-start();

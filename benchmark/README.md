@@ -14,7 +14,7 @@ Official text, rewrites of it by six models, and every place where a stronger mo
 | `checks.json`, `checks/<checker>-on-<run>.json` | 22 runs of five checking models, each reading one writer's run beside the originals, all through Otari: which `checker`, its `thinking` setting, which `run` it read, how many sections, how many it gave no verdict on, and the day it was `measured`. 19 are from 15 November. On 1 December Qwen 3.8 Flash with low thinking read the same three runs Claude Sonnet 5.5 had (the `-retest-` files), and became the page's checker. Each row has the section's `id`, the `verdict` ("same" or "changed", or null where three tries gave none), the `problems` it quoted, the `seconds` the call took and its tokens. They were asked with the stronger reader's instruction below. The page's recorded runs replay three of them, and its results page is computed from all of them. |
 | `live/claro-es-2026-12-01.json` | One live run of the second site's page in Spanish, through Otari, on 1 December: each part's rewrite as the borrowed writer handed it to the checker, the checker's verdict and the seconds each took. The second site's recorded run replays it. It is not part of the labelled set. |
 | `labels.json` | The 453 flags. For each: the `run`, the section's `id`, the `kind` (changed, dropped, added), the `original` words and the `rewrite`'s, as the reader quoted them, then `real` (true for 264) and `why`, which are the mark. |
-| `load.js`, `score.js` | Reads the set as pairs of original and rewrite, and scores the guard on it. |
+| `load.js`, `score.js` | Reads the set as pairs of original and rewrite, scores the guard on it, and counts the real changes that reach a reader on the page's set-up. |
 
 Eleven Medicare sections have a `sent` beside their `text`. The pages put table cells on one line, and the first cut of them ran some cells together ("March 31Within"). `sent` is what the models were given; `text` has the spacing put right and is what a rewrite is held against.
 
@@ -57,7 +57,7 @@ The four runs through Anthropic's API cover the 91 GOV.UK sections. The eleven t
 node benchmark/score.js
 ```
 
-prints, for each run, how many of the rewrites with a real change the guard refuses, and how many of the others, split into refusals for a figure and for words alone. `load.js` gives you the same pairs for a checker of your own:
+prints, for each run, how many of the rewrites with a real change the guard refuses, and how many of the others, split into refusals for a figure and for words alone. Its last line is the reader's number for the page's own set-up: the writer's real changes that neither the guard nor the page's checker stopped, per 100 parts. `load.js` gives you the same pairs for a checker of your own:
 
 ```js
 import { pairs, labels } from "./benchmark/load.js";

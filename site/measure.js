@@ -4,6 +4,8 @@ export const PAGE_WRITER = "alibaba_qwen3.8-flash-low-plain3";
 export const PAGE_CHECKER = { checker: "alibaba/qwen3.8-flash", thinking: "low", measured: "2026-12-01" };
 const isPageChecker = (c) => c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured;
 
+const perHundred = (n, d) => Math.round((10000 * n) / d) / 100;
+
 const median = (values) => {
   const sorted = values.filter((v) => typeof v === "number").sort((a, b) => a - b);
   if (!sorted.length) return null;
@@ -84,7 +86,7 @@ export function measure({ sections, runs, labels, rewrites, checks, verdicts }) 
     }
   }
   setup.checkSeconds = verdicts[pageCheck.file].map((v) => v.seconds);
-  const pageSetup = { ...setup, writeSeconds: median(setup.writeSeconds), checkSeconds: median(setup.checkSeconds), writer: runs.find((r) => r.run === PAGE_WRITER) };
+  const pageSetup = { ...setup, reachPer100: perHundred(setup.shownChanged, setup.sections), writeSeconds: median(setup.writeSeconds), checkSeconds: median(setup.checkSeconds), writer: runs.find((r) => r.run === PAGE_WRITER) };
 
   return {
     marks: { flags: labels.length, real: real.size, realFlags: labels.filter((l) => l.real).length, markedBy: [...new Set(labels.map((l) => l.marked_by))], flaggedBy: [...new Set(labels.map((l) => l.flagged_by))] },

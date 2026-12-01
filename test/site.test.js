@@ -12,7 +12,8 @@ import { guideOf, kept } from "../site/main.js";
 import { CAUGHT } from "../site/page.js";
 import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
-import { measure } from "../site/measure.js";
+import { PAGE_CHECKER, PAGE_WRITER, measure } from "../site/measure.js";
+import { render } from "../site/results.js";
 import { execFileSync } from "node:child_process";
 
 const BASE = "http://127.0.0.1:8811";
@@ -202,14 +203,16 @@ test("a guide's part comes from GOV.UK's content API answer, its first part when
   assert.equal(guideFromContent({ title: "Marriage Allowance", details: { body: "<p>Hi.</p>" } }, "marriage-allowance").html, "<p>Hi.</p>");
 });
 
-function measured() {
+function scoredData() {
   const runs = read("benchmark/runs.json"), checks = read("benchmark/checks.json");
-  return measure({
+  return {
     sections, runs, labels: read("benchmark/labels.json"), checks,
     rewrites: Object.fromEntries(runs.map((r) => [r.run, read(`benchmark/rewrites/${r.run}.json`)])),
     verdicts: Object.fromEntries(checks.map((c) => [c.file, read(`benchmark/checks/${c.file}.json`)])),
-  });
+  };
 }
+
+const measured = () => measure(scoredData());
 
 test("the results page counts the guard's refusals exactly as the repo's scoring command does", () => {
   const numbers = measured();
@@ -219,7 +222,26 @@ test("the results page counts the guard's refusals exactly as the repo's scoring
   assert.deepEqual(cells(numbers.guard.all), row("all"));
   assert.deepEqual(cells(numbers.guard.fresh), row("English runs the limit words were not built on"));
   for (const r of numbers.guard.byRun) assert.deepEqual(cells(r), row(r.run), r.run);
+  const reach = /: (\d+) of (\d+) parts, ([\d.]+) per 100$/m.exec(printed);
+  assert.deepEqual([numbers.page.shownChanged, numbers.page.sections, numbers.page.reachPer100.toFixed(2)], [Number(reach[1]), Number(reach[2]), reach[3]]);
 });
+
+test("the results page's reader number follows the scored data: one more real change the checker passes raises it", () => {
+  const readerLine = (html) => /<b>([\d.]+) real changes per 100 parts reach the page<\/b>.*?: (\d+ of the \d+) parts in the test set/.exec(html).slice(1);
+  const data = scoredData();
+  assert.deepEqual(readerLine(render(measure(data), sections)), ["1.36", "2 of the 147"]);
+  const pageCheck = data.checks.find((c) => c.run === PAGE_WRITER && c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured);
+  const real = new Set(data.labels.filter((l) => l.real && l.run === PAGE_WRITER).map((l) => l.id));
+  const caught = data.verdicts[pageCheck.file].find((v) => real.has(v.id) && v.verdict === "changed" && guardPasses(data, v.id));
+  data.verdicts[pageCheck.file] = data.verdicts[pageCheck.file].map((v) => (v === caught ? { ...v, verdict: "same" } : v));
+  assert.deepEqual(readerLine(render(measure(data), sections)), ["2.04", "3 of the 147"]);
+});
+
+function guardPasses(data, id) {
+  const section = data.sections.find((s) => s.id === id);
+  const rewrite = data.rewrites[PAGE_WRITER].find((r) => r.id === id).text;
+  return check(`${section.heading}\n${section.text}`, `${section.heading}\n${rewrite}`).ok;
+}
 
 test("the catch rate under the page's button is the measured one for the page's checker", () => {
   const ours = measured().pageChecker;
