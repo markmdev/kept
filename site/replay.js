@@ -1,19 +1,19 @@
 import { sectionIdOf } from "./reading.js";
 
 export const RECORDED = {
-  "qwen-low-1-dec": {
-    label: "Qwen 3.8 Flash writes and checks, thinking low, 1 December",
-    style: "plain",
-    detail: "The set-up this page uses with your own key, with the instruction it uses.",
-    writer: "alibaba_qwen3.8-flash-low-plain3",
-    checker: "alibaba_qwen3.8-flash-low-retest-on-alibaba_qwen3.8-flash-low-plain3",
-  },
   "default-14-nov": {
     label: "The sponsor's default model, 14 November",
     style: "plain",
     detail: "Qwen 3.5 35B writes and checks, thinking off, with the day-one instruction. The sponsor's default until 13 November.",
     writer: "alibaba_qwen-3.5-35b-a3b-nothinking-plain",
     checker: "alibaba_qwen-3.5-35b-a3b-nothinking-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+  },
+  "qwen-low-1-dec": {
+    label: "Qwen 3.8 Flash writes and checks, thinking low, 1 December",
+    style: "plain",
+    detail: "The set-up this page uses with your own key, with the instruction it uses.",
+    writer: "alibaba_qwen3.8-flash-low-plain3",
+    checker: "alibaba_qwen3.8-flash-low-retest-on-alibaba_qwen3.8-flash-low-plain3",
   },
   "haiku-sonnet-15-nov": {
     label: "Claude Haiku 4.5 writes, Claude Sonnet 5.5 checks, 15 November",

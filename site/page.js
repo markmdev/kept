@@ -11,7 +11,7 @@ export const CAUGHT = { caught: 47, real: 53 };
 export const CAUGHT_LINE = `In our test set the second agent caught ${CAUGHT.caught} of ${CAUGHT.real} changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
 
 let site = null;
-const ui = { phase: "before", style: "plain", recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
+const ui = { phase: "before", style: "plain", asked: "plain", showHeld: false, recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
 
 const $ = (selector) => document.querySelector(selector);
 export const fetchJson = async (path) => {
@@ -61,7 +61,9 @@ function renderWay() {
   const c = reading.counts();
   const total = reading.sections.size;
   const style = STYLES[ui.style];
-  const recorded = ui.recorded ? `<p class="replaying"><b>Recorded run.</b> ${escape(site.recorded.entries[ui.recorded].label)}. The model’s words were recorded then; the checks run now, in your browser.</p>`
+  const otherStyle = ui.recorded && ui.asked !== site.recorded.entries[ui.recorded].style
+    ? ` There is no recorded run in ${escape(STYLES[ui.asked].name)}, so this one is in ${escape(style.name)}. ${escape(STYLES[ui.asked].label)} needs <button type="button" class="link" data-open="agents">your own AI key</button>.` : "";
+  const recorded = ui.recorded ? `<p class="replaying"><b>Recorded run.</b> ${escape(site.recorded.entries[ui.recorded].label)}. The model’s words were recorded then; the checks run now, in your browser.${otherStyle}</p>`
     : ui.attack ? `<p class="replaying"><b>Attack: ${escape(ATTACKS[ui.attack].label.toLowerCase())}.</b> ${ui.standIn ? "A stand-in writer obeys the order planted in each part. No AI model is called; the checks run in your browser." : "Your AI model reads the order planted in each part."}</p>` : "";
   const wrote = (n) => n === 1 ? `1 stays as ${publisher()} wrote it` : `${n} stay as ${publisher()} wrote them`;
   let html;
@@ -213,8 +215,15 @@ function needsKey(engine) {
   return !engine || (!engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo"));
 }
 
+function firstRecording() {
+  return site.recorded.available(reading.page) ? recordingsFor(reading.page)[0]?.[0] ?? null : null;
+}
+
 async function go() {
-  if (needsKey(ui.engine)) return openSheet("agents");
+  if (needsKey(ui.engine)) {
+    const first = firstRecording();
+    return first ? replay(first) : openSheet("agents");
+  }
   ui.recorded = null;
   ui.attack = null;
   ui.phase = "running";
@@ -255,6 +264,8 @@ async function attack(name) {
 async function replay(name) {
   closeSheet();
   const entry = site.recorded.entries[name];
+  ui.asked = ui.style;
+  ui.showHeld = true;
   const recording = await site.recorded.load(name, reading.page);
   const engine = await standInEngine(site.recorded.model(recording));
   ui.attack = null;
@@ -268,6 +279,7 @@ async function replay(name) {
 }
 
 function back() {
+  if (ui.recorded) ui.style = ui.asked;
   ui.phase = "before";
   ui.recorded = null;
   ui.attack = null;
@@ -298,10 +310,12 @@ function renderAttacks() {
     }).join("")}</ul>`;
 }
 
+const recordingsFor = (page) => Object.entries(site.recorded.entries).filter(([, r]) => !r.page || r.page === page.path);
+
 function renderRecorded() {
   if (!site.recorded.available(reading.page)) { $("#recorded").innerHTML = ""; return; }
   $("#recorded").innerHTML = `<h3>Or watch a recorded run</h3><p>${escape(site.recorded.lead)}</p>
-    <ul>${Object.entries(site.recorded.entries).filter(([, r]) => !r.page || r.page === reading.page.path).map(([name, r]) => `<li><button type="button" data-replay="${name}"><b>${escape(r.label)}</b><span>${escape(r.detail)}</span></button></li>`).join("")}</ul>`;
+    <ul>${recordingsFor(reading.page).map(([name, r]) => `<li><button type="button" data-replay="${name}"><b>${escape(r.label)}</b><span>${escape(r.detail)}</span></button></li>`).join("")}</ul>`;
 }
 
 async function bootAgents() {
@@ -364,7 +378,14 @@ export async function startPage(config) {
     return;
   }
   reading.load(page);
-  reading.onChange((id) => (id ? renderOne(id) : renderAll()));
+  reading.onChange((id) => {
+    if (!id) return renderAll();
+    renderOne(id);
+    if (ui.showHeld && reading.find(id)?.state === "held") {
+      ui.showHeld = false;
+      document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
+  });
   renderHeader();
   renderRecorded();
   renderAll();
