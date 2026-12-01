@@ -94,6 +94,14 @@ Edited files. Each one has a line near its top saying that it was changed:
   bundle in `generated/`) send an agent's `llm_config.reasoning_effort` to the provider as
   `reasoning_effort`, beside the model it is declared with. A partner network gets this
   site's front agent's setting along with its model. A model the visitor chose gets none.
+- `engine.js` and `runner.js` let a page run its network once per part, side by side:
+  `engine.run(text, { alone, signal, onAgentCall })`. `alone` keeps the run out of the
+  chat's history, both ways. `signal` cancels the run: its model calls, a partner
+  network's included, stop at the provider, and no new agent starts. `onAgentCall` lets
+  the page's code stand between two agents, in this network or a partner's. It sees each
+  call of one agent by another before it runs, with the caller's arguments. It can answer
+  the call itself (`{ answer }`), replace the request the called agent gets
+  (`{ request }`), or read that agent's answer as soon as it comes back (`{ answered }`).
 
 Publisher-funded router. nsdeploy's runtime can run without a visitor key only on its
 mock router. Spec §4 ("Default inference") also allows a default router that the

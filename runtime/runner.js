@@ -75,6 +75,7 @@ export function consumeRemoteBudget(composition, targetKey, now = Date.now()) {
 
 export function consumeAgentBudget(composition, now = Date.now()) {
   if (!composition) return null;
+  composition.signal?.throwIfAborted();
   if (now >= composition.deadline) return "the 90-second query deadline was reached";
   if (composition.agentCalls >= composition.maxAgentCalls) {
     return `the per-query limit of ${composition.maxAgentCalls} agent invocations was reached`;
@@ -379,7 +380,10 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
   }
 
   if (entry.kind === "agent") {
-    const result = await runAgent(ctx, entry.ref, argsToText(args), parentSpan, chain);
+    const call = ctx.composition?.onAgentCall?.({ origin: ctx.baseOrigin, network: ctx.network.name, agent: entry.ref, args }) ?? {};
+    if (call.answer !== undefined) return call.answer;
+    const result = await runAgent(ctx, entry.ref, call.request ?? argsToText(args), parentSpan, chain);
+    call.answered?.(result.text);
     if (result.presentation) ctx.presentationOutput?.children?.push(result.presentation);
     return result;
   }
@@ -489,6 +493,13 @@ function agentModel(ctx, spec) {
   return effectiveModel(ctx.modelOverride, spec?.llm_config?.model_name, ctx.network.config?.llm_config?.model_name);
 }
 
+function cancellableModelCall(ctx, turnControl, invoke) {
+  const cancel = ctx.composition?.signal;
+  cancel?.throwIfAborted();
+  return runInterruptibleModelCall(turnControl, (signal) =>
+    invoke(signal && cancel ? AbortSignal.any([signal, cancel]) : signal ?? cancel));
+}
+
 // Dispatcher: the LangChain.js runner when enabled, else the dependency-free
 // reference loop. Either way neuro-san-web owns multi-agent orchestration.
 export async function runAgent(ctx, agentName, userText, parentSpan, chain) {
@@ -529,7 +540,7 @@ export async function runAgent(ctx, agentName, userText, parentSpan, chain) {
   const raw = ctx.externalRunner
     ? await ctx.externalRunner(local, agentName, userText, parentSpan, chain, {
       buildToolTable, dispatchToolCall, executeToolCalls, schemaFor, argsToText,
-      applyPendingSteering, runInterruptibleModelCall,
+      applyPendingSteering, runInterruptibleModelCall: (turnControl, invoke) => cancellableModelCall(ctx, turnControl, invoke),
     })
     : await runAgentManual(local, agentName, userText, parentSpan, chain);
   const result = parseAgentResponse(raw, source);
@@ -579,7 +590,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
         applyPendingSteering(ctx.turnControl, (text) => messages.push({ role: "user", content: text }));
       }
       const onContentDelta = isTopFrontMan ? (t) => ctx.onAnswerDelta?.(t) : undefined;
-      const attempt = await runInterruptibleModelCall(isTopFrontMan ? ctx.turnControl : null, (signal) =>
+      const attempt = await cancellableModelCall(ctx, isTopFrontMan ? ctx.turnControl : null, (signal) =>
         llm.chat({ model, reasoningEffort, messages, tools: toolSchemas, origin, parentSpan: agentSpan, onContentDelta, signal }));
       if (attempt.interrupted) {
         step -= 1; // steering retries the same model step; it is not an agent step

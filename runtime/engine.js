@@ -482,8 +482,8 @@ export class Engine {
     return client;
   }
 
-  async run(userText, { slyData } = {}) {
-    return (await this.runTurn(userText, { slyData })).text;
+  async run(userText, { slyData, alone, signal, onAgentCall } = {}) {
+    return (await this.runTurn(userText, { slyData, alone, signal, onAgentCall })).text;
   }
 
   // Retain the actual validated final composition. UI submissions carry only IDs
@@ -533,7 +533,7 @@ export class Engine {
     return stream;
   }
 
-  async runTurn(userText, { slyData, interaction, _streamToken, _turnControl } = {}) {
+  async runTurn(userText, { slyData, interaction, alone, signal, onAgentCall, _streamToken, _turnControl } = {}) {
     if (!this.top) await this.loadTop();
     const runSpan = this.trace.start("run", { origin: hostOf(this.top.base), input: userText, streamToken: _streamToken });
     _turnControl?.attach(this.trace, runSpan);
@@ -548,7 +548,7 @@ export class Engine {
         slyData: { ...(slyData || {}) },
         chain: [`${this.top.base}::${this.top.network.name}`],
         isTop: true,
-        history: this.history,
+        history: alone ? [] : this.history,
         turnControl: _turnControl,
         composition: {
           remoteCalls: 0,
@@ -558,6 +558,8 @@ export class Engine {
           agentCalls: 0,
           maxAgentCalls: 24,
           deadline: Date.now() + 90_000,
+          signal,
+          onAgentCall,
         },
       });
       const message = interactionMessage(userText, interaction);
@@ -565,6 +567,10 @@ export class Engine {
       _turnControl?.close();
       result.turnId = runSpan;
       this.rememberActionPresentation(result);
+      if (alone) {
+        this.trace.end(runSpan, { answerPreview: result.text.slice(0, 300) });
+        return result;
+      }
       // Persist this turn so the next turn has conversation context.
       this.history.push({ role: "user", content: message });
       for (const input of _turnControl?.accepted || []) {
