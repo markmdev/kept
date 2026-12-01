@@ -197,3 +197,9 @@ test("'once' before a counted noun or in a Spanish phrase is the Spanish eleven;
   assert.deepEqual("once a year|once per month|once every week".split("|").map((t) => [...counted(t).keys()]), [["rate:1/y"], ["rate:1/mo"], ["rate:1/w"]]);
   assert.deepEqual([...counted("once veces al año").keys()], ["rate:11/y"]);
 });
+
+test("'once a minute' can't vanish, and text that says 'once a month' and 'monthly' isn't counted as saying it more often than itself", () => {
+  assert.equal(check("Send once a minute.", "Send when ready.").ok, false);
+  const t = "You can transfer once a month. Check your monthly statement.";
+  assert.deepEqual(recount(t, t), { fewer: [], more: [] });
+});

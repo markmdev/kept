@@ -45,7 +45,7 @@ const EACH = {
   y: ["yearly|annual|annually|anual|anuales|anualmente", "year|año"], mo: ["monthly|mensual|mensuales|mensualmente", "month|mes"],
   w: ["weekly|semanal|semanales|semanalmente", "week|semana"], d: ["daily|diari[oa]s?|diariamente", "day|día"], h: ["hourly", "hour|hora"], min: ["", "minute|minuto"],
 };
-const each = (unit) => new RegExp(B + "(?:" + EACH[unit][0] + "|(?:each|every|a|per|cada|al|por|a la)[\\s-]+(?:" + EACH[unit][1] + "))" + E, "giu");
+const each = (unit) => new RegExp(B + "(?:" + [EACH[unit][0], "(?:each|every|a|per|cada|al|por|a la)[\\s-]+(?:" + EACH[unit][1] + ")"].filter(Boolean).join("|") + ")" + E, "giu");
 const said = (unit, text) => each(unit).test(text);
 const mentions = (unit, text) => (text.replace(new RegExp(FREQUENCY, "giu"), " ").match(each(unit)) ?? []).length;
 const once = (f, text) => { const m = /^rate:1\/(\w+)$/.exec(f); return m && said(m[1], text); };
@@ -149,7 +149,11 @@ export function recount(original, rewrite, dateOrder) {
     return out;
   };
   const a = same(counted(original, dateOrder)), b = same(counted(rewrite, dateOrder));
-  for (const unit of [...a.keys()].map((f) => /^rate:1\/(\w+)$/.exec(f)?.[1]).filter(Boolean)) b.set(`rate:1/${unit}`, (b.get(`rate:1/${unit}`) ?? 0) + mentions(unit, rewrite));
+  for (const [f, n] of a) {
+    const unit = /^rate:1\/(\w+)$/.exec(f)?.[1];
+    const given = b.get(f) ?? 0;
+    if (unit && given < n) b.set(f, given + Math.min(n - given, mentions(unit, rewrite)));
+  }
   return {
     fewer: [...a.keys()].filter((f) => (b.get(f) ?? 0) < a.get(f)).sort(),
     more: [...b.keys()].filter((f) => b.get(f) > (a.get(f) ?? 0)).sort(),
