@@ -16,18 +16,21 @@ const fetchJson = async (path) => {
   return response.json();
 };
 
-async function publicFiles() {
+export async function publicFiles() {
   const files = ["agent-manifest.json", "kept.network.json", "links.json", "agent-mcp.json", ".well-known/nsdeploy.json"];
   const lines = [`This page was served over ${location.protocol === "https:" ? "HTTPS" : location.protocol.replace(":", "").toUpperCase()} from ${location.host}.`];
+  const missing = [];
   for (const file of files) {
     const response = await fetch(new URL(file, `${SITE}/`), { cache: "no-store" });
+    if (!response.ok) missing.push(file);
     lines.push(`${file}: ${response.status} ${response.headers.get("content-type") ?? ""} · Access-Control-Allow-Origin: ${response.headers.get("access-control-allow-origin") ?? "not sent"}`);
   }
   const manifest = await fetchJson("agent-manifest.json");
   const network = await fetchJson(manifest.networks[0].hocon);
   const agents = network.tools.map((t) => t.name);
   lines.push(`The manifest names network “${manifest.networks[0].name}” with front agent ${manifest.networks[0].front_man}. Its network has ${agents.length} agents: ${agents.join(", ")}.`);
-  return { ok: true, lines };
+  if (missing.length) lines.push(`Not served: ${missing.join(", ")}.`);
+  return { ok: !missing.length, lines };
 }
 
 async function internalAgentAndAction() {
@@ -272,25 +275,6 @@ function render() {
     </li>`).join("");
 }
 
-document.addEventListener("click", async (event) => {
-  const button = event.target.closest("button[data-check]");
-  if (!button) return;
-  const out = document.getElementById(`out-${button.dataset.check}-${button.dataset.run}`);
-  button.disabled = true;
-  out.hidden = false;
-  out.textContent = "Running…";
-  try {
-    const key = document.getElementById(`key-${button.dataset.check}-${button.dataset.run}`)?.value.trim();
-    const result = await CHECKS[button.dataset.check].runs[button.dataset.run].run({ ask: asker(button.parentElement), key });
-    out.textContent = result.lines.join("\n");
-    out.dataset.ok = String(result.ok);
-  } catch (error) {
-    out.textContent = `This run failed: ${error.message}`;
-    out.dataset.ok = "false";
-  }
-  button.disabled = false;
-});
-
 function asker(place) {
   return (info) => new Promise((resolve) => {
     const card = document.createElement("div");
@@ -306,9 +290,30 @@ function asker(place) {
   });
 }
 
-render();
-const saved = loadTabByokSetup().key;
-for (const input of document.querySelectorAll(".run input[type=password]")) if (saved?.startsWith("otk_")) input.value = saved;
-origins().then((o) => {
-  for (const a of document.querySelectorAll("a[data-origin]")) a.href = `${o[a.dataset.origin]}/`;
-});
+if (typeof document !== "undefined" && document.querySelector("#checks")) {
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-check]");
+    if (!button) return;
+    const out = document.getElementById(`out-${button.dataset.check}-${button.dataset.run}`);
+    button.disabled = true;
+    out.hidden = false;
+    out.textContent = "Running…";
+    try {
+      const key = document.getElementById(`key-${button.dataset.check}-${button.dataset.run}`)?.value.trim();
+      const result = await CHECKS[button.dataset.check].runs[button.dataset.run].run({ ask: asker(button.parentElement), key });
+      out.textContent = result.lines.join("\n");
+      out.dataset.ok = String(result.ok);
+    } catch (error) {
+      out.textContent = `This run failed: ${error.message}`;
+      out.dataset.ok = "false";
+    }
+    button.disabled = false;
+  });
+
+  render();
+  const saved = loadTabByokSetup().key;
+  for (const input of document.querySelectorAll(".run input[type=password]")) if (saved?.startsWith("otk_")) input.value = saved;
+  origins().then((o) => {
+    for (const a of document.querySelectorAll("a[data-origin]")) a.href = `${o[a.dataset.origin]}/`;
+  });
+}
