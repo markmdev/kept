@@ -55,6 +55,8 @@ const RECORDED = {
   "qwen-low-es-irs-1-dec": {
     label: "Live run in Spanish, 1 December",
     style: "es",
+    model: "alibaba/qwen3.8-flash",
+    thinking: "low",
     detail: "Kept’s agents on Qwen 3.8 Flash with low thinking, through Otari, read from a clean browser. Claro’s code and Kept’s second agent passed all five parts; the whole page took 44 seconds.",
     file: "benchmark/live/claro-irs-es-2026-12-01.json",
   },

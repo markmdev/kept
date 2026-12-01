@@ -24,6 +24,7 @@ const modelName = (id) => MODELS[id] ?? id;
 const named = (id, t) => `${modelName(id)}${{ "as it comes": "", off: " with thinking off" }[t] ?? ` with ${t} thinking`}`;
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const INSTRUCTION = { first: "first", second: "second", third: "the page’s", spanish: "Spanish" };
+const LANGUAGE = { en: "English", es: "Spanish" };
 
 function attacks(sections) {
   const govuk = sections.filter((s) => s.source.startsWith("https://www.gov.uk/"));
@@ -49,6 +50,8 @@ export function render(m, sections, level) {
   const hits = attacks(sections);
   const grade = level.medians.find((r) => r.run === PAGE_WRITER);
   const checkerRows = [...m.checkers].sort((a, b) => b.caught / b.real - a.caught / a.real);
+  const es = m.spanishChecker;
+  const sp = m.spanish;
   return `
   <p class="eyebrow">Results</p>
   <h1>The second agent missed <span class="k">${of(missed, ours.real)}</span> changed rules.</h1>
@@ -66,11 +69,22 @@ export function render(m, sections, level) {
   </div>
   <p class="small after">Of the ${p.others} rewrites that changed nothing, ${p.othersShown} reached the page (${pct(p.othersShown, p.others)}). The second agent held back ${p.othersHeldByChecker} and the code ${p.othersHeldByCode}${p.othersUnanswered ? `, and ${p.othersUnanswered} got no verdict` : ""}. Half the sections were written in under ${secs(p.writeSeconds)} and checked in under ${secs(p.checkSeconds)}.</p>
 
+  <h2>In Spanish</h2>
+  <p>The same second agent read ${es.read} Spanish rewrites from ${plural(es.runs.length, "writer’s run", "writers’ runs")} in the marked set. ${es.real} changed a rule: it caught ${es.caught} (${pct(es.caught, es.real)}) and let ${es.real - es.caught} through. It also held back ${of(es.alarms, es.others)} that changed nothing (${pct(es.alarms, es.others)}).${es.unanswered ? ` It gave no verdict on ${plural(es.unanswered, "other", "others")}.` : ""}</p>
+  <p>On the page’s own Spanish set-up, ${escape(named(sp.writer.writer, sp.writer.thinking))} wrote ${sp.sections} sections with the page’s Spanish instruction and the second agent checked each one the code let through. Nobody has marked these rewrites yet, so there is no count of the changed rules among them.</p>
+  <div class="stats">
+    <div class="stat"><b>${sp.shown}</b><span>shown in Spanish</span></div>
+    <div class="stat"><b>${sp.byCode}</b><span>refused by the page’s code</span></div>
+    <div class="stat"><b>${sp.byChecker}</b><span>refused by the second agent</span></div>
+    ${sp.unanswered ? `<div class="stat"><b>${sp.unanswered}</b><span>no verdict, kept in the original words</span></div>` : ""}
+  </div>
+  <p class="small after">Half the sections were written in under ${secs(sp.writeSeconds)} and checked in under ${secs(sp.checkSeconds)}.</p>
+
   <h2>Checking models compared</h2>
   <p>Each read rewrites beside their originals with the same instruction, through Otari. Pooled over every run each one read.</p>
   <div class="table"><table>
     <thead><tr><th>Checker</th><th>Thinking</th><th class="n">Changed rules caught</th><th class="n">Others refused</th><th class="n">Half answered within</th><th class="n">Runs read</th><th>Measured</th></tr></thead>
-    <tbody>${checkerRows.map((c) => `<tr${c === ours ? ' class="ours"' : ""}><td>${escape(modelName(c.checker))}</td><td class="t">${escape(c.thinking)}</td><td class="n">${of(c.caught, c.real)} · ${pct(c.caught, c.real)}</td><td class="n">${of(c.alarms, c.others)} · ${pct(c.alarms, c.others)}</td><td class="n">${secs(c.medianSeconds)}</td><td class="n">${c.runs.length}</td><td>${day(c.measured)}</td></tr>`).join("")}</tbody>
+    <tbody>${checkerRows.map((c) => `<tr${c === ours ? ' class="ours"' : ""}><td>${escape(modelName(c.checker))}</td><td class="t">${escape(c.thinking)}${c.language === "en" ? "" : ` · ${LANGUAGE[c.language]}`}</td><td class="n">${of(c.caught, c.real)} · ${pct(c.caught, c.real)}</td><td class="n">${of(c.alarms, c.others)} · ${pct(c.alarms, c.others)}</td><td class="n">${secs(c.medianSeconds)}</td><td class="n">${c.runs.length}</td><td>${day(c.measured)}</td></tr>`).join("")}</tbody>
   </table></div>
 
   <h2>The page’s code</h2>

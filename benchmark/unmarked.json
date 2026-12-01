@@ -1,0 +1,12 @@
+[
+ {
+  "run": "alibaba_qwen3.8-flash-low-es2",
+  "writer": "alibaba/qwen3.8-flash",
+  "through": "Otari",
+  "thinking": "low",
+  "instruction": "spanish2",
+  "language": "es",
+  "sections": 147,
+  "written": "2026-12-01"
+ }
+]

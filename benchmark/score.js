@@ -10,8 +10,8 @@
 //
 // To score another checker, give it check()'s answer: { ok, figures: [], words: [] }, the two lists saying why.
 import { check } from "../guard/index.js";
-import { checks, labels, pairs, runs, verdicts } from "./load.js";
-import { PAGE_CHECKER, PAGE_WRITER } from "../site/measure.js";
+import { checks, labels, pairs, rewritesOf, runs, sections, verdicts } from "./load.js";
+import { PAGE_CHECKER, PAGE_WRITER, PAGE_WRITER_ES } from "../site/measure.js";
 import { writeFileSync } from "node:fs";
 import { asFile, reading } from "./reading.js";
 
@@ -46,6 +46,28 @@ const table = [
 const wide = table[0].map((_, k) => Math.max(...table.map((line) => String(line[k]).length)));
 for (const line of table) console.log(line.map((cell, k) => (k ? String(cell).padStart(wide[k]) : String(cell).padEnd(wide[k]))).join("   "));
 console.log(`\nreal changes that reach a reader, ${PAGE_WRITER} checked by ${pageCheck.file}: ${reach.reached} of ${reach.parts} parts, ${(100 * reach.reached / reach.parts).toFixed(2)} per 100`);
+
+const isPageChecker = (c) => c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured;
+const spanishRuns = new Set(runs.filter((r) => r.language === "es").map((r) => r.run));
+const spanishChecks = checks.filter((c) => spanishRuns.has(c.run) && isPageChecker(c));
+const esCaught = { caught: 0, real: 0, alarms: 0, others: 0 };
+for (const c of spanishChecks) for (const v of verdicts(c.file)) {
+  if (real.has(c.run + " " + v.id)) { esCaught.real++; esCaught.caught += v.verdict === "changed"; }
+  else { esCaught.others++; esCaught.alarms += v.verdict === "changed"; }
+}
+console.log(`spanish rewrites, the page's checker on ${spanishChecks.length} marked runs: caught ${esCaught.caught} of ${esCaught.real} real changes, refused ${esCaught.alarms} of ${esCaught.others} others`);
+const esCheck = checks.find((c) => c.run === PAGE_WRITER_ES && isPageChecker(c));
+const esSaid = new Map(verdicts(esCheck.file).map((v) => [v.id, v.verdict]));
+const esSetup = { parts: 0, shown: 0, code: 0, checker: 0, none: 0 };
+for (const r of rewritesOf(PAGE_WRITER_ES)) {
+  const s = sections[r.id];
+  esSetup.parts++;
+  if (!check(`${s.heading}\n${s.text}`, r.text, { sameLanguage: false }).ok) esSetup.code++;
+  else if (!esSaid.get(r.id)) esSetup.none++;
+  else if (esSaid.get(r.id) === "changed") esSetup.checker++;
+  else esSetup.shown++;
+}
+console.log(`spanish set-up, ${PAGE_WRITER_ES} checked by ${esCheck.file} (not marked): ${esSetup.shown} of ${esSetup.parts} parts shown, ${esSetup.code} refused by the code, ${esSetup.checker} by the checker, ${esSetup.none} with no verdict`);
 
 const level = reading();
 writeFileSync(new URL("reading.json", import.meta.url), asFile(level));

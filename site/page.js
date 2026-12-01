@@ -9,7 +9,10 @@ import { english, level } from "../reading/level.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
-export const MEASURED = [{ model: "alibaba/qwen3.8-flash", thinking: "low", style: "plain", caught: 47, real: 53 }];
+export const MEASURED = [
+  { model: "alibaba/qwen3.8-flash", thinking: "low", style: "plain", caught: 47, real: 53 },
+  { model: "alibaba/qwen3.8-flash", thinking: "low", style: "es", caught: 27, real: 44 },
+];
 
 let site = null;
 const ui = { phase: "before", style: "plain", asked: "plain", showHeld: false, unrecorded: new Set(), recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
@@ -102,17 +105,20 @@ function setupNow() {
 function caughtLine() {
   const who = site.checker ?? "the second agent";
   const marks = `changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
+  const measuredLine = (m) => `In our test set ${who} caught ${m.caught} of ${m.real} ${m.style === "es" ? "changed rules in Spanish rewrites" : "changed rules"}, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
+  const measuredFor = (model, thinking, style) => MEASURED.find((m) => m.model === model && m.thinking === thinking && m.style === style);
   const now = setupNow();
   if (!now) return "";
   if (now.recorded) {
     const entry = site.recorded.entries[now.recorded];
     if (entry.caught) return `${ui.phase === "before" ? "In the recorded run this button plays" : "On this recorded run’s rewrites"}, its second agent caught ${entry.caught.caught} of ${entry.caught.real} ${marks}`;
-    return entry.style === "es" ? `${capital(who)} hasn’t been measured on Spanish yet.` : `${capital(who)} is not measured with this run’s model.`;
+    const same = entry.model && measuredFor(entry.model, entry.thinking, entry.style);
+    if (same) return measuredLine(same);
+    return `${capital(who)} is not measured with this run’s model.`;
   }
-  const measured = MEASURED.find((m) => m.model === now.model && m.thinking === now.thinking && m.style === now.style);
-  if (measured) return `In our test set ${who} caught ${measured.caught} of ${measured.real} ${marks}`;
-  const sameModel = MEASURED.some((m) => m.model === now.model && m.thinking === now.thinking);
-  return sameModel && now.style === "es" ? `${capital(who)} hasn’t been measured on Spanish yet.` : `${capital(who)} is not measured with this model.`;
+  const measured = measuredFor(now.model, now.thinking, now.style);
+  if (measured) return measuredLine(measured);
+  return `${capital(who)} is not measured with this model${now.style === "es" ? " in Spanish" : ""}.`;
 }
 
 const capital = (s) => s[0].toUpperCase() + s.slice(1);

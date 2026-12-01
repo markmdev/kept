@@ -74,7 +74,7 @@ node damage/plant.js pairs.json
 
 - `section_writer` gets the section's words in its request, rewrites them and hands the rewrite to the checker once.
 - The page's code stands between the two agents (`site/run.js`, through the runtime's `onAgentCall`). It runs the guard on the rewrite first: a rewrite it refuses never reaches the checker or the page, and the section keeps its original words. If the guard accepts it, the code writes the checker's request itself, from the page's own original and the rewrite the guard holds. Nothing else the writer sends reaches the checker, and a second check is refused.
-- `condition_checker` says, with the page's `record_check` action, whether a condition, obligation or "if" changed. Only a rewrite it calls the same is shown, and only it may call `record_check`: a writer that tries gets its part held. In our test set it caught 47 of 53 changed rules, as marked by an AI reviewer; every mark is in `benchmark/labels.json`.
+- `condition_checker` says, with the page's `record_check` action, whether a condition, obligation or "if" changed. Only a rewrite it calls the same is shown, and only it may call `record_check`: a writer that tries gets its part held. In our test set it caught 47 of 53 changed rules in English rewrites and 27 of 44 in Spanish ones, as marked by an AI reviewer; every mark is in `benchmark/labels.json`.
 
 A part shows as soon as the checker answers; the page then stops that part's agents. A writer that answers without handing over a rewrite gets one more try. A part that takes longer than 60 seconds keeps its original words, and its agents' outstanding model calls are cancelled.
 
