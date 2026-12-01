@@ -27,7 +27,7 @@ const MODELS = {
   "google/gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite",
 };
 const modelName = (id) => MODELS[id] ?? id;
-const named = (id, t) => `${modelName(id)}${t === "as it comes" ? "" : `, ${thinking(t)}`}`;
+const named = (id, t) => `${modelName(id)}${{ "as it comes": "", off: " with thinking off" }[t] ?? ` with ${t} thinking`}`;
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const INSTRUCTION = { first: "first", second: "second", third: "the page’s", spanish: "Spanish" };
 
