@@ -1,0 +1,66 @@
+{
+  "brand": "Claro",
+  "networks": [
+    {
+      "name": "medicare_reader",
+      "front_man": "page_reader",
+      "hocon": "./medicare_reader.network.json",
+      "description": "Reads a Medicare.gov page in plain English or Spanish with a writer and a second agent borrowed from Kept. The page checks their work with its own code before showing it.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Section s1. Style: Spanish. The first line is its heading.\n<original>\nPart A late enrollment penalty\n- If you have to buy Part A, and you don't buy it when you're first eligible for Medicare, your monthly premium may go up 10%.\n</original>"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "KEPT_ORIGIN"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only Kept, whose plain_words network this page borrows."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "medicare_reader",
+    "front_man": "page_reader",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#15161b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "medicare_reader",
+        "front_man": "page_reader",
+        "aliases": [
+          "medicare_reader",
+          "page_reader"
+        ],
+        "url": "medicare_reader"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

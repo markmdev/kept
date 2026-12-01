@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "medicare_reader",
+      "front_man": "page_reader",
+      "aliases": [
+        "medicare_reader",
+        "page_reader"
+      ],
+      "url": "medicare_reader"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

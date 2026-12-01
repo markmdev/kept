@@ -5,3 +5,5 @@ test
 wrangler.jsonc
 .assetsignore
 .gitattributes
+second
+origins.local.json

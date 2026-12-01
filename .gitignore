@@ -1,2 +1,5 @@
 node_modules/
 .wrangler/
+second/dist/
+origins.json
+origins.*.json
