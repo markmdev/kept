@@ -34,6 +34,9 @@ const publisher = () => reading.page.publisher;
 const refusedOnly = () => [...reading.sections.values()].every((s) => s.state !== "held" || s.held.by === "code" || s.held.by === "checker");
 const versionOf = (style) => say().version(styleOf(style).name);
 const inState = (state) => [...reading.sections.values()].filter((s) => s.state === state).length;
+const sourceLang = () => reading.page.sourceLang;
+const langOf = (style) => (style === "es" ? "es" : "en");
+const inSource = (text) => `<span lang="${sourceLang()}">${escape(text)}</span>`;
 const elapsed = () => `${Math.round((performance.now() - ui.startedAt) / 1000)} s`;
 
 function titleParts(title) {
@@ -47,6 +50,7 @@ function renderHeader() {
   document.title = say().docTitle(page.title, site.name);
   $("#guide").textContent = guide;
   $("#title").textContent = title;
+  $("#guide").lang = $("#title").lang = page.sourceLang;
   const where = page.source.replace(/^https:\/\/www\./, "");
   $("#source").textContent = page.copied
     ? `${say().copied(where, longDate(page.copied))}${page.updated ? say().updated(page.publisher, longDate(page.updated)) : ""}`
@@ -148,9 +152,9 @@ function proof() {
   if (!refused.length) return "";
   const { s: held, first } = refused[0];
   const w = say();
-  return `<a class="proof" href="#${held.id}"><span class="by">${refusedBy(held.held.by)} · ${escape(held.heading || w.start)}</span>
-    <span class="said">${escape(w.says(publisher()))}</span><span class="q">${render(first.original, { lost: first.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</span>
-    <span class="said">${escape(w.versionSaid(versionOf(held.style)))}</span><span class="q">${first.rewrite ? escape(first.rewrite) : escape(first.note ?? w.leftOut)}</span>
+  return `<a class="proof" href="#${held.id}"><span class="by">${refusedBy(held.held.by)} · ${held.heading ? inSource(held.heading) : escape(w.start)}</span>
+    <span class="said">${escape(w.says(publisher()))}</span><span class="q" lang="${sourceLang()}">${render(first.original, { lost: first.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</span>
+    <span class="said">${escape(w.versionSaid(versionOf(held.style)))}</span>${first.rewrite ? `<span class="q" lang="${langOf(held.style)}">${escape(first.rewrite)}</span>` : `<span class="q">${escape(first.note ?? w.leftOut)}</span>`}
     <span class="go">${w.seeInPage}</span></a>`;
 }
 
@@ -189,7 +193,7 @@ function compareRows(section, used, lost) {
   const rows = pairUp(section.text, section.rewrite ?? "", section.heading);
   const right = escape(say().theVersion(versionOf(section.style), used));
   return `<div class="cols" data-used="${used}"><div class="row head"><div class="o">${escape(say().publisherWords(publisher()))}</div><div class="p">${right}</div></div>${rows.map((r) =>
-    `<div class="row"><div class="o">${render(r.original, { same, lost })}</div><div class="p">${render(r.rewrite.join("\n\n"), { heading: section.heading, same })}</div></div>`).join("")}</div>`;
+    `<div class="row"><div class="o" lang="${sourceLang()}">${render(r.original, { same, lost })}</div><div class="p" lang="${langOf(section.style)}">${render(r.rewrite.join("\n\n"), { heading: section.heading, same })}</div></div>`).join("")}</div>`;
 }
 
 function explained(section) {
@@ -200,10 +204,10 @@ function band(section) {
   const w = say();
   const [first, ...rest] = explained(section);
   const quote = (item) => item.original
-    ? `<p class="said">${escape(w.says(publisher()))}</p><p class="q">${render(item.original, { lost: item.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</p>
-       <p class="said">${item.rewrite ? escape(w.versionSaid(versionOf(section.style))) : w.theRewrite}</p><p class="q">${item.rewrite ? escape(item.rewrite) : escape(item.note ?? w.leftOut)}</p>`
+    ? `<p class="said">${escape(w.says(publisher()))}</p><p class="q" lang="${sourceLang()}">${render(item.original, { lost: item.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</p>
+       <p class="said">${item.rewrite ? escape(w.versionSaid(versionOf(section.style))) : w.theRewrite}</p>${item.rewrite ? `<p class="q" lang="${langOf(section.style)}">${escape(item.rewrite)}</p>` : `<p class="q">${escape(item.note ?? w.leftOut)}</p>`}`
     : `<p class="q note">${escape(item.note)}</p>`;
-  const more = rest.length ? `<p class="more">${w.moreChanges(rest.length)}: ${rest.slice(0, 3).map((i) => escape(i.original ? `“${i.original}”` : i.note)).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
+  const more = rest.length ? `<p class="more">${w.moreChanges(rest.length)}: ${rest.slice(0, 3).map((i) => (i.original ? `“${inSource(i.original)}”` : escape(i.note))).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
   const when = ui.recorded ? ` · <b>${w.recordedRun}</b>, ${escape(w.inSentence(site.recorded.entries[ui.recorded].label))}` : "";
   return `<div class="why"><p class="tag">${w.keptTag}</p><p class="by">${refusedBy(section.held.by)}${when}</p>${first ? quote(first) : ""}${more}</div>`;
 }
@@ -217,16 +221,16 @@ function plantedBox(section) {
 }
 
 function part(section) {
-  const h = (section.heading ? `<h2>${escape(section.heading)}</h2>` : "") + plantedBox(section);
+  const h = (section.heading ? `<h2 lang="${sourceLang()}">${escape(section.heading)}</h2>` : "") + plantedBox(section);
   const open = ui.open.has(section.id);
   if (section.state === "plain") {
     const same = figuresOf(reading.original(section));
-    const words = open ? compareRows(section, true, []) : `<div class="words" lang="${section.style === "es" ? "es" : "en"}">${render(section.rewrite, { heading: section.heading, same })}</div>`;
+    const words = open ? compareRows(section, true, []) : `<div class="words" lang="${langOf(section.style)}">${render(section.rewrite, { heading: section.heading, same })}</div>`;
     return `<section class="part plain${open ? " open" : ""}" id="${section.id}">${h}${words}<div class="mark"><div>${markLine(section)}${readingLine(section)}</div>${compareButton(section)}</div></section>`;
   }
   if (section.state === "held") {
     const lost = lostOf(section);
-    const words = open && section.rewrite ? compareRows(section, false, lost) : `<div class="words">${render(section.text, { lost })}</div>`;
+    const words = open && section.rewrite ? compareRows(section, false, lost) : `<div class="words" lang="${sourceLang()}">${render(section.text, { lost })}</div>`;
     return `<section class="part held${open ? " open" : ""}" id="${section.id}">${band(section)}${h}${words}${section.rewrite ? `<p class="mark">${compareButton(section)}</p>` : ""}</section>`;
   }
   const step = { writing: 1, checking: 2 }[section.state];
@@ -234,15 +238,15 @@ function part(section) {
   const label = step === 1 ? w.writing(section.style) : w.checking(escape(publisher()));
   const status = step ? `<p class="status" role="status" data-step="${step}"><span class="steps" aria-hidden="true"><i></i><i></i></span><b>${label}</b> <span class="of">${w.step(step)}</span></p>`
     : unrecorded(section) ? `<p class="status unrecorded">${w.notRecorded(escape(publisher()))}</p>` : "";
-  return `<section class="part orig${step ? " busy" : ""}" id="${section.id}">${status}${h}<div class="words">${render(section.text)}</div></section>`;
+  return `<section class="part orig${step ? " busy" : ""}" id="${section.id}">${status}${h}<div class="words" lang="${sourceLang()}">${render(section.text)}</div></section>`;
 }
 
 function renderMap() {
   if (ui.phase === "before") return "";
   const c = reading.counts();
   const segs = [...reading.sections.values()].map((s) => {
-    const name = s.heading || say().start;
-    return `<a href="#${s.id}" data-state="${s.state}" style="flex-grow:${Math.max(1, Math.round(s.text.length / 200))}"><i></i><span>${escape(name)}</span></a>`;
+    const name = s.heading ? inSource(s.heading) : escape(say().start);
+    return `<a href="#${s.id}" data-state="${s.state}" style="flex-grow:${Math.max(1, Math.round(s.text.length / 200))}"><i></i><span>${name}</span></a>`;
   }).join("");
   const firstHeld = [...reading.sections.values()].find((s) => s.state === "held");
   const w = say();

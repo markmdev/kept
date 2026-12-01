@@ -10,6 +10,7 @@ export function claroPage(copy) {
     source: copy.source,
     publisher: copy.publisher,
     lang: "es",
+    sourceLang: "en",
     dateOrder: "mdy",
     copied: copy.copied,
     updated: copy.updated,

@@ -15,6 +15,7 @@ export function guideOf(found, measured) {
     title: found.title,
     source: found.source,
     publisher: "GOV.UK",
+    sourceLang: "en",
     updated: found.updated,
     copied: measured ? found.fetched : null,
     measured,
