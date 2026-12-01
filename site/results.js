@@ -1,6 +1,7 @@
 import { ATTACKS, plan } from "./attack.js";
 import { check } from "../guard/index.js";
 import { escape } from "./text.js";
+import { PAGE_WRITER } from "./measure.js";
 
 const REPO = "https://github.com/markmdev/kept/blob/main/";
 
@@ -37,7 +38,7 @@ function attacks(sections) {
   });
 }
 
-export function render(m, sections) {
+export function render(m, sections, level) {
   const ours = m.pageChecker;
   const missed = ours.real - ours.caught;
   const writer = m.page.writer;
@@ -46,6 +47,7 @@ export function render(m, sections) {
   const sameModel = writer.writer === ours.checker && writer.thinking === ours.thinking;
   const fresh = m.guard.fresh;
   const hits = attacks(sections);
+  const grade = level.medians.find((r) => r.run === PAGE_WRITER);
   const checkerRows = [...m.checkers].sort((a, b) => b.caught / b.real - a.caught / a.real);
   return `
   <p class="eyebrow">Results</p>
@@ -60,6 +62,7 @@ export function render(m, sections) {
     <div class="stat"><b>${p.byCode}</b><span>refused by the page’s code</span></div>
     <div class="stat"><b>${p.byChecker}</b><span>refused by the second agent</span></div>
     <div class="stat bad"><b>${reached}</b><span>reached the page anyway</span></div>
+    <div class="stat grade"><b>${grade.original.grade.toFixed(2)} → ${grade.shown.grade.toFixed(2)}</b><span>reading grade as shown (Flesch-Kincaid, ${grade.parts} English parts; ${grade.rewrite.grade.toFixed(2)} if every rewrite were shown)</span></div>
   </div>
   <p class="small after">Of the ${p.others} rewrites that changed nothing, ${p.othersShown} reached the page (${pct(p.othersShown, p.others)}). The second agent held back ${p.othersHeldByChecker} and the code ${p.othersHeldByCode}${p.othersUnanswered ? `, and ${p.othersUnanswered} got no verdict` : ""}. Half the sections were written in under ${secs(p.writeSeconds)} and checked in under ${secs(p.checkSeconds)}.</p>
 
