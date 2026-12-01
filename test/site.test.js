@@ -9,7 +9,7 @@ import { check } from "../guard/index.js";
 import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
-import { guideOf } from "../site/page.js";
+import { guideOf } from "../site/main.js";
 import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
 import { measure } from "../site/measure.js";
@@ -204,13 +204,17 @@ test("a guide's part comes from GOV.UK's content API answer, its first part when
   assert.equal(guideFromContent({ title: "Marriage Allowance", details: { body: "<p>Hi.</p>" } }, "marriage-allowance").html, "<p>Hi.</p>");
 });
 
-test("the results page counts the guard's refusals exactly as the repo's scoring command does", () => {
+function measured() {
   const runs = read("benchmark/runs.json"), checks = read("benchmark/checks.json");
-  const numbers = measure({
+  return measure({
     sections, runs, labels: read("benchmark/labels.json"), checks,
     rewrites: Object.fromEntries(runs.map((r) => [r.run, read(`benchmark/rewrites/${r.run}.json`)])),
     verdicts: Object.fromEntries(checks.map((c) => [c.file, read(`benchmark/checks/${c.file}.json`)])),
   });
+}
+
+test("the results page counts the guard's refusals exactly as the repo's scoring command does", () => {
+  const numbers = measured();
   const printed = execFileSync(process.execPath, [new URL("../benchmark/score.js", import.meta.url).pathname], { encoding: "utf8" });
   const row = (name) => printed.split("\n").find((line) => line.startsWith(`${name} `)).slice(name.length).trim().split(/\s{2,}/);
   const cells = (r) => [String(r.read), `${r.refused} of ${r.real}`, String(r.others), String(r.figure), String(r.words)];
@@ -218,3 +222,4 @@ test("the results page counts the guard's refusals exactly as the repo's scoring
   assert.deepEqual(cells(numbers.guard.fresh), row("English runs the limit words were not built on"));
   for (const r of numbers.guard.byRun) assert.deepEqual(cells(r), row(r.run), r.run);
 });
+

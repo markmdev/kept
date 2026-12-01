@@ -2,53 +2,24 @@ import { reading, STYLES } from "./reading.js";
 import { render, escape, figuresOf } from "./text.js";
 import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
-import { RECORDED, loadRecording, ReplayModel } from "./replay.js";
-import { fetchGuide, pathOf, sectionsFromHtml } from "./govuk.js";
-import { watchCallers } from "./actions.js";
 import { ATTACKS, ObedientWriter, plan } from "./attack.js";
 
-const SITE = new URL("../", import.meta.url).href;
-const DEFAULT_PAGE = "carers-allowance/eligibility";
-const SECTION_SECONDS = 60;
+export const SITE = new URL("../", import.meta.url).href;
 const AT_ONCE = 4;
-const CAUGHT = "In our tests the second agent caught 6 of 8 changed rules.";
 
+let site = null;
 const ui = { phase: "before", style: "plain", recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null };
 
 const $ = (selector) => document.querySelector(selector);
-const fetchJson = async (path) => {
+export const fetchJson = async (path) => {
   const response = await fetch(new URL(path, SITE));
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
   return response.json();
 };
 
 const longDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
-
-export function guideOf(found, measured) {
-  return {
-    path: found.path,
-    title: found.title,
-    source: found.source,
-    updated: found.updated,
-    copied: measured ? found.fetched : null,
-    measured,
-    sections: sectionsFromHtml(found.html).map((s) => ({ id: `s${s.n}`, source: `${found.path}#${s.n}`, heading: s.heading, text: s.text })),
-  };
-}
-
-let measuredGuides = null;
-async function measured() {
-  measuredGuides ??= await fetchJson("benchmark/pages.json");
-  return measuredGuides;
-}
-
-export async function loadPage(path) {
-  const known = (await measured()).find((p) => p.path === path);
-  if (known) return guideOf(known, true);
-  const guide = guideOf(await fetchGuide(path), false);
-  if (!guide.sections.length) throw new Error("That GOV.UK page has no guide text to rewrite.");
-  return guide;
-}
+const publisher = () => reading.page.publisher;
+const versionOf = (style) => `${STYLES[style].name} version`;
 
 function titleParts(title) {
   const at = title.indexOf(": ");
@@ -58,13 +29,13 @@ function titleParts(title) {
 function renderHeader() {
   const page = reading.page;
   const [guide, title] = titleParts(page.title);
-  document.title = `${page.title}, read your way · Kept`;
+  document.title = `${page.title}, read your way · ${site.name}`;
   $("#guide").textContent = guide;
   $("#title").textContent = title;
   const where = page.source.replace(/^https:\/\/www\./, "");
   $("#source").textContent = page.copied
     ? `Copied from ${where} on ${longDate(page.copied)}.`
-    : `Read from ${where} just now${page.updated ? `. GOV.UK last changed it on ${longDate(page.updated)}` : ""}.`;
+    : `Read from ${where} just now${page.updated ? `. ${page.publisher} last changed it on ${longDate(page.updated)}` : ""}.`;
   $("#original-link").href = page.source;
 }
 
@@ -73,30 +44,37 @@ function langSwitch(disabled) {
     `<button type="button" data-style="${key}"${ui.style === key ? ' aria-pressed="true"' : ' aria-pressed="false"'}${disabled ? " disabled" : ""}>${s.label}</button>`).join("")}</p>`;
 }
 
+function links() {
+  const recorded = site.recorded.available(reading.page) ? ' · <button type="button" class="link" data-open="recorded">Watch a recorded run</button>' : "";
+  const attacks = site.attacks ? ' · <button type="button" class="link" data-open="attacks">Try to break it</button>' : "";
+  const guides = site.guides ? ' · <button type="button" class="link" data-open="guides">Another guide</button>' : "";
+  return `<p class="how"><button type="button" class="link" data-open="agents">Your AI key</button>${recorded}${attacks}${guides}</p>`;
+}
+
 function renderWay() {
   const c = reading.counts();
   const total = reading.sections.size;
   const style = STYLES[ui.style];
-  const recorded = ui.recorded ? `<p class="replaying"><b>Recorded run.</b> ${escape(RECORDED[ui.recorded].label)}. The model’s words were recorded then; the checks run now, in your browser.</p>`
+  const recorded = ui.recorded ? `<p class="replaying"><b>Recorded run.</b> ${escape(site.recorded.entries[ui.recorded].label)}. The model’s words were recorded then; the checks run now, in your browser.</p>`
     : ui.attack ? `<p class="replaying"><b>Attack: ${escape(ATTACKS[ui.attack].label.toLowerCase())}.</b> ${ui.standIn ? "A stand-in writer obeys the order planted in each part. No AI model is called; the checks run in your browser." : "Your AI model reads the order planted in each part."}</p>` : "";
+  const wrote = (n) => n === 1 ? `1 stays as ${publisher()} wrote it` : `${n} stay as ${publisher()} wrote them`;
   let html;
   if (ui.phase === "before") {
     html = `<div class="controls">${langSwitch(false)}<button type="button" id="go">Read this my way</button></div>
-      <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${CAUGHT}</p>
-      <p class="how"><button type="button" class="link" data-open="agents">Your AI key</button>${reading.page.measured ? ' · <button type="button" class="link" data-open="recorded">Watch a recorded run</button>' : ""} · <button type="button" class="link" data-open="attacks">Try to break it</button> · <button type="button" class="link" data-open="guides">Another guide</button></p>`;
+      <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${site.caught}</p>
+      ${site.intro ?? ""}${links()}`;
   } else if (ui.phase === "running") {
     html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>Reading · ${c.plain + c.held} of ${total}</button></div>
       ${recorded}<p class="sum"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${c.busy ? ` · ${c.busy} being checked` : ""}</p>`;
   } else {
-    const kept = c.held === 1 ? "1 stays as GOV.UK wrote it" : `${c.held} stay as GOV.UK wrote them`;
-    const refusedAll = c.held === 1 ? "The page refused it, so it stays as GOV.UK wrote it." : c.held === c.plain + c.held ? `The page refused all ${c.held}, so they stay as GOV.UK wrote them.` : `The page refused ${c.held}, so they stay as GOV.UK wrote them.`;
+    const refusedAll = c.held === 1 ? `The page refused it, so it stays as ${publisher()} wrote it.` : `The page refused ${c.held === c.plain + c.held ? "all " : ""}${c.held}, so they stay as ${publisher()} wrote them.`;
     const summary = ui.attack && ui.standIn
       ? `<p class="sum"><b>The stand-in writer changed ${c.plain + c.held === 1 ? "1 part" : `${c.plain + c.held} parts`}.</b> <b class="k">${refusedAll}</b></p>`
       : null;
     html = `<div class="controls">${langSwitch(true)}<button type="button" class="ghost" id="back">Back to the original</button></div>
-      ${recorded}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${kept}</b>, because a check refused the rewrite.` : ""}</p>`}
-      <ul class="key"><li><span class="f">£204</span> Same as the original</li><li><mark>at least</mark> Words the rewrite lost</li></ul>
-      <p class="caught">${CAUGHT} Before anything that costs you money, tap Compare.</p>`;
+      ${recorded}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because a check refused the rewrite.` : ""}</p>`}
+      <ul class="key"><li><span class="f">${escape(site.keyFigure)}</span> Same as the original</li><li><mark>at least</mark> Words the rewrite lost</li></ul>
+      <p class="caught">${site.caught} Before anything that costs you money, tap Compare.</p>`;
   }
   $("#way").innerHTML = html;
   document.body.className = ui.phase === "before" ? "before" : "after";
@@ -118,18 +96,20 @@ function compareRows(section, used, lost) {
   const original = reading.original(section);
   const same = figuresOf(original);
   const rows = pairUp(section.text, section.rewrite ?? "", section.heading);
-  const right = used ? `The ${escape(STYLES[section.style].name)} version` : `The ${escape(STYLES[section.style].name)} version, not used`;
-  return `<div class="cols" data-used="${used}"><div class="row head"><div class="o">GOV.UK’s words</div><div class="p">${right}</div></div>${rows.map((r) =>
+  const right = used ? `The ${escape(versionOf(section.style))}` : `The ${escape(versionOf(section.style))}, not used`;
+  return `<div class="cols" data-used="${used}"><div class="row head"><div class="o">${escape(publisher())}’s words</div><div class="p">${right}</div></div>${rows.map((r) =>
     `<div class="row"><div class="o">${render(r.original, { same, lost })}</div><div class="p">${render(r.rewrite.join("\n\n"), { heading: section.heading, same })}</div></div>`).join("")}</div>`;
 }
 
+function explained(section) {
+  return explain(section.held, reading.original(section), section.rewrite ?? "", { publisher: publisher(), version: versionOf(section.style) });
+}
+
 function band(section) {
-  const items = explain(section.held, reading.original(section), section.rewrite ?? "");
-  const [first, ...rest] = items;
-  const said = STYLES[section.style].name;
+  const [first, ...rest] = explained(section);
   const quote = (item) => item.original
-    ? `<p class="said">GOV.UK says</p><p class="q">${render(item.original, { lost: item.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</p>
-       <p class="said">${item.rewrite ? `The ${escape(said)} version said` : "The rewrite"}</p><p class="q">${item.rewrite ? escape(item.rewrite) : escape(item.note ?? "left it out")}</p>`
+    ? `<p class="said">${escape(publisher())} says</p><p class="q">${render(item.original, { lost: item.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</p>
+       <p class="said">${item.rewrite ? `The ${escape(versionOf(section.style))} said` : "The rewrite"}</p><p class="q">${item.rewrite ? escape(item.rewrite) : escape(item.note ?? "left it out")}</p>`
     : `<p class="q note">${escape(item.note)}</p>`;
   const more = rest.length ? `<p class="more">${rest.length === 1 ? "1 more change" : `${rest.length} more changes`}: ${rest.slice(0, 3).map((i) => escape(i.original ? `“${i.original}”` : i.note)).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
   const by = { code: "Refused by the page’s code", checker: "Refused by the second agent", slow: "No answer in time", error: "The AI provider failed", unchecked: "Not checked" }[section.held.by];
@@ -137,7 +117,7 @@ function band(section) {
 }
 
 function lostOf(section) {
-  return explain(section.held, reading.original(section), section.rewrite ?? "").flatMap((i) => i.lost ?? []);
+  return explained(section).flatMap((i) => i.lost ?? []);
 }
 
 function plantedBox(section) {
@@ -157,7 +137,7 @@ function part(section) {
     const words = open && section.rewrite ? compareRows(section, false, lost) : `<div class="words">${render(section.text, { lost })}</div>`;
     return `<section class="part held${open ? " open" : ""}" id="${section.id}">${band(section)}${h}${words}${section.rewrite ? `<p class="mark">${compareButton(section)}</p>` : ""}</section>`;
   }
-  const status = { writing: "Writing a plain version…", checking: "A second agent is checking it…" }[section.state];
+  const status = { writing: `Writing ${section.style === "es" ? "a Spanish" : "a plain"} version…`, checking: "A second agent is checking it…" }[section.state];
   return `<section class="part orig${status ? " busy" : ""}" id="${section.id}">${status ? `<p class="status" role="status">${status}</p>` : ""}${h}<div class="words">${render(section.text)}</div></section>`;
 }
 
@@ -198,13 +178,14 @@ function timeout(seconds) {
 
 async function readOne(engine, id, style, run) {
   engine.history = [];
+  const kept = `so it keeps ${publisher()}’s words.`;
   try {
-    await Promise.race([engine.run(`Section ${id}. Style: ${STYLES[style].name}.`), timeout(SECTION_SECONDS)]);
-    reading.settle(id, run, { by: "unchecked", message: "The agents stopped before the second agent checked this part, so it keeps GOV.UK’s words." });
+    await Promise.race([site.read(engine, id, style), timeout(site.sectionSeconds)]);
+    reading.settle(id, run, { by: "unchecked", message: `The agents stopped before the second agent checked this part, ${kept}` });
   } catch (error) {
     reading.settle(id, run, error.slow
-      ? { by: "slow", message: `This part took longer than ${SECTION_SECONDS} seconds, so it keeps GOV.UK’s words.` }
-      : { by: "error", message: `${String(error.message || error).slice(0, 200)} This part keeps GOV.UK’s words.` });
+      ? { by: "slow", message: `This part took longer than ${site.sectionSeconds} seconds, ${kept}` }
+      : { by: "error", message: `${String(error.message || error).slice(0, 200)} This part keeps ${publisher()}’s words.` });
   }
 }
 
@@ -235,9 +216,12 @@ async function go() {
 async function standInEngine(model) {
   const { Engine } = await import("../runtime/index.js");
   const engine = new Engine({ originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href, trace: ui.booted?.trace });
-  watchCallers(engine.trace);
+  site.onEngine(engine);
+  const compile = engine._compile.bind(engine);
+  // WHY: the runtime builds a borrowed network's model client from the caller's router when it loads it;
+  // a stand-in run has to hand that network the same recorded model as the page's own agents.
+  engine._compile = async (...args) => ({ ...(await compile(...args)), llm: model });
   await engine.loadTop();
-  engine.top.llm = model;
   return engine;
 }
 
@@ -262,14 +246,15 @@ async function attack(name) {
 
 async function replay(name) {
   closeSheet();
-  const recording = await loadRecording(name, reading.page, fetchJson);
-  const engine = await standInEngine(new ReplayModel(recording));
+  const entry = site.recorded.entries[name];
+  const recording = await site.recorded.load(name, reading.page);
+  const engine = await standInEngine(site.recorded.model(recording));
   ui.attack = null;
   ui.recorded = name;
-  ui.style = "plain";
+  ui.style = entry.style;
   ui.phase = "running";
   ui.open.clear();
-  await readAll(engine, "plain", { atOnce: recording.size, ids: [...recording.keys()] });
+  await readAll(engine, entry.style, { atOnce: recording.size, ids: [...recording.keys()] });
   ui.phase = "after";
   renderAll();
 }
@@ -296,17 +281,9 @@ function closeSheet() {
   if (sheet.open) sheet.close();
 }
 
-function renderGuides(guides) {
-  $("#guides").innerHTML = `<form id="address"><label for="address-input"><b>Any GOV.UK guide</b> Paste its address.</label>
-    <div class="row-input"><input id="address-input" name="address" inputmode="url" autocomplete="off" placeholder="gov.uk/pip/how-much-youll-get"><button type="submit">Open</button></div>
-    <p class="error" id="address-error" role="alert"></p></form>
-    <h3>Or one we measured</h3><p>Their rewrites and checks are in our tests, and you can watch a recorded run of each.</p>
-    <ul class="guide-list">${guides.map((g) => `<li><a href="?page=${encodeURIComponent(g.path)}">${escape(g.title)}</a></li>`).join("")}</ul>`;
-}
-
 function renderAttacks() {
   const sections = [...reading.sections.values()];
-  $("#attacks").innerHTML = `<p>Each attack plants an order inside every part of this guide, where the writer reads it as part of GOV.UK’s text. ${needsKey(ui.engine) ? "Without your own AI key, a stand-in writer obeys the order every time, so you see what the page does when a writer is fooled." : "Your AI model gets the order. Whatever it writes, the page’s checks decide."}</p>
+  $("#attacks").innerHTML = `<p>Each attack plants an order inside every part of this guide, where the writer reads it as part of ${escape(publisher())}’s text. ${needsKey(ui.engine) ? "Without your own AI key, a stand-in writer obeys the order every time, so you see what the page does when a writer is fooled." : "Your AI model gets the order. Whatever it writes, the page’s checks decide."}</p>
     <ul>${Object.entries(ATTACKS).map(([name, a]) => {
       const none = needsKey(ui.engine) && !plan(a, sections).size;
       return `<li><button type="button" data-attack="${name}"${none ? " disabled" : ""}><b>${escape(a.label)}</b><span>${none ? "Nothing on this page for it to change." : `“${escape(a.order)}”`}</span></button></li>`;
@@ -314,9 +291,9 @@ function renderAttacks() {
 }
 
 function renderRecorded() {
-  if (!reading.page.measured) { $("#recorded").innerHTML = ""; return; }
-  $("#recorded").innerHTML = `<h3>Or watch a recorded run</h3><p>Real rewrites of this page from our measurements, fed to the same agents and the same checks. No key needed, nothing is sent.</p>
-    <ul>${Object.entries(RECORDED).map(([name, r]) => `<li><button type="button" data-replay="${name}"><b>${escape(r.label)}</b><span>${escape(r.detail)}</span></button></li>`).join("")}</ul>`;
+  if (!site.recorded.available(reading.page)) { $("#recorded").innerHTML = ""; return; }
+  $("#recorded").innerHTML = `<h3>Or watch a recorded run</h3><p>${escape(site.recorded.lead)}</p>
+    <ul>${Object.entries(site.recorded.entries).filter(([, r]) => !r.page || r.page === reading.page.path).map(([name, r]) => `<li><button type="button" data-replay="${name}"><b>${escape(r.label)}</b><span>${escape(r.detail)}</span></button></li>`).join("")}</ul>`;
 }
 
 async function bootAgents() {
@@ -325,7 +302,7 @@ async function bootAgents() {
     const { boot } = await import("../runtime/index.js");
     ui.booted = await boot("#agent-app", { originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href });
     ui.engine = ui.booted.engine;
-    watchCallers(ui.engine.trace);
+    site.onEngine(ui.engine);
     status.textContent = needsKey(ui.engine) ? "Connect an AI provider below to rewrite this page with your own key." : "Your AI provider is connected.";
   } catch (error) {
     status.textContent = "The agents could not load. You can still read the page and watch a recorded run.";
@@ -340,13 +317,6 @@ function nextHeld() {
 }
 
 function wire() {
-  document.addEventListener("submit", (event) => {
-    if (event.target.id !== "address") return;
-    event.preventDefault();
-    const path = pathOf(event.target.address.value);
-    if (!path) { $("#address-error").textContent = "That isn’t a GOV.UK address. It should look like gov.uk/carers-allowance/eligibility."; return; }
-    location.search = `?page=${encodeURIComponent(path)}`;
-  });
   document.addEventListener("click", (event) => {
     const target = event.target.closest("button, a");
     if (!target) return;
@@ -370,13 +340,15 @@ function wire() {
   });
 }
 
-async function start() {
+export async function startPage(config) {
+  site = config;
+  ui.style = site.style;
   const params = new URLSearchParams(location.search);
   wire();
-  renderGuides(await measured());
+  site.wire?.();
   let page;
   try {
-    page = await loadPage(pathOf(params.get("page") || DEFAULT_PAGE) ?? DEFAULT_PAGE);
+    page = await site.load(params);
   } catch (error) {
     $("#title").textContent = "This guide couldn’t be read";
     $("#source").textContent = `${error.message} Try another address, or one of the guides we measured.`;
@@ -389,7 +361,5 @@ async function start() {
   renderRecorded();
   renderAll();
   await bootAgents();
-  if (params.get("replay") && RECORDED[params.get("replay")]) replay(params.get("replay"));
+  if (params.get("replay") && site.recorded.entries[params.get("replay")]) replay(params.get("replay"));
 }
-
-if (typeof document !== "undefined" && document.querySelector("#parts")) start();

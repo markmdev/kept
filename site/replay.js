@@ -3,12 +3,14 @@ import { sectionIdOf, styleOf } from "./reading.js";
 export const RECORDED = {
   "default-14-nov": {
     label: "The sponsor's default model, 14 November",
+    style: "plain",
     detail: "Qwen 3.5 35B writes and checks, thinking off, with the day-one instruction. The sponsor's default until 13 November.",
     writer: "alibaba_qwen-3.5-35b-a3b-nothinking-plain",
     checker: "alibaba_qwen-3.5-35b-a3b-nothinking-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain",
   },
   "haiku-sonnet-15-nov": {
     label: "Claude Haiku 4.5 writes, Claude Sonnet 5.5 checks, 15 November",
+    style: "plain",
     detail: "The set-up this page uses with your own key, with the instruction it uses.",
     writer: "anthropic_claude-haiku-4.5-latest-plain3",
     checker: "anthropic_claude-sonnet-5.5-on-anthropic_claude-haiku-4.5-latest-plain3",

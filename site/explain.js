@@ -88,7 +88,7 @@ function bestSentence(text, said) {
   return best ?? "";
 }
 
-export function explain(held, original, rewrite) {
+export function explain(held, original, rewrite, { publisher, version }) {
   if (held.by === "checker") {
     return held.problems.map((p) => ({ original: p.original, rewrite: p.rewrite, lost: p.rewrite ? lostWords(p.original, p.rewrite) : [p.original] }));
   }
@@ -112,7 +112,7 @@ export function explain(held, original, rewrite) {
     let m;
     if ((m = /^'([^']+)' beside (.+?) (?:is gone|became '([^']+)'|is kept \d+ of \d+ times)$/.exec(reason))) {
       const w = limitWindow(original, rewrite, m[2]);
-      out.push(w ? { original: w.original, rewrite: w.rewrite, lost: w.limit ? [{ phrase: w.limit, within: w.original }] : lostWords(w.original, w.rewrite) } : { note: `The plain version lost '${m[1]}' beside ${figureWords(m[2])}.` });
+      out.push(w ? { original: w.original, rewrite: w.rewrite, lost: w.limit ? [{ phrase: w.limit, within: w.original }] : lostWords(w.original, w.rewrite) } : { note: `The ${version} lost '${m[1]}' beside ${figureWords(m[2])}.` });
     } else if ((m = /^(?:'will (\w+)' or 'must \w+' became 'may \w+'|'([^']+)' is gone) (?:in|from): (.+)$/s.exec(reason))) {
       const said = m[3];
       const was = bestSentence(original, said);
@@ -121,15 +121,15 @@ export function explain(held, original, rewrite) {
       for (const f of m[1].split(", ")) {
         const o = figureAt(original, f);
         const r = o && swapFor(o);
-        out.push({ original: o ? window(o, 4, 3) : figureWords(f), rewrite: r ? window(r, 4, 3) : "", note: `The plain version left out ${figureWords(f)}.`, lost: [o ? o.sentence.slice(o.at, o.end) : figureWords(f)] });
+        out.push({ original: o ? window(o, 4, 3) : figureWords(f), rewrite: r ? window(r, 4, 3) : "", note: `The ${version} left out ${figureWords(f)}.`, lost: [o ? o.sentence.slice(o.at, o.end) : figureWords(f)] });
       }
     } else if ((m = /^added by the rewrite: (.+)$/.exec(reason))) {
       const left = m[1].split(", ").filter((g) => !swapped.has(g));
-      if (left.length) out.push({ note: `The plain version added ${left.map(figureWords).join(", ")}, which GOV.UK doesn't say here.` });
+      if (left.length) out.push({ note: `The ${version} added ${left.map(figureWords).join(", ")}, which ${publisher} doesn't say here.` });
     } else if ((m = /^given fewer times than in the original: (.+)$/.exec(reason))) {
-      out.push({ note: `The plain version gives ${m[1].split(", ").map(figureWords).join(", ")} fewer times than GOV.UK does.` });
+      out.push({ note: `The ${version} gives ${m[1].split(", ").map(figureWords).join(", ")} fewer times than ${publisher} does.` });
     } else if ((m = /^the list of (\d+) under 'both' or 'all'/.exec(reason))) {
-      out.push({ note: `GOV.UK lists ${m[1]} things that must all be true. The plain version split them up, so each could read as enough on its own.` });
+      out.push({ note: `${publisher} lists ${m[1]} things that must all be true. The ${version} split them up, so each could read as enough on its own.` });
     } else {
       out.push({ note: reason });
     }

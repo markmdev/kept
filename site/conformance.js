@@ -2,7 +2,7 @@ import { Engine } from "../runtime/index.js";
 import { escape } from "./text.js";
 import { reading } from "./reading.js";
 import { watchCallers } from "./actions.js";
-import { guideOf } from "./page.js";
+import { guideOf } from "./main.js";
 import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
 
 const SITE = new URL("../", import.meta.url).href.replace(/\/$/, "");
