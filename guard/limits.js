@@ -43,7 +43,7 @@ const AFTER_FIGURE = [
   ["up to", "or (?:less|under|below|younger|lower|fewer)|and (?:under|below|younger)|at (?:the )?most|maximum|o menos|o menor(?:es)?|o inferior(?:es)?|como máximo"],
   ["from", "or (?:after|later)|o después|o posterior(?:mente)?"],
 ];
-const GAP = "(?:\\s+(?:the|a|an|el|la|los|las|un|una|about|around|aged?|age of|edad|next|first|last|end of|unos|los próximos|cumplir|de|threshold of|rate of|umbral de|tasa de|en)){0,3}\\s+";
+const GAP = "(?:\\s+(?:the|a|an|el|la|los|las|un|una|about|around|aged?|age of|edad|período|periodo|next|first|last|end of|unos|los próximos|cumplir|de|threshold of|rate of|umbral de|tasa de|en)){0,3}\\s+";
 const PRE = BEFORE_FIGURE.map(([name, words]) => [name, new RegExp("(?<![a-záéíóúñ])(?:" + words + ")" + GAP + "(?:l\\s)?$", "iu")]);
 const RATE = "(?:(?:(?:a|an|per|each|every|a la|al|por|cada)\\s+" + UNIT + "|weekly|monthly|yearly|annually|daily|semanal(?:es)?|mensual(?:es)?|anual(?:es)?|diari[oa]s?)\\s+)?";
 const POST = AFTER_FIGURE.map(([name, words]) => [name, new RegExp("^\\s*(?:" + UNIT + "\\s+)?" + RATE + "(?:old\\s+|años\\s+)?(?:" + words + ")(?![a-záéíóúñ])", "iu")]);

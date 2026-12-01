@@ -120,3 +120,9 @@ test("half a year is part of the figure: 59½ can't become 59", () => {
     assert.equal(check(original, rewrite, { sameLanguage: false }).ok, true, rewrite);
   }
 });
+
+test("'después del período de 2 años' keeps the 'after' of 'after the 2-year period'", () => {
+  const original = "After the 2-year period, you can make tax-free rollovers.";
+  assert.equal(check(original, "Después del período de 2 años, puede hacer rollovers libres de impuestos.", { sameLanguage: false }).ok, true);
+  assert.match(check(original, "Durante el período de 2 años, puede hacer rollovers libres de impuestos.", { sameLanguage: false }).reasons.join("; "), /'after' beside 2 is gone/);
+});
