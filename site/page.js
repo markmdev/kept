@@ -4,6 +4,7 @@ import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
 import { ATTACKS, plan } from "./attack.js";
 import { standIn } from "./borrowed.js";
+import { shapeKeySheet } from "./sheet.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
@@ -69,24 +70,49 @@ function renderWay() {
   let html;
   if (ui.phase === "before") {
     html = `<div class="controls">${langSwitch(false)}<button type="button" id="go">Read this my way</button></div>
+      ${keyNote()}
       <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${site.caught}</p>
       ${site.intro ?? ""}${links()}`;
   } else if (ui.phase === "running") {
     const writing = inState("writing"), checking = inState("checking");
     html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>Reading · ${c.plain + c.held} of ${total} · <span id="elapsed">${elapsed()}</span></button></div>
-      ${recorded}<p class="sum"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${writing ? ` · <span>${writing} being written</span>` : ""}${checking ? ` · <span>${checking} being checked</span>` : ""}</p>`;
+      ${recorded}<p class="sum counting"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${writing ? ` · <span>${writing} being written</span>` : ""}${checking ? ` · <span>${checking} being checked</span>` : ""}</p>`;
   } else {
     const refusedAll = c.held === 1 ? `The page refused it, so it stays as ${publisher()} wrote it.` : `The page refused ${c.held === c.plain + c.held ? "all " : ""}${c.held}, so they stay as ${publisher()} wrote them.`;
     const summary = ui.attack && ui.standIn
       ? `<p class="sum"><b>The stand-in writer changed ${c.plain + c.held === 1 ? "1 part" : `${c.plain + c.held} parts`}.</b> <b class="k">${refusedAll}</b></p>`
       : null;
     html = `<div class="controls">${langSwitch(true)}<button type="button" class="ghost" id="back">Back to the original</button></div>
-      ${recorded}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because ${refusedOnly() ? "a check refused the rewrite" : "no check passed the rewrite"}.` : ""}</p>`}
+      ${recorded}${proof()}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because ${refusedOnly() ? "a check refused the rewrite" : "no check passed the rewrite"}.` : ""}</p>`}
       <ul class="key"><li><span class="f">${escape(site.keyFigure)}</span> Same as the original</li><li><mark>at least</mark> Words the rewrite lost</li></ul>
       <p class="caught">${site.caught} Before anything that costs you money, tap Compare.</p>`;
   }
   $("#way").innerHTML = html;
   document.body.className = ui.phase === "before" ? "before" : "after";
+}
+
+function keyNote() {
+  if (!needsKey(ui.engine)) return `<p class="keynote">Your AI key is connected. The page calls your model and runs its checks in this browser.</p>`;
+  const first = firstRecording();
+  if (!first) return `<p class="keynote"><b>Reading this ${site.noun ?? "page"} needs your own AI key.</b> It has no recorded run.</p>`;
+  const style = site.recorded.entries[first].style;
+  const lang = style === ui.style ? "" : ` in ${STYLES[style].name}`;
+  return `<p class="keynote"><b>No AI key? The button plays a recorded run${lang}:</b> real rewrites from our tests, checked now in your browser. Reading it live${lang ? ` in ${STYLES[ui.style].name}` : ""} needs your own key.</p>`;
+}
+
+function proof() {
+  const refused = [...reading.sections.values()]
+    .filter((s) => s.state === "held" && s.rewrite && (s.held.by === "code" || s.held.by === "checker"))
+    .map((s) => ({ s, first: explained(s)[0] }))
+    .filter(({ first }) => first?.original)
+    .sort((a, b) => (a.s.held.by === "code" ? 0 : 1) - (b.s.held.by === "code" ? 0 : 1) || a.first.original.length - b.first.original.length);
+  if (!refused.length) return "";
+  const { s: held, first } = refused[0];
+  const by = { code: "Refused by the page’s code", checker: "Refused by the second agent" }[held.held.by];
+  return `<a class="proof" href="#${held.id}"><span class="by">${by} · ${escape(held.heading || "Start")}</span>
+    <span class="said">${escape(publisher())} says</span><span class="q">${render(first.original, { lost: first.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</span>
+    <span class="said">The ${escape(versionOf(held.style))} said</span><span class="q">${first.rewrite ? escape(first.rewrite) : escape(first.note ?? "left it out")}</span>
+    <span class="go">See it in the page</span></a>`;
 }
 
 function markLine(section) {
@@ -122,7 +148,8 @@ function band(section) {
     : `<p class="q note">${escape(item.note)}</p>`;
   const more = rest.length ? `<p class="more">${rest.length === 1 ? "1 more change" : `${rest.length} more changes`}: ${rest.slice(0, 3).map((i) => escape(i.original ? `“${i.original}”` : i.note)).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
   const by = { code: "Refused by the page’s code", checker: "Refused by the second agent", slow: "No answer in time", error: "The AI provider failed", unchecked: "Not checked" }[section.held.by];
-  return `<div class="why"><p class="tag">Original words kept</p><p class="by">${by}</p>${first ? quote(first) : ""}${more}</div>`;
+  const when = ui.recorded ? ` · <b>recorded run</b>, ${escape(site.recorded.entries[ui.recorded].label.replace(/^The /, "the "))}` : "";
+  return `<div class="why"><p class="tag">Original words kept</p><p class="by">${by}${when}</p>${first ? quote(first) : ""}${more}</div>`;
 }
 
 function lostOf(section) {
@@ -327,7 +354,9 @@ async function bootAgents() {
     ui.booted = await boot("#agent-app", { originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href });
     ui.engine = ui.booted.engine;
     site.onEngine(ui.engine);
-    status.textContent = needsKey(ui.engine) ? "Connect an AI provider below to rewrite this page with your own key." : "Your AI provider is connected.";
+    shapeKeySheet($("#agent-app"), { publisher: publisher() });
+    renderWay();
+    status.textContent = needsKey(ui.engine) ? "" : "Your AI provider is connected. Close this and press Read this my way.";
   } catch (error) {
     status.textContent = "The agents could not load. You can still read the page and watch a recorded run.";
     console.error("Agents failed to load", error);
@@ -356,10 +385,17 @@ function wire() {
     else if (target.dataset.attack && !target.disabled) attack(target.dataset.attack);
     else if (target.dataset.compare) {
       const id = target.dataset.compare;
-      if (ui.open.has(id)) ui.open.delete(id);
-      else ui.open.add(id);
+      const opening = !ui.open.has(id);
+      const before = document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+      if (opening) ui.open.add(id);
+      else ui.open.delete(id);
       renderOne(id);
-      document.getElementById(id)?.querySelector("[data-compare]")?.focus();
+      const section = document.getElementById(id);
+      if (!section) return;
+      const top = section.getBoundingClientRect().top;
+      if (opening) window.scrollBy(0, top - before);
+      else if (top < 0) section.scrollIntoView({ block: "start" });
+      section.querySelector("[data-compare]")?.focus({ preventScroll: true });
     }
   });
 }

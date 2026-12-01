@@ -56,6 +56,7 @@ function wireAddress() {
 
 export const kept = {
   name: "Kept",
+  noun: "guide",
   style: "plain",
   sectionSeconds: 60,
   keyFigure: "£204",
