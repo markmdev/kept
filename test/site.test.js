@@ -205,10 +205,10 @@ test("a guide's part comes from GOV.UK's content API answer, its first part when
 });
 
 function scoredData() {
-  const runs = read("benchmark/runs.json"), checks = read("benchmark/checks.json");
+  const runs = read("benchmark/runs.json"), unmarked = read("benchmark/unmarked.json"), checks = read("benchmark/checks.json");
   return {
-    sections, runs, labels: read("benchmark/labels.json"), checks,
-    rewrites: Object.fromEntries(runs.map((r) => [r.run, read(`benchmark/rewrites/${r.run}.json`)])),
+    sections, runs, unmarked, labels: read("benchmark/labels.json"), checks,
+    rewrites: Object.fromEntries([...runs, ...unmarked].map((r) => [r.run, read(`benchmark/rewrites/${r.run}.json`)])),
     verdicts: Object.fromEntries(checks.map((c) => [c.file, read(`benchmark/checks/${c.file}.json`)])),
   };
 }
@@ -223,6 +223,11 @@ test("the results page counts the guard's refusals exactly as the repo's scoring
   assert.deepEqual(cells(numbers.guard.all), row("all"));
   assert.deepEqual(cells(numbers.guard.fresh), row("English runs the limit words were not built on"));
   for (const r of numbers.guard.byRun) assert.deepEqual(cells(r), row(r.run), r.run);
+  const spanishChecker = /caught (\d+) of (\d+) real changes, refused (\d+) of (\d+) others$/m.exec(printed).slice(1).map(Number);
+  assert.deepEqual(spanishChecker, [numbers.spanishChecker.caught, numbers.spanishChecker.real, numbers.spanishChecker.alarms, numbers.spanishChecker.others]);
+  const spanishSetup = /\(not marked\): (\d+) of (\d+) parts shown, (\d+) refused by the code, (\d+) by the checker, (\d+) with no verdict$/m.exec(printed).slice(1).map(Number);
+  const sp = numbers.spanish;
+  assert.deepEqual(spanishSetup, [sp.shown, sp.sections, sp.byCode, sp.byChecker, sp.unanswered]);
   const reach = /: (\d+) of (\d+) parts, ([\d.]+) per 100$/m.exec(printed);
   assert.deepEqual([numbers.page.shownChanged, numbers.page.sections, numbers.page.reachPer100.toFixed(2)], [Number(reach[1]), Number(reach[2]), reach[3]]);
 });
@@ -245,9 +250,10 @@ function guardPasses(data, id) {
 }
 
 test("each catch rate the page shows is the one measured for that checker on that set-up", () => {
-  const ours = measured().pageChecker;
-  const [english] = MEASURED;
+  const { pageChecker: ours, spanishChecker } = measured();
+  const [english, spanish] = MEASURED;
   assert.deepEqual([english.model, english.thinking, english.style, english.caught, english.real], [ours.checker, ours.thinking, "plain", ours.caught, ours.real]);
+  assert.deepEqual([spanish.model, spanish.thinking, spanish.style, spanish.caught, spanish.real], [spanishChecker.checker, spanishChecker.thinking, "es", spanishChecker.caught, spanishChecker.real]);
   const labels = read("benchmark/labels.json");
   for (const [name, entry] of Object.entries(RECORDED)) {
     const real = new Set(labels.filter((l) => l.real && l.run === entry.writer).map((l) => l.id));

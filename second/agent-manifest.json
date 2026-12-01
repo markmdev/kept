@@ -5,7 +5,7 @@
       "name": "claro_reader",
       "front_man": "page_reader",
       "hocon": "./claro_reader.network.json",
-      "description": "Reads a Medicare.gov page in plain English or Spanish with a writer and a second agent borrowed from Kept. The page checks their work with its own code before showing it.",
+      "description": "Reads an IRS.gov page in Spanish or plain English with a writer and a second agent borrowed from Kept. The page checks their work with its own code before showing it.",
       "tags": [
         "agentified-website"
       ],

@@ -100,3 +100,29 @@ test("'must not' can't become 'does not have to'", () => {
   assert.equal(said.ok, false);
   assert.match(said.reasons.join("; "), /'must not be' became 'does not have to be'/);
 });
+
+test("an age keeps its limit word in Spanish when the rewrite says 'la edad de'", () => {
+  const original = "You may also have to pay an additional tax of 10% or 25% unless you are at least age 59½.";
+  for (const rewrite of [
+    "También puede tener que pagar un impuesto adicional del 10% o del 25%, a menos que tenga como mínimo la edad de 59½.",
+    "También puede tener que pagar un impuesto adicional del 10% o del 25%, a menos que tenga al menos una edad de 59½ años.",
+  ]) assert.equal(check(original, rewrite, { sameLanguage: false }).ok, true, rewrite);
+  const said = check(original, "También puede tener que pagar un impuesto adicional del 10% o del 25%, a menos que tenga la edad de 59½.", { sameLanguage: false });
+  assert.match(said.reasons.join("; "), /'at least' beside 59.5 is gone/);
+});
+
+test("half a year is part of the figure: 59½ can't become 59", () => {
+  const original = "You don't have to pay additional taxes if you are age 59½ or older.";
+  for (const rewrite of ["You don't have to pay more tax if you are 59 or older.", "No tiene que pagar impuestos adicionales si tiene 59 años o más."]) {
+    assert.match(check(original, rewrite, { sameLanguage: false }).reasons.join("; "), /missing from the rewrite: 59.5/, rewrite);
+  }
+  for (const rewrite of ["You don't have to pay more tax if you are 59 ½ or older.", "No tiene que pagar impuestos adicionales si tiene 59½ años o más.", "No tiene que pagar impuestos adicionales si tiene 59 años y medio o más.", "No tiene que pagar impuestos adicionales si tiene 59,5 años o más."]) {
+    assert.equal(check(original, rewrite, { sameLanguage: false }).ok, true, rewrite);
+  }
+});
+
+test("'después del período de 2 años' keeps the 'after' of 'after the 2-year period'", () => {
+  const original = "After the 2-year period, you can make tax-free rollovers.";
+  assert.equal(check(original, "Después del período de 2 años, puede hacer rollovers libres de impuestos.", { sameLanguage: false }).ok, true);
+  assert.match(check(original, "Durante el período de 2 años, puede hacer rollovers libres de impuestos.", { sameLanguage: false }).reasons.join("; "), /'after' beside 2 is gone/);
+});

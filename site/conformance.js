@@ -5,7 +5,6 @@ import { watchCallers } from "./actions.js";
 import { guideOf, kept } from "./main.js";
 import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
 import { readBorrowed, standIn } from "./borrowed.js";
-import { medicarePage } from "./medicare.js";
 import { browserMockCompletion } from "../runtime/llm.js";
 import { OtariConnect } from "../runtime/otari-connect.js";
 import { loadTabByokSetup } from "../runtime/byok.js";
@@ -55,7 +54,9 @@ const host = (url) => new URL(url).host;
 
 async function borrowAcrossOrigins({ ask }) {
   const { second } = await origins();
-  const page = medicarePage(await fetchJson("benchmark/sections.json"));
+  const answer = await fetch(new URL("page.json", `${second}/`));
+  if (!answer.ok) throw new Error(`Claro's page.json: ${answer.status}`);
+  const page = await answer.json();
   const part = page.sections[1];
   reading.load(page);
   const engine = standIn(new Engine({ originUrl: second }), { chat: async ({ messages, tools }) => browserMockCompletion(messages, tools) });

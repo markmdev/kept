@@ -10,12 +10,13 @@ import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { guideOf, kept } from "../site/main.js";
 import { BorrowedReplay, readBorrowed, standIn } from "../site/borrowed.js";
-import { checkerInput } from "../site/run.js";
-import { medicarePage } from "../site/medicare.js";
+import { checkerInput, readWithin } from "../site/run.js";
+import { claroPage } from "../site/claro.js";
+import { figuresOf, render } from "../site/text.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const borrowed = new AgentNetwork(read("plain_words.network.json"), "plain_words");
-const page = medicarePage(read("benchmark/sections.json"));
+const page = claroPage(read("second/irs-simple-ira.json"));
 
 const call = (name, args) => ({ content: "", toolCalls: [{ id: `t-${Math.random()}`, type: "function", function: { name, arguments: JSON.stringify(args) } }] });
 
@@ -41,48 +42,58 @@ async function borrow(id, model, style = "es") {
   return reading.sections.get(id);
 }
 
-const S3_SPANISH = "- En general, no tendrá que pagar una multa de la Part D si:\n\n- Tiene cobertura acreditable de medicamentos (cobertura similar en valor a la Part D) O\n- Califica para Extra Help\n\n- Pagará un 1% adicional por cada mes (eso es 12% al año) si:\n\n- No se une a un plan de medicamentos de Medicare cuando obtiene Medicare por primera vez.\n- Pasa 63 días o más sin cobertura acreditable de medicamentos.\n\n- También puede pagar una prima más alta según sus ingresos.\n- Después de unirse a un plan de medicamentos de Medicare, el plan le dirá si tiene que pagar una multa y cuál será su prima.\n¿Qué pasa si no estoy de acuerdo con la multa de la Part D?\n\nEjemplo:\nSi esperó 14 meses después de ser elegible para Medicare para unirse a un plan de medicamentos de Medicare, y no tenía cobertura acreditable de medicamentos, tendrá que pagar una multa del 14% además de la prima mensual de su plan.\n\n- La multa proviene de la \"prima base nacional del beneficiario\" ($38.99 en 2026).\n- La prima base nacional del beneficiario cambia cada año, por lo que su multa también puede cambiar cada año. Esta multa mensual se agrega mientras tenga cobertura de medicamentos de Medicare, incluso si cambia de plan.\n\nEn 2026:\n\n$38.99 (prima base nacional del beneficiario de 2026)\nX   0.14 (multa del 14%)\n\n$5.46 (redondeado a los $0.10 más cercanos = $5.50)\n$5.50 será su multa mensual para 2026. Esta cantidad se agrega a la prima mensual de su plan para 2026.";
+const S1_SPANISH = "- Impuesto del 10%\n  Tiene que pagar un impuesto adicional del 10% sobre la cantidad sujeta a impuestos que retire de su SIMPLE IRA si tiene menos de 59½ años cuando retira el dinero, a menos que reúna los requisitos para otra excepción a este impuesto. En algunos casos, este impuesto aumenta al 25%.\n- Impuesto del 25%\n  El impuesto adicional que tiene que pagar aumenta del 10% al 25% si hace el retiro dentro de los 2 años desde que empezó a participar en el plan SIMPLE IRA de su empleador.";
 
 test("a borrowed rewrite reaches the page only after this page's own guard and the borrowed checker's 'same'", async () => {
   reading.load(page);
-  const s3 = await borrow("s3", new Scripted({ rewrite: S3_SPANISH }));
-  assert.deepEqual([s3.state, s3.rewrite], ["plain", S3_SPANISH]);
+  const s1 = await borrow("s1", new Scripted({ rewrite: S1_SPANISH }));
+  assert.deepEqual([s1.state, s1.rewrite], ["plain", S1_SPANISH]);
 });
 
 test("this page's guard refuses a borrowed rewrite that loses a limit, even when the borrowed checker says 'same'", async () => {
   reading.load(page);
-  const s3 = await borrow("s3", new Scripted({ rewrite: S3_SPANISH.replace("63 días o más", "63 días") }));
-  assert.deepEqual([s3.state, s3.held.by], ["held", "code"]);
-  assert.match(s3.held.reasons.join(" "), /beside 63d is gone/);
+  const s1 = await borrow("s1", new Scripted({ rewrite: S1_SPANISH.replace("menos de 59½ años", "59½ años") }));
+  assert.deepEqual([s1.state, s1.held.by], ["held", "code"]);
+  assert.match(s1.held.reasons.join(" "), /'less than' beside 59.5 is gone/);
+});
+
+test("this page's guard refuses a borrowed rewrite that drops the half year from 59½", async () => {
+  reading.load(page);
+  const s1 = await borrow("s1", new Scripted({ rewrite: S1_SPANISH.replace("59½", "59") }));
+  assert.deepEqual([s1.state, s1.held.by], ["held", "code"]);
+  assert.match(s1.held.reasons.join(" "), /missing from the rewrite: 59.5/);
 });
 
 test("a borrowed checker's 'changed' keeps the original words and its quoted differences", async () => {
   reading.load(page);
-  const problems = [{ original: "Go 63 days or more without creditable drug coverage.", rewrite: "Pasa 63 días o más sin cobertura." }];
-  const s3 = await borrow("s3", new Scripted({ rewrite: S3_SPANISH, verdict: { verdict: "changed", problems } }));
-  assert.deepEqual([s3.state, s3.held.by, s3.held.problems], ["held", "checker", problems]);
+  const problems = [{ original: "if you make the withdrawal within 2 years from when you first participated", rewrite: "si hace el retiro dentro de los 2 años desde que abrió su cuenta" }];
+  const s1 = await borrow("s1", new Scripted({ rewrite: S1_SPANISH, verdict: { verdict: "changed", problems } }));
+  assert.deepEqual([s1.state, s1.held.by, s1.held.problems], ["held", "checker", problems]);
 });
 
 test("a borrowed writer that asks for no check gets nothing onto the page", async () => {
   reading.load(page);
-  assert.deepEqual((await borrow("s3", new Scripted({ rewrite: S3_SPANISH, checks: 0 }))).held.by, "unchecked");
+  assert.deepEqual((await borrow("s1", new Scripted({ rewrite: S1_SPANISH, checks: 0 }))).held.by, "unchecked");
 });
 
 test("an unreadable verdict leaves the part unchecked, in its original words", async () => {
   reading.load(page);
-  const s3 = await borrow("s3", new Scripted({ rewrite: S3_SPANISH, verdict: "looks fine to me" }));
-  assert.deepEqual([s3.state, s3.held.by], ["held", "unchecked"]);
+  const s1 = await borrow("s1", new Scripted({ rewrite: S1_SPANISH, verdict: "looks fine to me" }));
+  assert.deepEqual([s1.state, s1.held.by], ["held", "unchecked"]);
 });
 
 test("a recorded borrowed run replays through the same agents and this page's checks", async () => {
   reading.load(page);
-  const recording = new Map([["s3", { text: S3_SPANISH, writeSeconds: 0, verdict: "same", problems: [], checkSeconds: 0 }]]);
-  const s3 = await borrow("s3", new BorrowedReplay(recording, { speed: 0 }));
-  assert.equal(s3.state, "plain");
+  const recording = new Map([["s1", { text: S1_SPANISH, writeSeconds: 0, verdict: "same", problems: [], checkSeconds: 0 }]]);
+  const s1 = await borrow("s1", new BorrowedReplay(recording, { speed: 0 }));
+  assert.equal(s1.state, "plain");
 });
 
-test("Claro's recorded live Spanish run shows the three parts its checker passed and keeps the one it never checked", async () => {
-  const live = read("benchmark/live/claro-es-2026-12-01.json");
+
+
+test("Claro's recorded live Spanish run shows the five parts Claro's code and the second agent passed", async () => {
+  const live = read("benchmark/live/claro-irs-es-2026-12-01.json");
+  assert.equal(live.page, page.path);
   const recording = new Map(live.sections.map((s) => [s.id, s]));
   const states = {};
   for (const id of recording.keys()) {
@@ -90,7 +101,7 @@ test("Claro's recorded live Spanish run shows the three parts its checker passed
     const part = await borrow(id, new BorrowedReplay(recording, { speed: 0 }));
     states[id] = part.state === "held" ? `held/${part.held.by}` : part.state;
   }
-  assert.deepEqual(states, { s0: "plain", s1: "plain", s2: "plain", s3: "held/unchecked" });
+  assert.deepEqual(states, { s0: "plain", s1: "plain", s2: "plain", s3: "plain", s4: "plain" });
 });
 
 class ForgingWriter {
@@ -127,9 +138,9 @@ test("on both sites the checker reads the page's own original and the rewrite th
   assert.deepEqual(keptWriter.checked, [checkerRequest(reading.sections.get("s5"), honest)]);
 
   reading.load(page);
-  const claroWriter = new ForgingWriter(S3_SPANISH, "No hay multa.");
-  await borrow("s3", claroWriter);
-  assert.deepEqual(claroWriter.checked, [checkerRequest(reading.sections.get("s3"), S3_SPANISH)]);
+  const claroWriter = new ForgingWriter(S1_SPANISH, "No hay impuesto adicional.");
+  await borrow("s1", claroWriter);
+  assert.deepEqual(claroWriter.checked, [checkerRequest(reading.sections.get("s1"), S1_SPANISH)]);
 });
 
 class CopyingFront {
@@ -150,7 +161,7 @@ class CopyingFront {
   }
 }
 
-test("on Claro, Kept's writer gets Claro's own original from Claro's code, not the words Claro's agent copied", async () => {
+async function onClaro(model, use) {
   const KEPT = "https://kept.test";
   const CLARO = "https://claro.test";
   const withOrigins = (text) => text.replaceAll("KEPT_ORIGIN", KEPT).replaceAll("SECOND_ORIGIN", CLARO);
@@ -166,20 +177,108 @@ test("on Claro, Kept's writer gets Claro's own original from Claro's code, not t
     return file ? new Response(file) : new Response("", { status: 404 });
   };
   try {
-    reading.load(page);
-    const copied = "Section s3. Style: Spanish.\n<original>\nNo hay multa de la Part D.\n</original>";
-    const model = new CopyingFront(copied, S3_SPANISH);
     const engine = standIn(new Engine({ originUrl: CLARO }), model);
     const config = parseHocon(withOrigins(readFileSync(new URL("../second/claro_reader.hocon", import.meta.url), "utf8")));
     engine.top = { network: new AgentNetwork(config, "claro_reader"), base: CLARO, manifest: JSON.parse(withOrigins(readFileSync(new URL("../second/agent-manifest.json", import.meta.url), "utf8"))), llm: model };
     engine.userRouter = { baseUrl: "https://router.test" };
     engine.onConsent = async () => "always";
-    reading.start("es", ["s3"]);
-    await readBorrowed(engine, reading, "s3", "es", new AbortController().signal);
-    assert.deepEqual(model.writerGot, [reading.writerRequest("s3", "es")]);
-    assert.doesNotMatch(model.writerGot[0], /No hay multa/);
-    assert.equal(reading.sections.get("s3").state, "plain");
+    await use(engine);
   } finally {
     globalThis.fetch = realFetch;
   }
+}
+
+test("on Claro, Kept's writer gets Claro's own original from Claro's code, not the words Claro's agent copied", async () => {
+  const copied = "Section s1. Style: Spanish.\n<original>\nNo hay impuesto adicional.\n</original>";
+  const model = new CopyingFront(copied, S1_SPANISH);
+  await onClaro(model, async (engine) => {
+    reading.load(page);
+    reading.start("es", ["s1"]);
+    await readBorrowed(engine, reading, "s1", "es", new AbortController().signal);
+  });
+  assert.deepEqual(model.writerGot, [reading.writerRequest("s1", "es")]);
+  assert.doesNotMatch(model.writerGot[0], /No hay impuesto/);
+  assert.equal(reading.sections.get("s1").state, "plain");
+});
+
+test("on Claro, the time a visitor takes to allow the borrowed agents doesn't count against a part's 90 seconds", async (t) => {
+  const model = new CopyingFront("Section s1. Style: Spanish.", S1_SPANISH);
+  await onClaro(model, async (engine) => {
+    let shown;
+    const prompted = new Promise((resolve) => { shown = resolve; });
+    let allow;
+    engine.onConsent = () => { shown(); return new Promise((resolve) => { allow = resolve; }); };
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    reading.load(page);
+    const run = reading.start("es", ["s1"]);
+    const read = (on, id, style, signal) => readBorrowed(on, reading, id, style, signal);
+    const reached = readWithin(engine, reading, "s1", "es", run, { seconds: 90, read });
+    await prompted;
+    t.mock.timers.tick(120_000);
+    allow("always");
+    await reached;
+  });
+  assert.equal(reading.sections.get("s1").held?.by ?? "plain", "plain");
+});
+
+test("on Claro, a part still gets only 90 seconds once the visitor allows the borrowed agents", async (t) => {
+  const model = new CopyingFront("Section s1. Style: Spanish.", S1_SPANISH);
+  const front = model.chat.bind(model);
+  let writing;
+  const writerAsked = new Promise((resolve) => { writing = resolve; });
+  model.chat = (request) => {
+    if (!request.tools?.some((tool) => tool.function?.name === "condition_checker")) return front(request);
+    writing();
+    return new Promise(() => {});
+  };
+  await onClaro(model, async (engine) => {
+    let allow;
+    const prompted = new Promise((resolve) => { engine.onConsent = () => { resolve(); return new Promise((done) => { allow = done; }); }; });
+    t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+    reading.load(page);
+    const run = reading.start("es", ["s1"]);
+    const read = (on, id, style, signal) => readBorrowed(on, reading, id, style, signal);
+    const reached = readWithin(engine, reading, "s1", "es", run, { seconds: 90, read });
+    await prompted;
+    t.mock.timers.tick(120_000);
+    allow("always");
+    await Promise.race([writerAsked, reached]);
+    t.mock.timers.tick(90_000);
+    await reached;
+  });
+  assert.equal(reading.sections.get("s1").held?.by, "slow");
+});
+
+test("Claro's build, given a relative output folder, ships every module its page imports", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { existsSync, mkdtempSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const folder = mkdtempSync(`${tmpdir()}/claro-`);
+  writeFileSync(`${folder}/origins.json`, JSON.stringify({ kept: "https://kept.test", second: "https://claro.test" }));
+  execFileSync("node", [new URL("../second/build.mjs", import.meta.url).pathname, "origins.json", "dist"], { cwd: folder });
+  const dist = new URL(`file://${folder}/dist/`);
+  const seen = new Set();
+  const missing = [];
+  const walk = (file) => {
+    if (seen.has(file.href)) return;
+    seen.add(file.href);
+    if (!existsSync(file)) return missing.push(file.href.replace(dist.href, ""));
+    for (const [, path] of readFileSync(file, "utf8").matchAll(/(?:import|from)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g)) walk(new URL(path, file));
+  };
+  walk(new URL("site/claro.js", dist));
+  assert.deepEqual(missing, []);
+});
+
+test("a rewrite that keeps 59½ shows it marked as the original's figure", () => {
+  const same = figuresOf(reading.original(page.sections[0]));
+  assert.match(render(S1_SPANISH, { same }), /<span class="f">59½<\/span>/);
+});
+
+test("Claro's Spanish interface has a word for everything Kept's page says", async () => {
+  const { words } = await import("../site/words.js");
+  const missing = (english, spanish, at = "") => Object.entries(english).flatMap(([key, value]) => {
+    if (!(key in spanish)) return [`${at}${key}`];
+    return value && typeof value === "object" && !Array.isArray(value) ? missing(value, spanish[key], `${at}${key}.`) : [];
+  });
+  assert.deepEqual(missing(words("en"), words(page.lang)), []);
 });

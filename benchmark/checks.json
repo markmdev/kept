@@ -218,5 +218,45 @@
   "sections": 147,
   "not_answered": 0,
   "measured": "2026-12-01"
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "low",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-low-es2",
+  "file": "alibaba_qwen3.8-flash-low-retest-on-alibaba_qwen3.8-flash-low-es2",
+  "sections": 147,
+  "not_answered": 0,
+  "measured": "2026-12-01"
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "low",
+  "through": "Otari",
+  "run": "alibaba_qwen3.8-flash-nothinking-es",
+  "file": "alibaba_qwen3.8-flash-low-retest-on-alibaba_qwen3.8-flash-nothinking-es",
+  "sections": 147,
+  "not_answered": 1,
+  "measured": "2026-12-01"
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "low",
+  "through": "Otari",
+  "run": "alibaba_qwen-3.5-35b-a3b-nothinking-es",
+  "file": "alibaba_qwen3.8-flash-low-retest-on-alibaba_qwen-3.5-35b-a3b-nothinking-es",
+  "sections": 147,
+  "not_answered": 0,
+  "measured": "2026-12-01"
+ },
+ {
+  "checker": "alibaba/qwen3.8-flash",
+  "thinking": "low",
+  "through": "Otari",
+  "run": "anthropic_claude-haiku-4.5-latest-es",
+  "file": "alibaba_qwen3.8-flash-low-retest-on-anthropic_claude-haiku-4.5-latest-es",
+  "sections": 147,
+  "not_answered": 1,
+  "measured": "2026-12-01"
  }
 ]

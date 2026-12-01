@@ -1,0 +1,1238 @@
+[
+ {
+  "id": "self-assessment-tax-returns/deadlines#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.03,
+  "tokens_in": 483,
+  "tokens_out": 751
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "and you have either:",
+    "rewrite": "y usted:"
+   }
+  ],
+  "seconds": 38.73,
+  "tokens_in": 620,
+  "tokens_out": 3091
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.8,
+  "tokens_in": 393,
+  "tokens_out": 441
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 8.27,
+  "tokens_in": 491,
+  "tokens_out": 389
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.61,
+  "tokens_in": 489,
+  "tokens_out": 781
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.68,
+  "tokens_in": 399,
+  "tokens_out": 354
+ },
+ {
+  "id": "self-assessment-tax-returns/deadlines#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 6.24,
+  "tokens_in": 389,
+  "tokens_out": 473
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.13,
+  "tokens_in": 330,
+  "tokens_out": 289
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.74,
+  "tokens_in": 425,
+  "tokens_out": 369
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 12.73,
+  "tokens_in": 520,
+  "tokens_out": 1012
+ },
+ {
+  "id": "self-assessment-tax-returns/penalties#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.58,
+  "tokens_in": 408,
+  "tokens_out": 332
+ },
+ {
+  "id": "new-state-pension/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.28,
+  "tokens_in": 496,
+  "tokens_out": 829
+ },
+ {
+  "id": "new-state-pension/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.95,
+  "tokens_in": 562,
+  "tokens_out": 1052
+ },
+ {
+  "id": "new-state-pension/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 6.52,
+  "tokens_in": 356,
+  "tokens_out": 550
+ },
+ {
+  "id": "new-state-pension/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 13.73,
+  "tokens_in": 399,
+  "tokens_out": 958
+ },
+ {
+  "id": "child-benefit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.56,
+  "tokens_in": 471,
+  "tokens_out": 510
+ },
+ {
+  "id": "child-benefit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 15.96,
+  "tokens_in": 477,
+  "tokens_out": 1260
+ },
+ {
+  "id": "child-benefit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 17.83,
+  "tokens_in": 428,
+  "tokens_out": 1417
+ },
+ {
+  "id": "child-benefit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 29.05,
+  "tokens_in": 863,
+  "tokens_out": 2176
+ },
+ {
+  "id": "child-benefit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 16.09,
+  "tokens_in": 316,
+  "tokens_out": 1085
+ },
+ {
+  "id": "universal-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.82,
+  "tokens_in": 397,
+  "tokens_out": 494
+ },
+ {
+  "id": "universal-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.67,
+  "tokens_in": 511,
+  "tokens_out": 643
+ },
+ {
+  "id": "universal-credit/what-youll-get#2",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "gets the higher rate of the daily living part of Personal Independence Payment (PIP)",
+    "rewrite": "recibe la tasa más alta de la parte de actividades diarias del Personal Independence Payment (PIP)"
+   }
+  ],
+  "seconds": 69.55,
+  "tokens_in": 2555,
+  "tokens_out": 4975
+ },
+ {
+  "id": "universal-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 15.92,
+  "tokens_in": 1042,
+  "tokens_out": 774
+ },
+ {
+  "id": "universal-credit/what-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.04,
+  "tokens_in": 604,
+  "tokens_out": 221
+ },
+ {
+  "id": "universal-credit/what-youll-get#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.76,
+  "tokens_in": 441,
+  "tokens_out": 576
+ },
+ {
+  "id": "universal-credit/what-youll-get#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 34.22,
+  "tokens_in": 304,
+  "tokens_out": 2331
+ },
+ {
+  "id": "carers-allowance/eligibility#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.66,
+  "tokens_in": 291,
+  "tokens_out": 479
+ },
+ {
+  "id": "carers-allowance/eligibility#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 23.6,
+  "tokens_in": 806,
+  "tokens_out": 1840
+ },
+ {
+  "id": "carers-allowance/eligibility#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.76,
+  "tokens_in": 360,
+  "tokens_out": 425
+ },
+ {
+  "id": "carers-allowance/eligibility#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 148.89,
+  "tokens_in": 1454,
+  "tokens_out": 6938
+ },
+ {
+  "id": "carers-allowance/eligibility#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.08,
+  "tokens_in": 412,
+  "tokens_out": 327
+ },
+ {
+  "id": "carers-allowance/eligibility#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.96,
+  "tokens_in": 322,
+  "tokens_out": 264
+ },
+ {
+  "id": "pension-credit/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 8.51,
+  "tokens_in": 373,
+  "tokens_out": 397
+ },
+ {
+  "id": "pension-credit/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.0,
+  "tokens_in": 452,
+  "tokens_out": 336
+ },
+ {
+  "id": "pension-credit/what-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 14.16,
+  "tokens_in": 411,
+  "tokens_out": 713
+ },
+ {
+  "id": "pension-credit/what-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 47.53,
+  "tokens_in": 1158,
+  "tokens_out": 4057
+ },
+ {
+  "id": "pension-credit/what-youll-get#4",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "if your property is a leasehold",
+    "rewrite": "si tu propiedad está sujeta a un arrendamiento a largo plazo"
+   }
+  ],
+  "seconds": 19.77,
+  "tokens_in": 459,
+  "tokens_out": 1241
+ },
+ {
+  "id": "pension-credit/what-youll-get#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.87,
+  "tokens_in": 496,
+  "tokens_out": 797
+ },
+ {
+  "id": "pension-credit/what-youll-get#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 6.99,
+  "tokens_in": 403,
+  "tokens_out": 330
+ },
+ {
+  "id": "pension-credit/what-youll-get#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.22,
+  "tokens_in": 527,
+  "tokens_out": 418
+ },
+ {
+  "id": "maternity-pay-leave/pay#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 15.83,
+  "tokens_in": 573,
+  "tokens_out": 1412
+ },
+ {
+  "id": "maternity-pay-leave/pay#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.01,
+  "tokens_in": 340,
+  "tokens_out": 396
+ },
+ {
+  "id": "maternity-pay-leave/pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 8.07,
+  "tokens_in": 349,
+  "tokens_out": 401
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.34,
+  "tokens_in": 487,
+  "tokens_out": 709
+ },
+ {
+  "id": "statutory-sick-pay/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.29,
+  "tokens_in": 422,
+  "tokens_out": 682
+ },
+ {
+  "id": "national-minimum-wage-rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.44,
+  "tokens_in": 392,
+  "tokens_out": 853
+ },
+ {
+  "id": "national-minimum-wage-rates#1",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "Apprentices are entitled to the apprentice rate if they’re either:",
+    "rewrite": "Los aprendices tienen derecho a la tarifa de aprendiz si:"
+   }
+  ],
+  "seconds": 125.66,
+  "tokens_in": 750,
+  "tokens_out": 8319
+ },
+ {
+  "id": "national-minimum-wage-rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.81,
+  "tokens_in": 1426,
+  "tokens_out": 867
+ },
+ {
+  "id": "national-minimum-wage-rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.86,
+  "tokens_in": 362,
+  "tokens_out": 558
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.71,
+  "tokens_in": 433,
+  "tokens_out": 461
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 6.44,
+  "tokens_in": 367,
+  "tokens_out": 432
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.7,
+  "tokens_in": 384,
+  "tokens_out": 367
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 12.69,
+  "tokens_in": 1093,
+  "tokens_out": 992
+ },
+ {
+  "id": "winter-fuel-payment/how-much-youll-get#4",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you’re eligible you’ll get either:",
+    "rewrite": "Si recibe el pago correspondiente, recibirá una de estas cantidades:"
+   }
+  ],
+  "seconds": 9.79,
+  "tokens_in": 378,
+  "tokens_out": 400
+ },
+ {
+  "id": "cold-weather-payment#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.7,
+  "tokens_in": 670,
+  "tokens_out": 1076
+ },
+ {
+  "id": "cold-weather-payment#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.3,
+  "tokens_in": 315,
+  "tokens_out": 276
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.85,
+  "tokens_in": 341,
+  "tokens_out": 338
+ },
+ {
+  "id": "attendance-allowance/what-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.31,
+  "tokens_in": 578,
+  "tokens_out": 557
+ },
+ {
+  "id": "pip/how-much-youll-get#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.78,
+  "tokens_in": 352,
+  "tokens_out": 493
+ },
+ {
+  "id": "pip/how-much-youll-get#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.66,
+  "tokens_in": 459,
+  "tokens_out": 237
+ },
+ {
+  "id": "pip/how-much-youll-get#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 6.53,
+  "tokens_in": 475,
+  "tokens_out": 868
+ },
+ {
+  "id": "pip/how-much-youll-get#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 39.53,
+  "tokens_in": 527,
+  "tokens_out": 3308
+ },
+ {
+  "id": "pip/how-much-youll-get#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.22,
+  "tokens_in": 401,
+  "tokens_out": 301
+ },
+ {
+  "id": "marriage-allowance#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 15.04,
+  "tokens_in": 1130,
+  "tokens_out": 1396
+ },
+ {
+  "id": "marriage-allowance#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 23.89,
+  "tokens_in": 758,
+  "tokens_out": 1397
+ },
+ {
+  "id": "marriage-allowance#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 47.3,
+  "tokens_in": 497,
+  "tokens_out": 4127
+ },
+ {
+  "id": "marriage-allowance#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.45,
+  "tokens_in": 313,
+  "tokens_out": 373
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 27.24,
+  "tokens_in": 806,
+  "tokens_out": 1921
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 6.48,
+  "tokens_in": 552,
+  "tokens_out": 665
+ },
+ {
+  "id": "redundancy-your-rights/redundancy-pay#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 21.34,
+  "tokens_in": 589,
+  "tokens_out": 1769
+ },
+ {
+  "id": "income-tax-rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.15,
+  "tokens_in": 411,
+  "tokens_out": 568
+ },
+ {
+  "id": "income-tax-rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.44,
+  "tokens_in": 525,
+  "tokens_out": 440
+ },
+ {
+  "id": "income-tax-rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.91,
+  "tokens_in": 737,
+  "tokens_out": 779
+ },
+ {
+  "id": "income-tax-rates#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 17.02,
+  "tokens_in": 498,
+  "tokens_out": 1323
+ },
+ {
+  "id": "income-tax-rates#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 8.52,
+  "tokens_in": 486,
+  "tokens_out": 708
+ },
+ {
+  "id": "capital-gains-tax/rates#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.33,
+  "tokens_in": 354,
+  "tokens_out": 407
+ },
+ {
+  "id": "capital-gains-tax/rates#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.69,
+  "tokens_in": 340,
+  "tokens_out": 786
+ },
+ {
+  "id": "capital-gains-tax/rates#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 20.77,
+  "tokens_in": 1548,
+  "tokens_out": 2029
+ },
+ {
+  "id": "capital-gains-tax/rates#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "dropped",
+    "original": "You can see the rates and allowance for previous years.",
+    "rewrite": ""
+   }
+  ],
+  "seconds": 26.23,
+  "tokens_in": 612,
+  "tokens_out": 2190
+ },
+ {
+  "id": "inheritance-tax#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you give away your home to your children (including adopted, foster or stepchildren) or grandchildren your threshold can increase to £500,000.",
+    "rewrite": "Si deja su vivienda a sus hijos (incluidos los hijos adoptivos, los hijos de acogida y los hijastros) o a sus nietos, su umbral puede aumentar a £500,000."
+   }
+  ],
+  "seconds": 49.42,
+  "tokens_in": 657,
+  "tokens_out": 2900
+ },
+ {
+  "id": "inheritance-tax#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 28.42,
+  "tokens_in": 733,
+  "tokens_out": 2204
+ },
+ {
+  "id": "inheritance-tax#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 17.89,
+  "tokens_in": 515,
+  "tokens_out": 1769
+ },
+ {
+  "id": "driving-licence-fees#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 16.44,
+  "tokens_in": 585,
+  "tokens_out": 1457
+ },
+ {
+  "id": "driving-licence-fees#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.59,
+  "tokens_in": 438,
+  "tokens_out": 355
+ },
+ {
+  "id": "driving-licence-fees#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.05,
+  "tokens_in": 463,
+  "tokens_out": 305
+ },
+ {
+  "id": "driving-licence-fees#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.76,
+  "tokens_in": 465,
+  "tokens_out": 808
+ },
+ {
+  "id": "driving-licence-fees#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 12.71,
+  "tokens_in": 336,
+  "tokens_out": 720
+ },
+ {
+  "id": "driving-licence-fees#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.35,
+  "tokens_in": 437,
+  "tokens_out": 443
+ },
+ {
+  "id": "driving-licence-fees#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.49,
+  "tokens_in": 623,
+  "tokens_out": 747
+ },
+ {
+  "id": "driving-licence-fees#8",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 12.71,
+  "tokens_in": 604,
+  "tokens_out": 1126
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.07,
+  "tokens_in": 609,
+  "tokens_out": 887
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 13.99,
+  "tokens_in": 654,
+  "tokens_out": 1280
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 20.01,
+  "tokens_in": 519,
+  "tokens_out": 1492
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 8.24,
+  "tokens_in": 633,
+  "tokens_out": 898
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 8.99,
+  "tokens_in": 664,
+  "tokens_out": 960
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 14.57,
+  "tokens_in": 956,
+  "tokens_out": 1755
+ },
+ {
+  "id": "medicare/basics/costs/help/drug-costs#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.51,
+  "tokens_in": 730,
+  "tokens_out": 1074
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#0",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "You’ll apply for Medicare Savings Programs through your state.",
+    "rewrite": "Usted debe solicitar los Medicare Savings Programs por medio de su estado."
+   }
+  ],
+  "seconds": 36.62,
+  "tokens_in": 474,
+  "tokens_out": 3228
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.98,
+  "tokens_in": 433,
+  "tokens_out": 519
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.92,
+  "tokens_in": 975,
+  "tokens_out": 990
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 13.45,
+  "tokens_in": 657,
+  "tokens_out": 1177
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.1,
+  "tokens_in": 815,
+  "tokens_out": 583
+ },
+ {
+  "id": "medicare/basics/costs/help/medicare-savings-programs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.27,
+  "tokens_in": 616,
+  "tokens_out": 475
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.03,
+  "tokens_in": 339,
+  "tokens_out": 299
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 19.91,
+  "tokens_in": 1813,
+  "tokens_out": 3042
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#3",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "a doctor or certain other qualified mental health professional",
+    "rewrite": "un médico u otros profesionales de salud mental calificados"
+   }
+  ],
+  "seconds": 105.75,
+  "tokens_in": 1835,
+  "tokens_out": 7305
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.35,
+  "tokens_in": 597,
+  "tokens_out": 953
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.28,
+  "tokens_in": 839,
+  "tokens_out": 1032
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 12.12,
+  "tokens_in": 648,
+  "tokens_out": 1032
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 9.07,
+  "tokens_in": 551,
+  "tokens_out": 832
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.43,
+  "tokens_in": 565,
+  "tokens_out": 662
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 16.23,
+  "tokens_in": 818,
+  "tokens_out": 1380
+ },
+ {
+  "id": "medicare/basics/costs/medicare-costs/avoid-penalties#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.55,
+  "tokens_in": 1053,
+  "tokens_out": 846
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 28.16,
+  "tokens_in": 763,
+  "tokens_out": 2954
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 39.87,
+  "tokens_in": 1957,
+  "tokens_out": 3576
+ },
+ {
+  "id": "medicare/basics/costs/pay-premiums#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 14.36,
+  "tokens_in": 623,
+  "tokens_out": 992
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.73,
+  "tokens_in": 348,
+  "tokens_out": 379
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 8.46,
+  "tokens_in": 504,
+  "tokens_out": 776
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.29,
+  "tokens_in": 332,
+  "tokens_out": 649
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.05,
+  "tokens_in": 703,
+  "tokens_out": 730
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 31.56,
+  "tokens_in": 1466,
+  "tokens_out": 1359
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#7",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.45,
+  "tokens_in": 513,
+  "tokens_out": 622
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#8",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.15,
+  "tokens_in": 503,
+  "tokens_out": 345
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/get-more-coverage/joining-a-plan#9",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.2,
+  "tokens_in": 595,
+  "tokens_out": 354
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.99,
+  "tokens_in": 301,
+  "tokens_out": 312
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 78.37,
+  "tokens_in": 2353,
+  "tokens_out": 7589
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 11.12,
+  "tokens_in": 729,
+  "tokens_out": 1162
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 20.67,
+  "tokens_in": 844,
+  "tokens_out": 1690
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/medicare-basics/working-past-65#4",
+  "verdict": "changed",
+  "problems": [
+   {
+    "kind": "changed",
+    "original": "If you have other health insurance",
+    "rewrite": "Si tiene otra salud"
+   }
+  ],
+  "seconds": 42.07,
+  "tokens_in": 688,
+  "tokens_out": 3762
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.08,
+  "tokens_in": 356,
+  "tokens_out": 649
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.44,
+  "tokens_in": 460,
+  "tokens_out": 402
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.44,
+  "tokens_in": 498,
+  "tokens_out": 745
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 4.24,
+  "tokens_in": 415,
+  "tokens_out": 379
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#5",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.0,
+  "tokens_in": 730,
+  "tokens_out": 755
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/ready-to-sign-up-for-part-a-part-b#6",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 7.34,
+  "tokens_in": 465,
+  "tokens_out": 455
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 2.4,
+  "tokens_in": 271,
+  "tokens_out": 103
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 37.22,
+  "tokens_in": 1129,
+  "tokens_out": 3038
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 3.71,
+  "tokens_in": 412,
+  "tokens_out": 248
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 70.35,
+  "tokens_in": 3245,
+  "tokens_out": 7015
+ },
+ {
+  "id": "medicare/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 5.66,
+  "tokens_in": 388,
+  "tokens_out": 571
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#0",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 16.45,
+  "tokens_in": 885,
+  "tokens_out": 2088
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 16.4,
+  "tokens_in": 900,
+  "tokens_out": 1652
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#2",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 27.62,
+  "tokens_in": 741,
+  "tokens_out": 1658
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#3",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 10.49,
+  "tokens_in": 1157,
+  "tokens_out": 1257
+ },
+ {
+  "id": "medicare/health-drug-plans/part-d/basics/costs#4",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 16.1,
+  "tokens_in": 1067,
+  "tokens_out": 2043
+ },
+ {
+  "id": "medicare/providers-services/claims-appeals-complaints/appeals/original-medicare#1",
+  "verdict": "same",
+  "problems": [],
+  "seconds": 14.84,
+  "tokens_in": 694,
+  "tokens_out": 1173
+ }
+]

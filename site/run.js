@@ -1,4 +1,5 @@
 import { settled } from "./reading.js";
+import { words } from "./words.js";
 
 export const CHECKER = "condition_checker";
 
@@ -22,7 +23,7 @@ export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
     asked = true;
     const rewrite = String(args?.rewrite ?? "").trim();
     if (!rewrite) {
-      reading.hold(id, "The writer handed over an empty rewrite.");
+      reading.hold(id, words(reading.page.lang).emptyRewrite);
       return { answer: "held" };
     }
     const offered = reading.proposeRewrite(id, rewrite);
@@ -30,7 +31,7 @@ export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
     const answered = (text) => {
       const said = verdictOf(text);
       if (said) reading.recordCheck(id, said.verdict, said.problems);
-      else reading.settle(id, run, { by: "unchecked", message: `The second agent’s answer couldn’t be read, so this part keeps ${reading.page.publisher}’s words.` });
+      else reading.settle(id, run, { by: "unchecked", message: words(reading.page.lang).unreadable(reading.page.publisher) });
     };
     return { request: reading.checkerRequest(id), answered: verdictInAnswer ? answered : undefined };
   };
@@ -60,4 +61,65 @@ async function runOnce(engine, reading, id, style, signal, borrowed) {
 export async function readPart(engine, reading, id, style, signal, { borrowed = false } = {}) {
   await runOnce(engine, reading, id, style, signal, borrowed);
   if (reading.find(id)?.state === "writing") await runOnce(engine, reading, id, style, signal, borrowed);
+}
+
+const asking = new WeakMap();
+
+function consentOf(engine) {
+  if (asking.has(engine)) return asking.get(engine);
+  const consent = { open: 0, listeners: new Set() };
+  const ask = engine.requestConsent.bind(engine);
+  const tell = () => consent.listeners.forEach((listener) => listener(consent.open > 0));
+  engine.requestConsent = async (info) => {
+    if (consent.open++ === 0) tell();
+    try {
+      return await ask(info);
+    } finally {
+      if (--consent.open === 0) tell();
+    }
+  };
+  asking.set(engine, consent);
+  return consent;
+}
+
+function timeLimit(seconds, consent) {
+  const stop = new AbortController();
+  let left = seconds * 1000;
+  let since = 0;
+  let timer = null;
+  const count = () => {
+    since = Date.now();
+    timer = setTimeout(() => stop.abort(Object.assign(new Error("slow"), { slow: true })), left);
+  };
+  const pause = () => {
+    clearTimeout(timer);
+    left -= Date.now() - since;
+  };
+  const asked = (open) => (open ? pause() : count());
+  consent.listeners.add(asked);
+  if (!consent.open) count();
+  return {
+    signal: stop.signal,
+    over: new Promise((_, fail) => stop.signal.addEventListener("abort", () => fail(stop.signal.reason), { once: true })),
+    clear: () => {
+      clearTimeout(timer);
+      consent.listeners.delete(asked);
+    },
+  };
+}
+
+export async function readWithin(engine, reading, id, style, run, { seconds, read }) {
+  const say = words(reading.page.lang);
+  const publisher = reading.page.publisher;
+  const limit = timeLimit(seconds, consentOf(engine));
+  try {
+    await Promise.race([read(engine, id, style, limit.signal), limit.over]);
+    reading.settle(id, run, { by: "unchecked", message: say.stopped(say.keeps(publisher)) });
+  } catch (error) {
+    reading.settle(id, run, error.slow
+      ? { by: "slow", message: say.slow(seconds, say.keeps(publisher)) }
+      : { by: "error", message: say.failed(String(error.message || error).slice(0, 200), publisher) });
+  } finally {
+    limit.clear();
+  }
 }

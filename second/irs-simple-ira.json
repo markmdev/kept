@@ -1,0 +1,29 @@
+{
+ "source": "https://www.irs.gov/retirement-plans/simple-ira-withdrawal-and-transfer-rules",
+ "title": "SIMPLE IRA withdrawal and transfer rules",
+ "publisher": "IRS.gov",
+ "updated": "2026-11-17",
+ "copied": "2026-12-01",
+ "sections": [
+  {
+   "heading": "Withdrawals from SIMPLE IRAs",
+   "text": "Generally, you have to pay income tax on any amount you withdraw from your SIMPLE IRA. You may also have to pay an additional tax of 10% or 25% on the amount you withdraw unless you are at least age 59½ or you qualify for another exception."
+  },
+  {
+   "heading": "Additional taxes",
+   "text": "- 10% tax\n  You have to pay a 10% additional tax on the taxable amount you withdraw from your SIMPLE IRA if you are under age 59½ when you withdraw the money unless you qualify for another exception to this tax. In some cases, this tax is increased to 25%.\n- 25% tax\n  The amount of the additional tax you have to pay increases from 10% to 25% if you make the withdrawal within 2 years from when you first participated in your employer's SIMPLE IRA plan."
+  },
+  {
+   "heading": "Exceptions to additional taxes",
+   "text": "You don’t have to pay additional taxes if you are age 59½ or older when you withdraw the money from your SIMPLE IRA. You also don’t have to pay additional taxes if, for example:\n\n- Your withdrawal is not more than:\n  - Your unreimbursed medical expenses that exceed 10% of your adjusted gross income (7.5% if your spouse is age 65 or older),\n  - Your cost for your medical insurance while unemployed,\n  - Your qualified higher education expenses, or\n  - The amount to buy, build or rebuild a first home\n- Your withdrawal is in the form of an annuity\n- Your withdrawal is a qualified reservist distribution\n- You are disabled\n- You are the beneficiary of a deceased SIMPLE IRA owner\n- The withdrawal is the result of an IRS levy"
+  },
+  {
+   "heading": "Transfers from SIMPLE IRAs",
+   "text": "You may be able to transfer money in a tax-free rollover from your SIMPLE IRA to another IRA (except a Roth IRA) or to an employer-sponsored retirement plan (such as a 401(k), 403(b), or governmental 457(b) plan). However, during the 2-year period beginning when you first participated in your employer's SIMPLE IRA plan, you can only transfer money to another SIMPLE IRA. Otherwise, you are considered to have withdrawn the amount transferred and you will have to:\n\n- include the amount in your gross income, and\n- pay an additional 25% tax on this amount, unless you are at least age 59½ at the time of the transfer or you qualify for another exception (see above) to the additional tax.\n\nAfter the 2-year period, you can make tax-free rollovers from SIMPLE IRAs to other types of non-Roth IRAs, or to an employer-sponsored retirement plan. You can also roll over money into a Roth IRA after the 2-year period, but must include any untaxed money rolled over in your income."
+  },
+  {
+   "heading": "Transfers to SIMPLE IRAs",
+   "text": "Previously, a SIMPLE IRA could only accept transfers from another SIMPLE IRA plan. A new law in 2015 now allows a SIMPLE IRA to also accept transfers from traditional and SEP IRAs, as well as from employer-sponsored retirement plans, such as a 401(k), 403(b), or 457(b) plan. However, the following restrictions apply:\n\n- SIMPLE IRAs may not accept rollovers from Roth IRAs or designated Roth accounts of employer-sponsored plans.\n- The change applies only to rollovers made after the two-year period beginning on the date the participant first participated in their employer’s SIMPLE IRA plan.\n- The new law only applies to transfers to SIMPLE IRAs made after December 18, 2015, the date of enactment.\n- The one-per-year limitation that applies to IRA-to-IRA rollovers also applies to rollovers from a traditional IRA, SIMPLE IRA, or SEP IRA into a SIMPLE IRA."
+  }
+ ]
+}

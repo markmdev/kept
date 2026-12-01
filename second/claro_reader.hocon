@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "description": "Reads one part of a Medicare.gov page in plain English or Spanish, with a writer and a second agent borrowed from Kept. This page's own code checks every rewrite they hand back before anything is shown.",
+        "description": "Reads one part of an IRS.gov page in Spanish or plain English, with a writer and a second agent borrowed from Kept. This page's own code checks every rewrite they hand back before anything is shown.",
         "sample_queries": [
             "Section s1. Style: Spanish."
         ]
@@ -14,7 +14,7 @@
     "max_steps": 3,
 
     "link_labels": {
-        "KEPT_ORIGIN/plain_words": "Kept’s plain-language agents"
+        "KEPT_ORIGIN/plain_words": "Los agentes de lenguaje sencillo de Kept"
     },
 
     "tools": [

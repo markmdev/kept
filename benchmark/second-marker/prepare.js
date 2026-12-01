@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { PAGE_CHECKER } from "../../site/measure.js";
-import { checks, labels, sections, verdicts } from "../load.js";
+import { checks, labels, runs, sections, verdicts } from "../load.js";
 
 export const SEED = 20261201;
 export const SAMPLE = 100;
@@ -35,7 +35,8 @@ const rewriteOf = (run, id) => JSON.parse(readFileSync(new URL(`../rewrites/${ru
 
 export function prepare() {
   const real = new Set(labels.filter((l) => l.real).map((l) => `${l.run} ${l.id}`));
-  const read = checks.filter((c) => c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured);
+  const english = new Set(runs.filter((r) => r.language === "en").map((r) => r.run));
+  const read = checks.filter((c) => english.has(c.run) && c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured);
   const all = read.flatMap((c) => verdicts(c.file).map((v) => {
     const isReal = real.has(`${c.run} ${v.id}`);
     return { run: c.run, section: v.id, checker: v.verdict, group: isReal ? GROUPS.real : v.verdict === "changed" ? GROUPS.alarm : GROUPS.rest, label: isReal ? "yes" : "no" };

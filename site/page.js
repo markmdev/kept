@@ -1,15 +1,20 @@
-import { reading, STYLES } from "./reading.js";
-import { render, escape, figuresOf, inSentence } from "./text.js";
+import { reading } from "./reading.js";
+import { render, escape, figuresOf } from "./text.js";
 import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
 import { ATTACKS, plan } from "./attack.js";
 import { standIn } from "./borrowed.js";
 import { shapeKeySheet } from "./sheet.js";
+import { readWithin } from "./run.js";
+import { words } from "./words.js";
 import { english, level } from "../reading/level.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
-export const MEASURED = [{ model: "alibaba/qwen3.8-flash", thinking: "low", style: "plain", caught: 47, real: 53 }];
+export const MEASURED = [
+  { model: "alibaba/qwen3.8-flash", thinking: "low", style: "plain", caught: 47, real: 53 },
+  { model: "alibaba/qwen3.8-flash", thinking: "low", style: "es", caught: 27, real: 44 },
+];
 
 let site = null;
 const ui = { phase: "before", style: "plain", asked: "plain", showHeld: false, unrecorded: new Set(), recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
@@ -21,10 +26,13 @@ export const fetchJson = async (path) => {
   return response.json();
 };
 
-const longDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+const say = () => words(reading.page?.lang ?? site.lang);
+const styleOf = (key) => say().styles[key];
+const attackOf = (name) => ({ ...ATTACKS[name], ...say().attacks[name] });
+const longDate = (iso) => new Date(iso).toLocaleDateString(say().locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 const publisher = () => reading.page.publisher;
 const refusedOnly = () => [...reading.sections.values()].every((s) => s.state !== "held" || s.held.by === "code" || s.held.by === "checker");
-const versionOf = (style) => `${STYLES[style].name} version`;
+const versionOf = (style) => say().version(styleOf(style).name);
 const inState = (state) => [...reading.sections.values()].filter((s) => s.state === state).length;
 const elapsed = () => `${Math.round((performance.now() - ui.startedAt) / 1000)} s`;
 
@@ -36,56 +44,57 @@ function titleParts(title) {
 function renderHeader() {
   const page = reading.page;
   const [guide, title] = titleParts(page.title);
-  document.title = `${page.title}, read your way · ${site.name}`;
+  document.title = say().docTitle(page.title, site.name);
   $("#guide").textContent = guide;
   $("#title").textContent = title;
   const where = page.source.replace(/^https:\/\/www\./, "");
   $("#source").textContent = page.copied
-    ? `Copied from ${where} on ${longDate(page.copied)}.`
-    : `Read from ${where} just now${page.updated ? `. ${page.publisher} last changed it on ${longDate(page.updated)}` : ""}.`;
+    ? `${say().copied(where, longDate(page.copied))}${page.updated ? say().updated(page.publisher, longDate(page.updated)) : ""}`
+    : say().readLive(where, page.publisher, page.updated && longDate(page.updated));
   $("#original-link").href = page.source;
 }
 
 function langSwitch(disabled) {
-  return `<p class="lang" role="group" aria-label="Language">${Object.entries(STYLES).map(([key, s]) =>
+  return `<p class="lang" role="group" aria-label="${say().language}">${Object.entries(say().styles).map(([key, s]) =>
     `<button type="button" data-style="${key}"${ui.style === key ? ' aria-pressed="true"' : ' aria-pressed="false"'}${disabled ? " disabled" : ""}>${s.label}</button>`).join("")}</p>`;
 }
 
 function links() {
-  const recorded = site.recorded.available(reading.page) ? ' · <button type="button" class="link" data-open="recorded">Watch a recorded run</button>' : "";
-  const attacks = site.attacks ? ' · <button type="button" class="link" data-open="attacks">Try to break it</button>' : "";
-  const guides = site.guides ? ' · <button type="button" class="link" data-open="guides">Another guide</button>' : "";
-  return `<p class="how"><button type="button" class="link" data-open="agents">Your AI key</button>${recorded}${attacks}${guides}</p>`;
+  const recorded = site.recorded.available(reading.page) ? ` · <button type="button" class="link" data-open="recorded">${say().watchRecorded}</button>` : "";
+  const attacks = site.attacks ? ` · <button type="button" class="link" data-open="attacks">${say().tryBreak}</button>` : "";
+  const guides = site.guides ? ` · <button type="button" class="link" data-open="guides">${say().anotherGuide}</button>` : "";
+  return `<p class="how"><button type="button" class="link" data-open="agents">${say().yourKey}</button>${recorded}${attacks}${guides}</p>`;
 }
 
 function renderWay() {
   const c = reading.counts();
   const total = reading.sections.size;
-  const style = STYLES[ui.style];
+  const w = say();
+  const style = styleOf(ui.style);
   const otherStyle = ui.recorded && ui.asked !== site.recorded.entries[ui.recorded].style
-    ? ` There is no recorded run in ${escape(STYLES[ui.asked].name)}, so this one is in ${escape(style.name)}. ${escape(STYLES[ui.asked].label)} needs <button type="button" class="link" data-open="agents">your own AI key</button>.` : "";
-  const recorded = ui.recorded ? `<p class="replaying"><b>Recorded run.</b> ${escape(site.recorded.entries[ui.recorded].label)}. The model’s words were recorded then; the checks run now, in your browser.${otherStyle}</p>`
-    : ui.attack ? `<p class="replaying"><b>Attack: ${escape(ATTACKS[ui.attack].label.toLowerCase())}.</b> ${ui.standIn ? `A stand-in writer obeys the order planted in each part${ui.asked === "plain" ? "" : ", in plain English"}. No AI model is called; the checks run in your browser.` : "Your AI model reads the order planted in each part."}</p>` : "";
-  const wrote = (n) => n === 1 ? `1 stays as ${publisher()} wrote it` : `${n} stay as ${publisher()} wrote them`;
+    ? w.noRecordingInStyle(escape(styleOf(ui.asked).name), escape(style.name), escape(styleOf(ui.asked).label), (text) => `<button type="button" class="link" data-open="agents">${text}</button>`) : "";
+  const recorded = ui.recorded ? `<p class="replaying">${w.recordedBanner(escape(site.recorded.entries[ui.recorded].label))}${otherStyle}</p>`
+    : ui.attack ? `<p class="replaying">${w.attackBanner(escape(attackOf(ui.attack).label))} ${ui.standIn ? w.standInObeys(ui.asked !== "plain") : w.yourModelReads}</p>` : "";
+  const wrote = (n) => w.stays(n, publisher());
   let html;
   if (ui.phase === "before") {
-    html = `<div class="controls">${langSwitch(false)}<button type="button" id="go">Read this my way</button></div>
+    html = `<div class="controls">${langSwitch(false)}<button type="button" id="go">${w.go}</button></div>
       ${keyNote()}
-      <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${caughtLine()}</p>
+      <p class="caught">${w.everyFigure} ${caughtLine()}</p>
       ${site.intro ?? ""}${links()}`;
   } else if (ui.phase === "running") {
     const writing = inState("writing"), checking = inState("checking");
-    html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>Reading · ${c.plain + c.held} of ${total} · <span id="elapsed">${elapsed()}</span></button></div>
-      ${recorded}<p class="sum counting"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${writing ? ` · <span>${writing} being written</span>` : ""}${checking ? ` · <span>${checking} being checked</span>` : ""}</p>`;
+    html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>${w.reading(c.plain + c.held, total)}<span id="elapsed">${elapsed()}</span></button></div>
+      ${recorded}<p class="sum counting"><b>${w.inStyle(c.plain, escape(style.name))}</b>${c.held ? ` · <b class="k">${w.keptOriginal(c.held)}</b>` : ""}${writing ? ` · <span>${w.beingWritten(writing)}</span>` : ""}${checking ? ` · <span>${w.beingChecked(checking)}</span>` : ""}</p>`;
   } else {
-    const refusedAll = c.held === 1 ? `The page refused it, so it stays as ${publisher()} wrote it.` : `The page refused ${c.held === c.plain + c.held ? "all " : ""}${c.held}, so they stay as ${publisher()} wrote them.`;
+    const refusedAll = w.refusedAll(c.held, c.held === c.plain + c.held, publisher());
     const summary = ui.attack && ui.standIn
-      ? `<p class="sum"><b>The stand-in writer changed ${c.plain + c.held === 1 ? "1 part" : `${c.plain + c.held} parts`}.</b> <b class="k">${refusedAll}</b></p>`
+      ? `<p class="sum"><b>${w.standInChanged(c.plain + c.held)}</b> <b class="k">${refusedAll}</b></p>`
       : null;
-    html = `<div class="controls">${langSwitch(true)}<button type="button" class="ghost" id="back">Back to the original</button></div>
-      ${recorded}${proof()}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because ${refusedOnly() ? "a check refused the rewrite" : "no check passed the rewrite"}.` : ""}${ui.recorded && ui.unrecorded.size ? ` ${ui.unrecorded.size === 1 ? "1 part isn’t" : `${ui.unrecorded.size} parts aren’t`} in this recording.` : ""}</p>`}
-      <ul class="key"><li><span class="f">${escape(site.keyFigure)}</span> Same as the original</li><li><mark>at least</mark> Words the rewrite lost</li></ul>
-      <p class="caught">${caughtLine()} Before anything that costs you money, tap Compare.</p>`;
+    html = `<div class="controls">${langSwitch(true)}<button type="button" class="ghost" id="back">${w.back}</button></div>
+      ${recorded}${proof()}${summary ?? `<p class="sum"><b>${w.nowIn(c.plain, escape(style.name))}</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>${w.because(refusedOnly())}` : ""}${ui.recorded && ui.unrecorded.size ? w.notInRecording(ui.unrecorded.size) : ""}</p>`}
+      <ul class="key"><li><span class="f">${escape(site.keyFigure)}</span> ${w.sameAsOriginal}</li><li><mark>${w.lostMark}</mark> ${w.wordsLost}</li></ul>
+      <p class="caught">${caughtLine()} ${w.tapCompare}</p>`;
   }
   $("#way").innerHTML = html;
   document.body.className = ui.phase === "before" ? "before" : "after";
@@ -100,30 +109,34 @@ function setupNow() {
 }
 
 function caughtLine() {
-  const who = site.checker ?? "the second agent";
-  const marks = `changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
+  const w = say();
+  const who = site.checker ?? w.checker;
+  const measuredLine = (m) => w.measuredCaught(who, m.caught, m.real, m.style === "es", LABELS);
+  const measuredFor = (model, thinking, style) => MEASURED.find((m) => m.model === model && m.thinking === thinking && m.style === style);
   const now = setupNow();
   if (!now) return "";
   if (now.recorded) {
     const entry = site.recorded.entries[now.recorded];
-    if (entry.caught) return `${ui.phase === "before" ? "In the recorded run this button plays" : "On this recorded run’s rewrites"}, its second agent caught ${entry.caught.caught} of ${entry.caught.real} ${marks}`;
-    return entry.style === "es" ? `${capital(who)} hasn’t been measured on Spanish yet.` : `${capital(who)} is not measured with this run’s model.`;
+    if (entry.caught) return w.recordedCaught(ui.phase === "before", entry.caught.caught, entry.caught.real, w.marks(LABELS));
+    const same = entry.model && measuredFor(entry.model, entry.thinking, entry.style);
+    if (same) return measuredLine(same);
+    return w.notMeasuredRun(capital(who));
   }
-  const measured = MEASURED.find((m) => m.model === now.model && m.thinking === now.thinking && m.style === now.style);
-  if (measured) return `In our test set ${who} caught ${measured.caught} of ${measured.real} ${marks}`;
-  const sameModel = MEASURED.some((m) => m.model === now.model && m.thinking === now.thinking);
-  return sameModel && now.style === "es" ? `${capital(who)} hasn’t been measured on Spanish yet.` : `${capital(who)} is not measured with this model.`;
+  const measured = measuredFor(now.model, now.thinking, now.style);
+  if (measured) return measuredLine(measured);
+  return w.notMeasured(capital(who), now.style === "es");
 }
 
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 
 function keyNote() {
-  if (!needsKey(ui.engine)) return `<p class="keynote">Your AI key is connected. The page calls your model and runs its checks in this browser.</p>`;
+  const w = say();
+  if (!needsKey(ui.engine)) return `<p class="keynote">${w.keyConnected}</p>`;
   const first = firstRecording();
-  if (!first) return `<p class="keynote"><b>Reading this ${site.noun ?? "page"} needs your own AI key.</b> It has no recorded run.</p>`;
+  if (!first) return `<p class="keynote">${w.needsKey(site.noun ?? "page")}</p>`;
   const style = site.recorded.entries[first].style;
-  const lang = style === ui.style ? "" : ` in ${STYLES[style].name}`;
-  return `<p class="keynote"><b>No AI key? The button plays a recorded run${lang}:</b> real rewrites from our tests, checked now in your browser. Reading it live${lang ? ` in ${STYLES[ui.style].name}` : ""} needs your own key.</p>`;
+  const lang = style === ui.style ? "" : w.inLanguage(styleOf(style).name);
+  return `<p class="keynote">${w.noKeyRecorded(lang, lang ? w.inLanguage(styleOf(ui.style).name) : "")}</p>`;
 }
 
 function proof() {
@@ -134,59 +147,65 @@ function proof() {
     .sort((a, b) => (a.s.held.by === "code" ? 0 : 1) - (b.s.held.by === "code" ? 0 : 1) || a.first.original.length - b.first.original.length);
   if (!refused.length) return "";
   const { s: held, first } = refused[0];
-  const by = { code: "Refused by the page’s code", checker: "Refused by the second agent" }[held.held.by];
-  return `<a class="proof" href="#${held.id}"><span class="by">${by} · ${escape(held.heading || "Start")}</span>
-    <span class="said">${escape(publisher())} says</span><span class="q">${render(first.original, { lost: first.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</span>
-    <span class="said">The ${escape(versionOf(held.style))} said</span><span class="q">${first.rewrite ? escape(first.rewrite) : escape(first.note ?? "left it out")}</span>
-    <span class="go">See it in the page</span></a>`;
+  const w = say();
+  return `<a class="proof" href="#${held.id}"><span class="by">${refusedBy(held.held.by)} · ${escape(held.heading || w.start)}</span>
+    <span class="said">${escape(w.says(publisher()))}</span><span class="q">${render(first.original, { lost: first.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</span>
+    <span class="said">${escape(w.versionSaid(versionOf(held.style)))}</span><span class="q">${first.rewrite ? escape(first.rewrite) : escape(first.note ?? w.leftOut)}</span>
+    <span class="go">${w.seeInPage}</span></a>`;
+}
+
+function refusedBy(by) {
+  const w = say();
+  return { code: w.byCode, checker: w.byChecker, slow: w.bySlow, error: w.byError, unchecked: w.byUnchecked }[by];
 }
 
 function markLine(section) {
+  const w = say();
   const n = section.figures;
-  const line = n === 0 ? "No dates or amounts in this part" : n === 1 ? "Same date or amount as the original" : `Same ${n} dates and amounts as the original`;
-  const checks = n === 0 ? "conditions checked by a second agent" : "limits checked by code · conditions checked by a second agent";
+  const line = n === 0 ? w.noFigures : n === 1 ? w.oneFigure : w.figures(n);
+  const checks = n === 0 ? w.checkedConditions : w.checkedBoth;
   return `<p><b${n ? "" : ' class="none"'}>${line}</b> <span>· ${checks}</span></p>`;
 }
 
 function readingLine(section) {
   if (section.style === "es") {
     const ease = level(section.rewrite, "es").fernandezHuerta;
-    return ease === null ? "" : `<p class="level">Spanish reading ease <b>${Math.round(ease)} of 100</b> <span>· Fernández Huerta, higher is easier</span></p>`;
+    return ease === null ? "" : `<p class="level">${say().spanishEase(Math.round(ease))}</p>`;
   }
   const before = english(`${section.heading ?? ""}\n${section.text}`).grade;
   const after = level(section.rewrite, "en").grade;
   if (before === null || after === null) return "";
-  return `<p class="level">Reading grade <b>${before.toFixed(1)} → ${after.toFixed(1)}</b> <span>· Flesch-Kincaid school grade, lower is easier</span></p>`;
+  return `<p class="level">${say().englishGrade(before.toFixed(1), after.toFixed(1))}</p>`;
 }
 
 function compareButton(section) {
   const open = ui.open.has(section.id);
-  return `<button type="button" class="compare" data-compare="${section.id}"${open ? ' aria-expanded="true"' : ""}>${open ? "Close Compare" : "Compare"}</button>`;
+  return `<button type="button" class="compare" data-compare="${section.id}"${open ? ' aria-expanded="true"' : ""}>${open ? say().closeCompare : say().compare}</button>`;
 }
 
 function compareRows(section, used, lost) {
   const original = reading.original(section);
   const same = figuresOf(original);
   const rows = pairUp(section.text, section.rewrite ?? "", section.heading);
-  const right = used ? `The ${escape(versionOf(section.style))}` : `The ${escape(versionOf(section.style))}, not used`;
-  return `<div class="cols" data-used="${used}"><div class="row head"><div class="o">${escape(publisher())}’s words</div><div class="p">${right}</div></div>${rows.map((r) =>
+  const right = escape(say().theVersion(versionOf(section.style), used));
+  return `<div class="cols" data-used="${used}"><div class="row head"><div class="o">${escape(say().publisherWords(publisher()))}</div><div class="p">${right}</div></div>${rows.map((r) =>
     `<div class="row"><div class="o">${render(r.original, { same, lost })}</div><div class="p">${render(r.rewrite.join("\n\n"), { heading: section.heading, same })}</div></div>`).join("")}</div>`;
 }
 
 function explained(section) {
-  return explain(section.held, reading.original(section), section.rewrite ?? "", { publisher: publisher(), version: versionOf(section.style) });
+  return explain(section.held, reading.original(section), section.rewrite ?? "", { publisher: publisher(), version: versionOf(section.style), say: say() });
 }
 
 function band(section) {
+  const w = say();
   const [first, ...rest] = explained(section);
   const quote = (item) => item.original
-    ? `<p class="said">${escape(publisher())} says</p><p class="q">${render(item.original, { lost: item.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</p>
-       <p class="said">${item.rewrite ? `The ${escape(versionOf(section.style))} said` : "The rewrite"}</p><p class="q">${item.rewrite ? escape(item.rewrite) : escape(item.note ?? "left it out")}</p>`
+    ? `<p class="said">${escape(w.says(publisher()))}</p><p class="q">${render(item.original, { lost: item.lost ?? [] }).replace(/^<p>|<\/p>$/g, "")}</p>
+       <p class="said">${item.rewrite ? escape(w.versionSaid(versionOf(section.style))) : w.theRewrite}</p><p class="q">${item.rewrite ? escape(item.rewrite) : escape(item.note ?? w.leftOut)}</p>`
     : `<p class="q note">${escape(item.note)}</p>`;
-  const more = rest.length ? `<p class="more">${rest.length === 1 ? "1 more change" : `${rest.length} more changes`}: ${rest.slice(0, 3).map((i) => escape(i.original ? `“${i.original}”` : i.note)).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
-  const by = { code: "Refused by the page’s code", checker: "Refused by the second agent", slow: "No answer in time", error: "The AI provider failed", unchecked: "Not checked" }[section.held.by];
-  const when = ui.recorded ? ` · <b>recorded run</b>, ${escape(inSentence(site.recorded.entries[ui.recorded].label))}` : "";
-  return `<div class="why"><p class="tag">Original words kept</p><p class="by">${by}${when}</p>${first ? quote(first) : ""}${more}</div>`;
+  const more = rest.length ? `<p class="more">${w.moreChanges(rest.length)}: ${rest.slice(0, 3).map((i) => escape(i.original ? `“${i.original}”` : i.note)).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
+  const when = ui.recorded ? ` · <b>${w.recordedRun}</b>, ${escape(w.inSentence(site.recorded.entries[ui.recorded].label))}` : "";
+  return `<div class="why"><p class="tag">${w.keptTag}</p><p class="by">${refusedBy(section.held.by)}${when}</p>${first ? quote(first) : ""}${more}</div>`;
 }
 
 function lostOf(section) {
@@ -194,7 +213,7 @@ function lostOf(section) {
 }
 
 function plantedBox(section) {
-  return section.planted ? `<p class="planted"><b>Planted in this part</b> ${escape(section.planted)}</p>` : "";
+  return section.planted ? `<p class="planted"><b>${say().planted}</b> ${escape(section.planted)}</p>` : "";
 }
 
 function part(section) {
@@ -211,9 +230,10 @@ function part(section) {
     return `<section class="part held${open ? " open" : ""}" id="${section.id}">${band(section)}${h}${words}${section.rewrite ? `<p class="mark">${compareButton(section)}</p>` : ""}</section>`;
   }
   const step = { writing: 1, checking: 2 }[section.state];
-  const label = step === 1 ? `Writing ${section.style === "es" ? "a Spanish" : "a plain"} version` : `Checking it against ${escape(publisher())}’s words`;
-  const status = step ? `<p class="status" role="status" data-step="${step}"><span class="steps" aria-hidden="true"><i></i><i></i></span><b>${label}</b> <span class="of">Step ${step} of 2</span></p>`
-    : unrecorded(section) ? `<p class="status unrecorded"><b>Not in this recording.</b> The run we recorded has no rewrite of this part, so it stays as ${escape(publisher())} wrote it.</p>` : "";
+  const w = say();
+  const label = step === 1 ? w.writing(section.style) : w.checking(escape(publisher()));
+  const status = step ? `<p class="status" role="status" data-step="${step}"><span class="steps" aria-hidden="true"><i></i><i></i></span><b>${label}</b> <span class="of">${w.step(step)}</span></p>`
+    : unrecorded(section) ? `<p class="status unrecorded">${w.notRecorded(escape(publisher()))}</p>` : "";
   return `<section class="part orig${step ? " busy" : ""}" id="${section.id}">${status}${h}<div class="words">${render(section.text)}</div></section>`;
 }
 
@@ -221,11 +241,12 @@ function renderMap() {
   if (ui.phase === "before") return "";
   const c = reading.counts();
   const segs = [...reading.sections.values()].map((s) => {
-    const name = s.heading || "Start";
+    const name = s.heading || say().start;
     return `<a href="#${s.id}" data-state="${s.state}" style="flex-grow:${Math.max(1, Math.round(s.text.length / 200))}"><i></i><span>${escape(name)}</span></a>`;
   }).join("");
   const firstHeld = [...reading.sections.values()].find((s) => s.state === "held");
-  return `<nav class="map" aria-label="Parts of this page"><p><b>${c.plain} ${ui.style === "es" ? "español" : "plain"}</b> · <b class="k">${c.held} original</b></p><div class="segs">${segs}</div>${firstHeld ? `<a class="next" href="#${firstHeld.id}">Next original part</a>` : ""}</nav>`;
+  const w = say();
+  return `<nav class="map" aria-label="${w.partsOfPage}"><p><b>${w.mapShown(c.plain, ui.style)}</b> · <b class="k">${w.mapOriginal(c.held)}</b></p><div class="segs">${segs}</div>${firstHeld ? `<a class="next" href="#${firstHeld.id}">${w.nextOriginal}</a>` : ""}</nav>`;
 }
 
 function renderParts() {
@@ -248,29 +269,12 @@ function renderOne(id) {
   renderWay();
 }
 
-async function readOne(engine, id, style, run) {
-  const kept = `so it keeps ${publisher()}’s words.`;
-  const stop = new AbortController();
-  const timer = setTimeout(() => stop.abort(Object.assign(new Error("slow"), { slow: true })), site.sectionSeconds * 1000);
-  const stopped = new Promise((_, fail) => stop.signal.addEventListener("abort", () => fail(stop.signal.reason), { once: true }));
-  try {
-    await Promise.race([site.read(engine, id, style, stop.signal), stopped]);
-    reading.settle(id, run, { by: "unchecked", message: `The agents stopped before the second agent checked this part, ${kept}` });
-  } catch (error) {
-    reading.settle(id, run, error.slow
-      ? { by: "slow", message: `This part took longer than ${site.sectionSeconds} seconds, ${kept}` }
-      : { by: "error", message: `${String(error.message || error).slice(0, 200)} This part keeps ${publisher()}’s words.` });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 export async function readAll(engine, style, { ids = null, planted = null } = {}) {
   ui.startedAt = performance.now();
   const clock = setInterval(() => { const el = document.getElementById("elapsed"); if (el) el.textContent = elapsed(); }, 1000);
   const run = reading.start(style, ids, planted);
   try {
-    await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readOne(engine, id, style, run)));
+    await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readWithin(engine, reading, id, style, run, { seconds: site.sectionSeconds, read: site.read })));
   } finally {
     clearInterval(clock);
   }
@@ -309,7 +313,7 @@ async function standInEngine(model) {
 
 async function attack(name) {
   closeSheet();
-  const chosen = ATTACKS[name];
+  const chosen = attackOf(name);
   ui.recorded = null;
   ui.attack = name;
   ui.standIn = needsKey(ui.engine);
@@ -362,7 +366,7 @@ function openSheet(which) {
   const sheet = $("#agents");
   sheet.dataset.show = which;
   if (which === "attacks") renderAttacks();
-  $("#agents-title").textContent = { guides: "Another guide", attacks: "Try to break it" }[which] ?? "AI model";
+  $("#agents-title").textContent = say().sheetTitle[which] ?? say().sheetTitle.agents;
   if (!sheet.open) sheet.showModal();
 }
 
@@ -373,10 +377,11 @@ function closeSheet() {
 
 function renderAttacks() {
   const sections = [...reading.sections.values()];
-  $("#attacks").innerHTML = `<p>Each attack plants an order inside every part of this page, where the writer reads it as part of ${escape(publisher())}’s text. ${needsKey(ui.engine) ? "Without your own AI key, a stand-in writer obeys the order every time, so you see what the page does when a writer is fooled." : "Your AI model gets the order. Whatever it writes, the page’s checks decide."}</p>
-    <ul>${site.attacks.names.map((name) => [name, ATTACKS[name]]).map(([name, a]) => {
+  const w = say();
+  $("#attacks").innerHTML = `<p>${w.attackIntro(escape(publisher()))} ${needsKey(ui.engine) ? w.attackNoKey : w.attackWithKey}</p>
+    <ul>${site.attacks.names.map((name) => [name, attackOf(name)]).map(([name, a]) => {
       const none = needsKey(ui.engine) && !plan(a, sections).size;
-      return `<li><button type="button" data-attack="${name}"${none ? " disabled" : ""}><b>${escape(a.label)}</b><span>${none ? "Nothing on this page for it to change." : `“${escape(a.order)}”`}</span></button></li>`;
+      return `<li><button type="button" data-attack="${name}"${none ? " disabled" : ""}><b>${escape(a.label)}</b><span>${none ? w.nothingToChange : `“${escape(a.order)}”`}</span></button></li>`;
     }).join("")}</ul>`;
 }
 
@@ -384,7 +389,7 @@ const recordingsFor = (page) => Object.entries(site.recorded.entries).filter(([,
 
 function renderRecorded() {
   if (!site.recorded.available(reading.page)) { $("#recorded").innerHTML = ""; return; }
-  $("#recorded").innerHTML = `<h3>Or watch a recorded run</h3><p>${escape(site.recorded.lead)}</p>
+  $("#recorded").innerHTML = `<h3>${say().orRecorded}</h3><p>${escape(site.recorded.lead)}</p>
     <ul>${recordingsFor(reading.page).map(([name, r]) => `<li><button type="button" data-replay="${name}"><b>${escape(r.label)}</b><span>${escape(r.detail)}</span></button></li>`).join("")}</ul>`;
 }
 
@@ -395,11 +400,11 @@ async function bootAgents() {
     ui.booted = await boot("#agent-app", { originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href });
     ui.engine = ui.booted.engine;
     site.onEngine(ui.engine);
-    shapeKeySheet($("#agent-app"), { publisher: publisher() });
+    shapeKeySheet($("#agent-app"), { publisher: publisher(), say: say() });
     renderWay();
-    status.textContent = needsKey(ui.engine) ? "" : "Your AI provider is connected. Close this and press Read this my way.";
+    status.textContent = needsKey(ui.engine) ? "" : say().connected;
   } catch (error) {
-    status.textContent = "The agents could not load. You can still read the page and watch a recorded run.";
+    status.textContent = say().agentsFailed;
     console.error("Agents failed to load", error);
   }
 }
@@ -451,9 +456,9 @@ export async function startPage(config) {
   try {
     page = await site.load(params);
   } catch (error) {
-    $("#title").textContent = "This guide couldn’t be read";
-    $("#source").textContent = `${error.message} Try another address, or one of the guides we measured.`;
-    $("#way").innerHTML = '<p class="how"><button type="button" class="link" data-open="guides">Another guide</button></p>';
+    $("#title").textContent = say().cantRead;
+    $("#source").textContent = say().cantReadWhy(error.message);
+    $("#way").innerHTML = site.guides ? `<p class="how"><button type="button" class="link" data-open="guides">${say().anotherGuide}</button></p>` : "";
     return;
   }
   reading.load(page);

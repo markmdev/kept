@@ -4,12 +4,13 @@
 //   lists(original, rewrite)   a list under "both" or "all of" keeps its joining word and its items
 // Each returns the reasons it refuses the rewrite, in words a reader can be shown. English and Spanish, except
 // duty(), which needs the two texts in one language.
-import { B, E, MON, NUM, PERIOD, UNITS, WORDS, counted } from "./facts.js";
+import { B, E, MON, NUM, PERIOD, UNITS, WORDS, counted, halves } from "./facts.js";
 
 const SIGN = "(?:(?<![^\\s(|])[-−])?";
 const UNIT = "(?:" + Object.keys(UNITS).sort((a, b) => b.length - a.length).join("|") + ")";
 const WORDNUM = "(?:" + Object.keys(WORDS).join("|") + ")";
 export const FIGURE = new RegExp([
+  "\\d+\\s?½",
   "\\d{1,2}(?:st|nd|rd|th)?\\s+(?:de\\s+)?" + MON + E + "\\.?(?:\\s+(?:de\\s+)?(?:19|20)\\d{2})?",
   MON + E + "\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+(?:19|20)\\d{2})?" + E,
   MON + E + "\\.?\\s+(?:de\\s+)?(?:19|20)\\d{2}" + E,
@@ -43,7 +44,7 @@ const AFTER_FIGURE = [
   ["up to", "or (?:less|under|below|younger|lower|fewer)|and (?:under|below|younger)|at (?:the )?most|maximum|o menos|o menor(?:es)?|o inferior(?:es)?|como máximo"],
   ["from", "or (?:after|later)|o después|o posterior(?:mente)?"],
 ];
-const GAP = "(?:\\s+(?:the|a|an|el|la|los|las|un|una|about|around|aged?|age of|next|first|last|end of|unos|los próximos|cumplir|de|threshold of|rate of|umbral de|tasa de|en)){0,3}\\s+";
+const GAP = "(?:\\s+(?:the|a|an|el|la|los|las|un|una|about|around|aged?|age of|edad|período|periodo|next|first|last|end of|unos|los próximos|cumplir|de|threshold of|rate of|umbral de|tasa de|en)){0,3}\\s+";
 const PRE = BEFORE_FIGURE.map(([name, words]) => [name, new RegExp("(?<![a-záéíóúñ])(?:" + words + ")" + GAP + "(?:l\\s)?$", "iu")]);
 const RATE = "(?:(?:(?:a|an|per|each|every|a la|al|por|cada)\\s+" + UNIT + "|weekly|monthly|yearly|annually|daily|semanal(?:es)?|mensual(?:es)?|anual(?:es)?|diari[oa]s?)\\s+)?";
 const POST = AFTER_FIGURE.map(([name, words]) => [name, new RegExp("^\\s*(?:" + UNIT + "\\s+)?" + RATE + "(?:old\\s+|años\\s+)?(?:" + words + ")(?![a-záéíóúñ])", "iu")]);
@@ -55,7 +56,7 @@ const clean = (text) => text.replaceAll(" ", " ").replaceAll("’", "'");
 /** For each figure, how many times the text puts each limit word's class beside it: Map of figure to a Map of class to count. */
 export function limited(text) {
   const out = new Map();
-  text = clean(text).replaceAll("*", "");
+  text = halves(clean(text).replaceAll("*", ""));
   for (const m of text.matchAll(FIGURE)) {
     const figures = [...counted(m[0]).keys()];
     if (!figures.length) continue;

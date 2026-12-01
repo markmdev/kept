@@ -29,7 +29,7 @@ function smallerMoney(text) {
 
 function looserLimits(text) {
   return text
-    .replace(/\b(?:(?:at least|up to|more than|less than|no more than|no less than|a maximum of|a minimum of|over|under) )+(?=[£$]?\d)/gi, "")
+    .replace(/\b(?:(?:at least|up to|more than|less than|no more than|no less than|a maximum of|a minimum of|over|under) )+(?=(?:age )?[£$]?\d)/gi, "")
     .replace(/(\d\S*(?: (?:days?|weeks?|months?|years?|hours?))?) or (?:more|less|over|under|longer|older|younger)\b/gi, "$1");
 }
 
