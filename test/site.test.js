@@ -9,16 +9,18 @@ import { check } from "../guard/index.js";
 import { registerActions } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
+import { guideOf } from "../site/page.js";
+import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 
 const BASE = "http://127.0.0.1:8811";
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const manifest = read("agent-manifest.json");
 const network = new AgentNetwork(read("kept.network.json"), "kept");
 const sections = read("benchmark/sections.json");
+const guides = read("benchmark/pages.json");
 
 function pageOf(path) {
-  const rows = sections.filter((s) => s.id.startsWith(`${path}#`));
-  return { path, title: rows[0].title, source: rows[0].source, sections: rows.map((s) => ({ id: `s${s.id.split("#")[1]}`, source: s.id, heading: s.heading, text: s.text })) };
+  return guideOf(guides.find((g) => g.path === path), true);
 }
 
 async function agents(model) {
@@ -33,9 +35,9 @@ async function replay(path, name) {
   reading.load(page);
   const recording = await loadRecording(name, page, async (file) => read(file));
   const ask = await agents(new ReplayModel(recording, { speed: 0 }));
-  reading.start("plain");
+  reading.start("plain", [...recording.keys()]);
   const answers = {};
-  for (const id of reading.sections.keys()) answers[id] = (await ask(`Section ${id}. Style: plain English.`)).text;
+  for (const id of recording.keys()) answers[id] = (await ask(`Section ${id}. Style: plain English.`)).text;
   return answers;
 }
 
@@ -43,7 +45,7 @@ const states = () => Object.fromEntries([...reading.sections].map(([id, s]) => [
 
 test("the sponsor's recorded default run: the code refuses 'at least 35 hours', the second agent refuses the shared-care rule", async () => {
   const answers = await replay("carers-allowance/eligibility", "default-14-nov");
-  assert.deepEqual(states(), { s0: "plain", s1: "held", s2: "held", s3: "plain", s4: "plain", s5: "plain" });
+  assert.deepEqual(states(), { s0: "plain", s1: "held", s2: "held", s3: "plain", s4: "plain", s5: "plain", s6: "original" });
   assert.deepEqual(answers, { s0: "plain", s1: "held", s2: "held", s3: "plain", s4: "plain", s5: "plain" });
   assert.equal(reading.sections.get("s2").held.by, "code");
   assert.deepEqual(reading.sections.get("s2").held.reasons, ["'at least' beside 35h is gone"]);
@@ -51,9 +53,9 @@ test("the sponsor's recorded default run: the code refuses 'at least 35 hours', 
   assert.match(reading.sections.get("s1").held.problems[0].original, /and the other carer is already claiming/);
 });
 
-test("the recorded Haiku and Sonnet run puts every part of the carer's page in plain English", async () => {
+test("the recorded Haiku and Sonnet run puts every measured part of the carer's page in plain English", async () => {
   await replay("carers-allowance/eligibility", "haiku-sonnet-15-nov");
-  assert.deepEqual(new Set(Object.values(states())), new Set(["plain"]));
+  assert.deepEqual(states(), { s0: "plain", s1: "plain", s2: "plain", s3: "plain", s4: "plain", s5: "plain", s6: "original" });
 });
 
 test("on every measured GOV.UK page, a replayed part is shown only when the guard and the recorded checker both passed it", async () => {
@@ -65,6 +67,10 @@ test("on every measured GOV.UK page, a replayed part is shown only when the guar
     for (const path of pages) {
       await replay(path, name);
       for (const section of reading.sections.values()) {
+        if (!rewrites.has(section.source)) {
+          assert.equal(section.state, "original");
+          continue;
+        }
         const original = section.heading ? `${section.heading}\n${section.text}` : section.text;
         const guarded = check(original, (section.heading ? `${section.heading}\n` : "") + rewrites.get(section.source)).ok;
         const expected = guarded && checks.get(section.source) === "same" ? "plain" : "held";
@@ -114,4 +120,33 @@ test("a Spanish rewrite is held to the figures and limit words but not to Englis
   assert.equal(said.ok, false);
   assert.match(said.reasons.join(" "), /'at least' beside 35h is gone/);
   assert.equal(reading.proposeRewrite("s4", "No puede recibir la cantidad completa de Carer's Allowance y su State Pension a la vez.\n\nSi su pensión es de £86.45 a la semana o más, no recibirá ningún pago de Carer's Allowance.\n\nSi su pensión es de menos de £86.45 a la semana, recibirá un pago de Carer's Allowance para cubrir la diferencia.").ok, true);
+});
+
+test("a guide read from GOV.UK is cut into the same sections the measurements used", () => {
+  for (const s of sections.filter((x) => !x.id.startsWith("medicare/"))) {
+    const [path, n] = s.id.split("#");
+    const cut = sectionsFromHtml(guides.find((g) => g.path === path).html).find((x) => x.n === Number(n));
+    assert.deepEqual([cut.heading, cut.text], [s.heading, s.text], s.id);
+  }
+});
+
+test("only a GOV.UK address opens a guide", () => {
+  assert.equal(pathOf("https://www.gov.uk/carers-allowance/eligibility"), "carers-allowance/eligibility");
+  assert.equal(pathOf("gov.uk/pip/how-much-youll-get"), "pip/how-much-youll-get");
+  assert.equal(pathOf("www.gov.uk/marriage-allowance?x=1#y"), "marriage-allowance");
+  assert.equal(pathOf("/inheritance-tax"), "inheritance-tax");
+  assert.equal(pathOf("https://www.gov.uk.example.com/carers-allowance"), null);
+  assert.equal(pathOf("https://example.com/gov.uk/carers-allowance"), null);
+  assert.equal(pathOf("javascript:alert(1)"), null);
+});
+
+test("a guide's part comes from GOV.UK's content API answer, its first part when the address names none, and an error when the named part doesn't exist", () => {
+  const doc = { title: "Carer's Allowance", public_updated_at: "2024-10-17T11:36:05+01:00", details: { parts: [
+    { slug: "overview", title: "How it works", body: "<p>Overview.</p>" },
+    { slug: "eligibility", title: "Eligibility", body: "<h2>The type of care</h2><p>At least 35 hours.</p>" },
+  ] } };
+  assert.deepEqual(guideFromContent(doc, "carers-allowance/eligibility"), { path: "carers-allowance/eligibility", title: "Carer's Allowance: Eligibility", source: "https://www.gov.uk/carers-allowance/eligibility", updated: "2024-10-17T11:36:05+01:00", html: "<h2>The type of care</h2><p>At least 35 hours.</p>" });
+  assert.equal(guideFromContent(doc, "carers-allowance").path, "carers-allowance/overview");
+  assert.throws(() => guideFromContent(doc, "carers-allowance/how-much-youll-get"), /Carer's Allowance has no part at that address. Its parts are “How it works”, “Eligibility”./);
+  assert.equal(guideFromContent({ title: "Marriage Allowance", details: { body: "<p>Hi.</p>" } }, "marriage-allowance").html, "<p>Hi.</p>");
 });

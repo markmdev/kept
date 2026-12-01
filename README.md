@@ -78,6 +78,8 @@ node damage/plant.js pairs.json
 
 The page pays for no model calls. A visitor connects their own provider in the AI model sheet (Connect with Otari, Connect with OpenRouter, or a pasted key); the key stays in their browser and the guide's text goes only to the provider they pick. A visitor's own model choice replaces both default models.
 
+The page opens on Carer's Allowance eligibility. "Another guide" takes any GOV.UK guide address: the 20 measured guides load from the copies the measurements used (`benchmark/pages.json`), and any other guide is read live from GOV.UK's content API and cut into sections the same way.
+
 With no key, "Watch a recorded run" feeds real rewrites and checker verdicts from the measurements (`benchmark/rewrites/`, `benchmark/checks/`) to the same agents and the same actions, so the guard runs live on recorded words.
 
 Run it locally with the sponsor's server from the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) repository, which sends the cross-origin headers other agent sites need:

@@ -3,10 +3,10 @@ import { render, escape, figuresOf } from "./text.js";
 import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
 import { RECORDED, loadRecording, ReplayModel } from "./replay.js";
+import { fetchGuide, pathOf, sectionsFromHtml } from "./govuk.js";
 
 const SITE = new URL("../", import.meta.url).href;
 const DEFAULT_PAGE = "carers-allowance/eligibility";
-const COPIED = "14 November 2026";
 const SECTION_SECONDS = 60;
 const AT_ONCE = 4;
 const CAUGHT = "In our tests the second agent caught 47 of 53 changed rules.";
@@ -20,16 +20,32 @@ const fetchJson = async (path) => {
   return response.json();
 };
 
-export async function loadPage(path) {
-  const all = await fetchJson("benchmark/sections.json");
-  const rows = all.filter((s) => s.id.startsWith(`${path}#`));
-  if (!rows.length) throw new Error(`No copied guide at ${path}`);
+const longDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+
+export function guideOf(found, measured) {
   return {
-    path,
-    title: rows[0].title,
-    source: rows[0].source,
-    sections: rows.map((s) => ({ id: `s${s.id.split("#")[1]}`, source: s.id, heading: s.heading, text: s.text })),
+    path: found.path,
+    title: found.title,
+    source: found.source,
+    updated: found.updated,
+    copied: measured ? found.fetched : null,
+    measured,
+    sections: sectionsFromHtml(found.html).map((s) => ({ id: `s${s.n}`, source: `${found.path}#${s.n}`, heading: s.heading, text: s.text })),
   };
+}
+
+let measuredGuides = null;
+async function measured() {
+  measuredGuides ??= await fetchJson("benchmark/pages.json");
+  return measuredGuides;
+}
+
+export async function loadPage(path) {
+  const known = (await measured()).find((p) => p.path === path);
+  if (known) return guideOf(known, true);
+  const guide = guideOf(await fetchGuide(path), false);
+  if (!guide.sections.length) throw new Error("That GOV.UK page has no guide text to rewrite.");
+  return guide;
 }
 
 function titleParts(title) {
@@ -43,7 +59,10 @@ function renderHeader() {
   document.title = `${page.title}, read your way · Kept`;
   $("#guide").textContent = guide;
   $("#title").textContent = title;
-  $("#source").textContent = `Copied from ${page.source.replace(/^https:\/\/www\./, "")} on ${COPIED}.`;
+  const where = page.source.replace(/^https:\/\/www\./, "");
+  $("#source").textContent = page.copied
+    ? `Copied from ${where} on ${longDate(page.copied)}.`
+    : `Read from ${where} just now${page.updated ? `. GOV.UK last changed it on ${longDate(page.updated)}` : ""}.`;
   $("#original-link").href = page.source;
 }
 
@@ -61,7 +80,7 @@ function renderWay() {
   if (ui.phase === "before") {
     html = `<div class="controls">${langSwitch(false)}<button type="button" id="go">Read this my way</button></div>
       <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${CAUGHT}</p>
-      <p class="how"><button type="button" class="link" data-open="agents">Your AI key</button> · <button type="button" class="link" data-open="recorded">Watch a recorded run</button></p>`;
+      <p class="how"><button type="button" class="link" data-open="agents">Your AI key</button>${reading.page.measured ? ' · <button type="button" class="link" data-open="recorded">Watch a recorded run</button>' : ""} · <button type="button" class="link" data-open="guides">Another guide</button></p>`;
   } else if (ui.phase === "running") {
     html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>Reading · ${c.plain + c.held} of ${total}</button></div>
       ${recorded}<p class="sum"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${c.busy ? ` · ${c.busy} being checked` : ""}</p>`;
@@ -178,9 +197,9 @@ async function readOne(engine, id, style, run) {
   }
 }
 
-export async function readAll(engine, style, atOnce = AT_ONCE) {
-  const run = reading.start(style);
-  const queue = [...reading.sections.keys()];
+export async function readAll(engine, style, { atOnce = AT_ONCE, ids = null } = {}) {
+  const run = reading.start(style, ids);
+  const queue = ids ? [...ids] : [...reading.sections.keys()];
   const worker = async () => {
     while (queue.length) await readOne(engine, queue.shift(), style, run);
   };
@@ -206,12 +225,13 @@ async function replay(name) {
   const { Engine } = await import("../runtime/index.js");
   const engine = new Engine({ originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href, trace: ui.booted?.trace });
   await engine.loadTop();
-  engine.top.llm = new ReplayModel(await loadRecording(name, reading.page, fetchJson));
+  const recording = await loadRecording(name, reading.page, fetchJson);
+  engine.top.llm = new ReplayModel(recording);
   ui.recorded = name;
   ui.style = "plain";
   ui.phase = "running";
   ui.open.clear();
-  await readAll(engine, "plain", reading.sections.size);
+  await readAll(engine, "plain", { atOnce: recording.size, ids: [...recording.keys()] });
   ui.phase = "after";
   renderAll();
 }
@@ -227,6 +247,7 @@ function back() {
 function openSheet(which) {
   const sheet = $("#agents");
   sheet.dataset.show = which;
+  $("#agents-title").textContent = which === "guides" ? "Another guide" : "AI model";
   if (!sheet.open) sheet.showModal();
 }
 
@@ -235,7 +256,16 @@ function closeSheet() {
   if (sheet.open) sheet.close();
 }
 
+function renderGuides(guides) {
+  $("#guides").innerHTML = `<form id="address"><label for="address-input"><b>Any GOV.UK guide</b> Paste its address.</label>
+    <div class="row-input"><input id="address-input" name="address" inputmode="url" autocomplete="off" placeholder="gov.uk/pip/how-much-youll-get"><button type="submit">Open</button></div>
+    <p class="error" id="address-error" role="alert"></p></form>
+    <h3>Or one we measured</h3><p>Their rewrites and checks are in our tests, and you can watch a recorded run of each.</p>
+    <ul class="guide-list">${guides.map((g) => `<li><a href="?page=${encodeURIComponent(g.path)}">${escape(g.title)}</a></li>`).join("")}</ul>`;
+}
+
 function renderRecorded() {
+  if (!reading.page.measured) { $("#recorded").innerHTML = ""; return; }
   $("#recorded").innerHTML = `<h3>Or watch a recorded run</h3><p>Real rewrites of this page from our measurements, fed to the same agents and the same checks. No key needed, nothing is sent.</p>
     <ul>${Object.entries(RECORDED).map(([name, r]) => `<li><button type="button" data-replay="${name}"><b>${escape(r.label)}</b><span>${escape(r.detail)}</span></button></li>`).join("")}</ul>`;
 }
@@ -260,6 +290,13 @@ function nextHeld() {
 }
 
 function wire() {
+  document.addEventListener("submit", (event) => {
+    if (event.target.id !== "address") return;
+    event.preventDefault();
+    const path = pathOf(event.target.address.value);
+    if (!path) { $("#address-error").textContent = "That isn’t a GOV.UK address. It should look like gov.uk/carers-allowance/eligibility."; return; }
+    location.search = `?page=${encodeURIComponent(path)}`;
+  });
   document.addEventListener("click", (event) => {
     const target = event.target.closest("button, a");
     if (!target) return;
@@ -284,13 +321,22 @@ function wire() {
 
 async function start() {
   const params = new URLSearchParams(location.search);
-  const page = await loadPage(params.get("page") || DEFAULT_PAGE);
+  wire();
+  renderGuides(await measured());
+  let page;
+  try {
+    page = await loadPage(pathOf(params.get("page") || DEFAULT_PAGE) ?? DEFAULT_PAGE);
+  } catch (error) {
+    $("#title").textContent = "This guide couldn’t be read";
+    $("#source").textContent = `${error.message} Try another address, or one of the guides we measured.`;
+    $("#way").innerHTML = '<p class="how"><button type="button" class="link" data-open="guides">Another guide</button></p>';
+    return;
+  }
   reading.load(page);
   reading.onChange((id) => (id ? renderOne(id) : renderAll()));
   renderHeader();
   renderRecorded();
   renderAll();
-  wire();
   await bootAgents();
   if (params.get("replay") && RECORDED[params.get("replay")]) replay(params.get("replay"));
 }

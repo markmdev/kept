@@ -46,9 +46,9 @@ export class Reading {
     return section.heading ? `${section.heading}\n${section.text}` : section.text;
   }
 
-  start(style) {
+  start(style, ids = null) {
     this.run += 1;
-    for (const [id, section] of this.sections) this.sections.set(id, { ...Reading.fresh(section), state: "writing", style });
+    for (const [id, section] of this.sections) this.sections.set(id, { ...Reading.fresh(section), state: !ids || ids.includes(id) ? "writing" : "original", style });
     this.emit();
     return this.run;
   }
