@@ -89,3 +89,15 @@ test("a recorded borrowed run replays through the same agents and this page's ch
   const s3 = await borrow("s3", new BorrowedReplay(recording, { speed: 0 }));
   assert.equal(s3.state, "plain");
 });
+
+test("Claro's recorded live Spanish run shows the three parts its checker passed and keeps the one it never checked", async () => {
+  const live = read("benchmark/live/claro-es-2026-12-01.json");
+  const recording = new Map(live.sections.map((s) => [s.id, s]));
+  const states = {};
+  for (const id of recording.keys()) {
+    reading.load(page);
+    const part = await borrow(id, new BorrowedReplay(recording, { speed: 0 }));
+    states[id] = part.state === "held" ? `held/${part.held.by}` : part.state;
+  }
+  assert.deepEqual(states, { s0: "plain", s1: "plain", s2: "plain", s3: "held/unchecked" });
+});

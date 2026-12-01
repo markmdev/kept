@@ -1,0 +1,43 @@
+{
+ "page": "medicare/basics/costs/medicare-costs/avoid-penalties",
+ "style": "es",
+ "model": "alibaba/qwen3.8-flash",
+ "thinking": "low",
+ "through": "Otari",
+ "recorded": "2026-12-01",
+ "note": "One live run of Claro in Spanish. s3 has no verdict: the borrowed writer thought for 89 seconds, the runtime's 90-second query limit stopped the checker, and the page kept Medicare.gov's words.",
+ "sections": [
+  {
+   "id": "s0",
+   "text": "Es importante inscribirse en la cobertura de Medicare durante su Initial Enrollment Period, a menos que tenga otra cobertura que sea similar en valor a Medicare (como una de un empleador). Si no lo hace, es posible que tenga que pagar un monto adicional, llamado penalización por inscripción tardía.\n\nPenalizaciones por inscripción tardía:\n\n- Se agregan a su prima mensual.\n- No son una tarifa única por inscripción tardía.\n- Por lo general se cobran durante todo el tiempo que tenga ese tipo de cobertura (para la mayoría de las personas, es una penalización de por vida). La penalización de Part A es diferente.\n- Aumentan cuanto másespere para inscribirse; se basan en cuánto tiempo pasa sin una cobertura similar a Medicare. Infórmese sobre cuándo debe inscribirse para evitar penalizaciones.",
+   "writeSeconds": 16.2,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 15.6
+  },
+  {
+   "id": "s1",
+   "text": "- Algunas personas tienen que comprar Part A porque no califican para Part A sin prima.\n¿Califico para Part A sin prima?\n- Si tiene que comprar Part A, y no lo compra cuando es elegible por primera vez para Medicare, su prima mensual puede aumentar un 10%.\n- Tendrá que pagar la penalización durante el doble del número de años en que no se inscribió.\n\nEjemplo:\nSi fue elegible para Part A durante 2 años pero no se inscribió, tendrá que pagar la prima más alta durante 4 años. Por lo general, no tiene que pagar una penalización si cumple ciertas condiciones que le permiten inscribirse en Part A durante un Special Enrollment Period. Averigüe si califica para un Special Enrollment Period.",
+   "writeSeconds": 14.8,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 9.0
+  },
+  {
+   "id": "s2",
+   "text": "- Por lo general, no tendrá que pagar una penalización de Part B si califica para un Special Enrollment Period o se inscribe en un Medicare Savings Program. Obtenga más información sobre los Special Enrollment Periods.\n- Pagará un 10% adicional por cada año en que pudo haberse inscrito en Part B, pero no lo hizo.\n- También puede pagar una prima más alta según sus ingresos.\n\nEjemplo:\n\nSi esperó 2 años completos (24 meses) para inscribirse en Part B y no calificó para un Special Enrollment Period, tendrá que pagar una penalización por inscripción tardía del 20% (10% por cada período completo de 12 meses en que pudo haberse inscrito), más la prima mensual estándar de Part B ($202.90 en 2026). \n\nCálculo para 2026:\n\n$202.90 (la prima mensual estándar de Part B de 2026) \n+ $40.58 (la penalización por inscripción tardía del 20% [de $202.90])\n\n$243.48\n\n$243.50 será su prima mensual de Part B para 2026. Este monto ($243.48) se redondea al $.10 más cercano e incluye la penalización por inscripción tardía.",
+   "writeSeconds": 27.7,
+   "verdict": "same",
+   "problems": [],
+   "checkSeconds": 11.9
+  },
+  {
+   "id": "s3",
+   "text": "- Por lo general, usted no tendrá que pagar una penalización de Part D si:\n\n- tiene cobertura de medicamentos acreditable (una cobertura de valor similar a Part D) o\n- califica para Extra Help\n\n- Usted pagará un 1% adicional por cada mes (12% al año) si:\n\n- no se inscribe en un plan de medicamentos de Medicare cuando obtiene Medicare por primera vez.\n- pasa 63 días o más sin cobertura de medicamentos acreditable.\n\n- Usted puede pagar una prima más alta según sus ingresos.\n- Después de inscribirse en un plan de medicamentos de Medicare, el plan le dirá si tiene que pagar una penalización y cuál será su prima.\n¿Qué pasa si no está de acuerdo con la penalización por inscripción tardía en Part D?\n\nEjemplo:\nSi usted esperó 14 meses después de ser elegible para Medicare para inscribirse en un plan de medicamentos de Medicare, y no tenía cobertura de medicamentos acreditable, tendrá que pagar una penalización por inscripción tardía del 14%, además de la prima mensual de su plan.\n\n-  El monto de la penalización proviene de la \"national base beneficiary premium\" ($38.99 en 2026).\n- La \"national base beneficiary premium\" cambia cada año, por lo que el monto de su penalización también puede cambiar cada año. Esta penalización mensual se agrega durante todo el tiempo que tenga cobertura de medicamentos de Medicare, incluso si cambia de plan.\n\nEn 2026:\n\n$38.99 (national base beneficiary premium de 2026)\nX   0.14 (penalización del 14%)\n\n$5.46 (redondeado a los $0.10 más cercanos = $5.50)\n$5.50 será su penalización mensual para 2026. Este monto se agrega a la prima mensual de su plan para 2026.",
+   "writeSeconds": 89.3,
+   "verdict": null,
+   "problems": [],
+   "checkSeconds": 0
+  }
+ ]
+}

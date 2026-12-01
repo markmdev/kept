@@ -85,6 +85,6 @@ export class BorrowedReplay {
       return call(CHECKER, { request: `Section ${id}.\n<original>\n${between(request, "original")}\n</original>\n<rewrite>\n${recorded.text}\n</rewrite>` });
     }
     await this.wait(recorded.checkSeconds * 1000 * this.speed);
-    return say(JSON.stringify({ verdict: recorded.verdict, problems: recorded.problems }));
+    return say(recorded.verdict ? JSON.stringify({ verdict: recorded.verdict, problems: recorded.problems }) : "");
   }
 }

@@ -55,7 +55,14 @@ function askAgainAfterNotNow() {
   }, true);
 }
 
-const RECORDED = {};
+const RECORDED = {
+  "qwen-low-es-1-dec": {
+    label: "Live run in Spanish, 1 December",
+    style: "es",
+    detail: "Kept’s agents on Qwen 3.8 Flash with low thinking, through Otari. Three parts passed. The writer took 89 seconds on the fourth, so the 90-second limit stopped the check and the part kept Medicare.gov’s words.",
+    file: "benchmark/live/claro-es-2026-12-01.json",
+  },
+};
 
 export const claro = {
   name: "Claro",
