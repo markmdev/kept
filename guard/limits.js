@@ -9,7 +9,7 @@ import { B, E, MON, NUM, PERIOD, UNITS, WORDS, counted } from "./facts.js";
 const SIGN = "(?:(?<![^\\s(|])[-−])?";
 const UNIT = "(?:" + Object.keys(UNITS).sort((a, b) => b.length - a.length).join("|") + ")";
 const WORDNUM = "(?:" + Object.keys(WORDS).join("|") + ")";
-const FIGURE = new RegExp([
+export const FIGURE = new RegExp([
   "\\d{1,2}(?:st|nd|rd|th)?\\s+(?:de\\s+)?" + MON + E + "\\.?(?:\\s+(?:de\\s+)?(?:19|20)\\d{2})?",
   MON + E + "\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+(?:19|20)\\d{2})?" + E,
   MON + E + "\\.?\\s+(?:de\\s+)?(?:19|20)\\d{2}" + E,

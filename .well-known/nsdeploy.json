@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kept",
+      "front_man": "kept_reader",
+      "aliases": [
+        "kept",
+        "kept_reader"
+      ],
+      "url": "kept"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

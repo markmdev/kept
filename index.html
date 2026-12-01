@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept: official guides, read your way</title>
+<meta name="description" content="Rewrites an official guide in plain English or Spanish. Code checks every date, amount and limit word, a second agent checks every condition, and a section that fails stays in its original words.">
+<link rel="stylesheet" href="site/kept.css">
+<script type="module" src="site/page.js"></script>
+</head>
+<body class="before">
+<p class="notgov"><b>This is not GOV.UK.</b> <a id="original-link" href="https://www.gov.uk/">Read the original</a></p>
+<header class="top">
+  <p class="brand">Kept</p>
+  <p class="guide" id="guide"></p>
+  <h1 id="title">Loading the guide…</h1>
+  <p class="source" id="source"></p>
+  <div class="way" id="way"></div>
+</header>
+<main id="parts"></main>
+<footer>
+  <p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. This page is not from the UK government. Its plain versions are written by an AI model and can be wrong: before anything that costs you money, read GOV.UK’s own words.</p>
+  <p><a href="https://github.com/markmdev/kept">Source code, the checks and how they were measured</a></p>
+</footer>
+<dialog class="sheet" id="agents" aria-labelledby="agents-title">
+  <header class="sheet-head">
+    <h2 id="agents-title">AI model</h2>
+    <button class="close" type="button" data-close>Close</button>
+  </header>
+  <p class="sheet-lead" id="agents-lead">This page rewrites itself with your own AI key. Your key and the guide’s text go only to the AI provider you pick, and the key stays in this browser.</p>
+  <div class="recorded" id="recorded"></div>
+  <p id="assistant-status" role="status">Loading the agents…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</dialog>
+</body>
+</html>

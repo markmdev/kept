@@ -68,14 +68,34 @@ node damage/plant.js pairs.json
 
 `benchmark/` holds 147 sections of official text (91 from GOV.UK guides, 56 from Medicare.gov), 1,981 rewrites of them from 15 runs of 6 models, and 453 places where a stronger model said a rewrite changed the meaning, each marked as a real change or not. [benchmark/README.md](benchmark/README.md) says how it was made, in which words the models were asked, and what the marks are worth: **an AI agent marked every flag, and no person has read them yet.**
 
+## The page
+
+`index.html` is an open agentic website built on the guard: a copied GOV.UK guide with a "Read this my way" button. Each section goes to a network of three agents that runs in the visitor's browser (`kept.network.json`, made from `kept.hocon`):
+
+- `kept_reader` takes one section and a style, plain English or Spanish, and hands it on.
+- `section_writer` (Claude Haiku 4.5 by default) reads the section with the page's `get_section` action and offers a rewrite with `propose_rewrite`. That action is the guard: a rewrite it refuses never reaches the page, and the section keeps its original words.
+- `condition_checker` (Claude Sonnet 5.5 by default) reads the accepted rewrite beside the original with `get_rewrite` and says, with `record_check`, whether a condition, obligation or "if" changed. Only a rewrite it calls the same is shown.
+
+The page pays for no model calls. A visitor connects their own provider in the AI model sheet (Connect with Otari, Connect with OpenRouter, or a pasted key); the key stays in their browser and the guide's text goes only to the provider they pick. A visitor's own model choice replaces both default models.
+
+With no key, "Watch a recorded run" feeds real rewrites and checker verdicts from the measurements (`benchmark/rewrites/`, `benchmark/checks/`) to the same agents and the same actions, so the guard runs live on recorded words.
+
+Run it locally with the sponsor's server from the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) repository, which sends the cross-origin headers other agent sites need:
+
+```
+node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs . --port 8811
+```
+
+Then open http://127.0.0.1:8811/ (any measured page with `?page=pension-credit/what-youll-get`). Rebuild and check the agent files with `build_network.mjs kept.hocon --manifest agent-manifest.json [--check]` from the same folder. `runtime/` is the skill's browser runtime, unchanged; `site/` is the page's own code.
+
 ## Tests
 
 ```
 npm test
 ```
 
-No install step. The tests hold the guard to the verdict each of the 1,981 rewrites got when the checks were measured, and to a handful of plain cases.
+No install step. The tests hold the guard to the verdict each of the 1,981 rewrites got when the checks were measured, and to a handful of plain cases. The page's tests run the real agent runtime on recorded model answers: on all 20 measured GOV.UK pages, a part is shown only when the guard and the recorded checker both passed it.
 
 ## Licence
 
-The code, the marks and the models' rewrites are under Apache 2.0. The official text in `benchmark/sections.json` keeps its own terms: the GOV.UK sections contain public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), and the Medicare.gov sections are a work of the United States Government.
+The code, the marks and the models' rewrites are under Apache 2.0. `runtime/` is Cognizant's nsdeploy runtime as edited in the agentic-web repository, under Apache 2.0 (`runtime/LICENSE.txt`). The Lexend and Source Serif 4 fonts in `site/fonts/` are under the SIL Open Font License. The official text in `benchmark/sections.json` keeps its own terms: the GOV.UK sections contain public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), and the Medicare.gov sections are a work of the United States Government.

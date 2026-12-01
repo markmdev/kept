@@ -1,0 +1,77 @@
+{
+  "brand": "Kept",
+  "networks": [
+    {
+      "name": "kept",
+      "front_man": "kept_reader",
+      "hocon": "./kept.network.json",
+      "description": "Rewrites an official guide in plain English or Spanish, one section at a time. A section stays in its original words when a check refuses the rewrite.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Section s2. Style: plain English.",
+        "Section s3. Style: Spanish.",
+        "Section s9. Style: plain English."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kept",
+    "front_man": "kept_reader",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#15161b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kept",
+        "front_man": "kept_reader",
+        "aliases": [
+          "kept",
+          "kept_reader"
+        ],
+        "url": "kept"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site/actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_section",
+      "propose_rewrite",
+      "get_rewrite",
+      "record_check"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+runtime/** linguist-vendored
+site/fonts/** linguist-vendored
+kept.network.json linguist-generated
+agent-mcp.json linguist-generated
+.well-known/** linguist-generated
+bridge/** linguist-generated
+benchmark/checks/** linguist-generated
+benchmark/rewrites/** linguist-generated
