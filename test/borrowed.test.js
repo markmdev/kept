@@ -249,13 +249,13 @@ test("on Claro, a part still gets only 90 seconds once the visitor allows the bo
   assert.equal(reading.sections.get("s1").held?.by, "slow");
 });
 
-test("Claro's build ships every module its page imports", async () => {
+test("Claro's build, given a relative output folder, ships every module its page imports", async () => {
   const { execFileSync } = await import("node:child_process");
   const { existsSync, mkdtempSync, writeFileSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const folder = mkdtempSync(`${tmpdir()}/claro-`);
   writeFileSync(`${folder}/origins.json`, JSON.stringify({ kept: "https://kept.test", second: "https://claro.test" }));
-  execFileSync("node", [new URL("../second/build.mjs", import.meta.url).pathname, `${folder}/origins.json`, `${folder}/dist`]);
+  execFileSync("node", [new URL("../second/build.mjs", import.meta.url).pathname, "origins.json", "dist"], { cwd: folder });
   const dist = new URL(`file://${folder}/dist/`);
   const seen = new Set();
   const missing = [];
