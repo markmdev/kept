@@ -26,14 +26,15 @@ p + p { margin-top: 10px; }
 .stat.bad b { box-shadow: inset 0 -0.32em 0 var(--lost); display: inline; }
 .table { margin-top: 16px; overflow-x: auto; border: 2.5px solid var(--ink); border-radius: 16px; background: var(--white); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th, td { padding: 10px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
 th { font-weight: 600; font-size: 13px; color: var(--soft); white-space: nowrap; }
+td:first-child, td.t { white-space: nowrap; }
 td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 th.n { text-align: right; }
 tr:last-child td { border-bottom: 0; }
 tr.sum td { font-weight: 600; background: #f4f2ec; }
 tr.ours td:first-child { box-shadow: inset 4px 0 0 var(--same); }
-code { font: 500 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #dcd9ce; padding: 1px 5px; border-radius: 5px; }
+code { font: 500 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: rgb(20 22 26 / 0.08); padding: 1px 5px; border-radius: 5px; }
 ul.plain { margin-top: 10px; padding-left: 20px; }
 ul.plain li + li { margin-top: 6px; }
 footer { width: min(860px, 100vw - 32px); margin: 0 auto; padding: 20px 0 40px; border-top: 1.5px solid var(--rule); font-size: 13.5px; color: var(--soft); }

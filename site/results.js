@@ -73,7 +73,7 @@ function render(m, sections) {
   <p>Each read rewrites beside their originals with the same instruction, through Otari. Pooled over every run each one read.</p>
   <div class="table"><table>
     <thead><tr><th>Checker</th><th>Thinking</th><th class="n">Changed rules caught</th><th class="n">Others refused</th><th class="n">Half answered within</th><th class="n">Runs read</th><th>Measured</th></tr></thead>
-    <tbody>${checkerRows.map((c) => `<tr${c === ours ? ' class="ours"' : ""}><td>${escape(modelName(c.checker))}</td><td>${escape(thinking(c.thinking))}</td><td class="n">${of(c.caught, c.real)} · ${pct(c.caught, c.real)}</td><td class="n">${of(c.alarms, c.others)} · ${pct(c.alarms, c.others)}</td><td class="n">${secs(c.medianSeconds)}</td><td class="n">${c.runs.length}</td><td>${day(c.measured)}</td></tr>`).join("")}</tbody>
+    <tbody>${checkerRows.map((c) => `<tr${c === ours ? ' class="ours"' : ""}><td>${escape(modelName(c.checker))}</td><td class="t">${escape(c.thinking)}</td><td class="n">${of(c.caught, c.real)} · ${pct(c.caught, c.real)}</td><td class="n">${of(c.alarms, c.others)} · ${pct(c.alarms, c.others)}</td><td class="n">${secs(c.medianSeconds)}</td><td class="n">${c.runs.length}</td><td>${day(c.measured)}</td></tr>`).join("")}</tbody>
   </table></div>
 
   <h2>The page’s code</h2>
