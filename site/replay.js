@@ -90,3 +90,7 @@ function call(name, args) {
 function say(text) {
   return { content: text, toolCalls: [] };
 }
+
+/** A replayed part waits as long as it took when it was recorded, so it gets that time on top of a live part's limit:
+ *  a recorded verdict always lands as recorded. */
+export const replaySeconds = (recording, seconds) => seconds + Math.max(0, ...[...recording.values()].map((r) => r.writeSeconds + r.checkSeconds));

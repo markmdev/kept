@@ -7,6 +7,7 @@ import { standIn } from "./borrowed.js";
 import { shapeKeySheet } from "./sheet.js";
 import { readWithin } from "./run.js";
 import { words } from "./words.js";
+import { replaySeconds } from "./replay.js";
 import { english, level } from "../reading/level.js";
 
 export const SITE = new URL("../", import.meta.url).href;
@@ -273,12 +274,12 @@ function renderOne(id) {
   renderWay();
 }
 
-export async function readAll(engine, style, { ids = null, planted = null } = {}) {
+export async function readAll(engine, style, { ids = null, planted = null, seconds = site.sectionSeconds } = {}) {
   ui.startedAt = performance.now();
   const clock = setInterval(() => { const el = document.getElementById("elapsed"); if (el) el.textContent = elapsed(); }, 1000);
   const run = reading.start(style, ids, planted);
   try {
-    await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readWithin(engine, reading, id, style, run, { seconds: site.sectionSeconds, read: site.read })));
+    await Promise.all((ids ?? [...reading.sections.keys()]).map((id) => readWithin(engine, reading, id, style, run, { seconds, read: site.read })));
   } finally {
     clearInterval(clock);
   }
@@ -361,7 +362,7 @@ async function replay(name) {
     throw error;
   }
   ui.unrecorded = new Set([...reading.sections.keys()].filter((id) => !recording.has(id)));
-  await readAll(engine, entry.style, { ids: [...recording.keys()] });
+  await readAll(engine, entry.style, { ids: [...recording.keys()], seconds: replaySeconds(recording, site.sectionSeconds) });
   ui.phase = "after";
   renderAll();
 }
