@@ -12,7 +12,7 @@ export const CAUGHT = { caught: 47, real: 53 };
 export const CAUGHT_LINE = `In our test set the second agent caught ${CAUGHT.caught} of ${CAUGHT.real} changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
 
 let site = null;
-const ui = { phase: "before", style: "plain", asked: "plain", showHeld: false, recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
+const ui = { phase: "before", style: "plain", asked: "plain", showHeld: false, unrecorded: new Set(), recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
 
 const $ = (selector) => document.querySelector(selector);
 export const fetchJson = async (path) => {
@@ -83,7 +83,7 @@ function renderWay() {
       ? `<p class="sum"><b>The stand-in writer changed ${c.plain + c.held === 1 ? "1 part" : `${c.plain + c.held} parts`}.</b> <b class="k">${refusedAll}</b></p>`
       : null;
     html = `<div class="controls">${langSwitch(true)}<button type="button" class="ghost" id="back">Back to the original</button></div>
-      ${recorded}${proof()}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because ${refusedOnly() ? "a check refused the rewrite" : "no check passed the rewrite"}.` : ""}</p>`}
+      ${recorded}${proof()}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because ${refusedOnly() ? "a check refused the rewrite" : "no check passed the rewrite"}.` : ""}${ui.recorded && ui.unrecorded.size ? ` ${ui.unrecorded.size === 1 ? "1 part isn’t" : `${ui.unrecorded.size} parts aren’t`} in this recording.` : ""}</p>`}
       <ul class="key"><li><span class="f">${escape(site.keyFigure)}</span> Same as the original</li><li><mark>at least</mark> Words the rewrite lost</li></ul>
       <p class="caught">${site.caught} Before anything that costs you money, tap Compare.</p>`;
   }
@@ -175,7 +175,8 @@ function part(section) {
   }
   const step = { writing: 1, checking: 2 }[section.state];
   const label = step === 1 ? `Writing ${section.style === "es" ? "a Spanish" : "a plain"} version` : `Checking it against ${escape(publisher())}’s words`;
-  const status = step ? `<p class="status" role="status" data-step="${step}"><span class="steps" aria-hidden="true"><i></i><i></i></span><b>${label}</b> <span class="of">Step ${step} of 2</span></p>` : "";
+  const status = step ? `<p class="status" role="status" data-step="${step}"><span class="steps" aria-hidden="true"><i></i><i></i></span><b>${label}</b> <span class="of">Step ${step} of 2</span></p>`
+    : unrecorded(section) ? `<p class="status unrecorded"><b>Not in this recording.</b> The run we recorded has no rewrite of this part, so it stays as ${escape(publisher())} wrote it.</p>` : "";
   return `<section class="part orig${step ? " busy" : ""}" id="${section.id}">${status}${h}<div class="words">${render(section.text)}</div></section>`;
 }
 
@@ -302,10 +303,13 @@ async function replay(name) {
   ui.style = entry.style;
   ui.phase = "running";
   ui.open.clear();
+  ui.unrecorded = new Set([...reading.sections.keys()].filter((id) => !recording.has(id)));
   await readAll(engine, entry.style, { ids: [...recording.keys()] });
   ui.phase = "after";
   renderAll();
 }
+
+const unrecorded = (section) => ui.recorded && ui.phase !== "before" && ui.unrecorded.has(section.id) && section.state === "original";
 
 function back() {
   if (ui.recorded || ui.attack) ui.style = ui.asked;

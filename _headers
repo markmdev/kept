@@ -14,5 +14,11 @@
   Access-Control-Allow-Origin: *
 /test-networks/*
   Access-Control-Allow-Origin: *
+/guard/*
+  Access-Control-Allow-Origin: *
+/benchmark/*
+  Access-Control-Allow-Origin: *
+/reading/*
+  Access-Control-Allow-Origin: *
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

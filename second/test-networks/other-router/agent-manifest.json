@@ -17,5 +17,8 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static"
   }
 }
