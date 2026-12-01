@@ -86,13 +86,15 @@ With no key, "Watch a recorded run" feeds real rewrites and checker verdicts fro
 
 `results.html` computes every number it shows in the browser from the files in `benchmark/`: first how often the second agent missed a changed rule, then what reached the page on the page's own set-up, the checking models side by side, the code's refusals run by run (the same numbers `node benchmark/score.js` prints; a test holds them together), and the planted attacks.
 
-`conformance.html` goes through the specification's seven interoperability checks and runs each one this site shows, in the browser, on the same runtime with an in-browser stand-in model: the public files and their cross-site headers, one part through the internal writer and the page's own action, and an invalid network, a cycle, an over-budget request and a denied origin, each a small test network in `conformance/`. The three checks that need a second site are marked as not yet shown.
+`conformance.html` goes through the specification's seven interoperability checks and runs each one this site shows, in the browser, on the same runtime with an in-browser stand-in model: the public files and their cross-site headers, one part through the internal writer and the page's own action, and an invalid network, a cycle, an over-budget request and a denied origin, each a small test network in `test-networks/`. The three checks that need a second site are marked as not yet shown.
 
 Run it locally with the sponsor's server from the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) repository, which sends the cross-origin headers other agent sites need:
 
 ```
 node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs . --port 8811
 ```
+
+It is hosted as a Cloudflare Worker with static assets (`wrangler.jsonc`): `npx wrangler deploy` from the repository root. `_headers` gives the public agent files and the test networks `Access-Control-Allow-Origin: *` and the runtime's sandbox worker its Content-Security-Policy; `.assetsignore` keeps the tests and the Worker's own config off the site.
 
 Then open http://127.0.0.1:8811/ (any measured page with `?page=pension-credit/what-youll-get`). Rebuild and check the agent files with `build_network.mjs kept.hocon --manifest agent-manifest.json [--check]` from the same folder. `runtime/` is the skill's browser runtime, unchanged; `site/` is the page's own code.
 

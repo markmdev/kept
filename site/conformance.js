@@ -44,8 +44,8 @@ async function internalAgentAndAction() {
 }
 
 async function stop(folder, link = null) {
-  const engine = new Engine({ originUrl: `${SITE}/conformance/${folder}` });
-  if (link) engine.onLinkRequired = async ({ sourceNetwork }) => `${SITE}/conformance/${link[sourceNetwork]}`;
+  const engine = new Engine({ originUrl: `${SITE}/test-networks/${folder}` });
+  if (link) engine.onLinkRequired = async ({ sourceNetwork }) => `${SITE}/test-networks/${link[sourceNetwork]}`;
   try {
     await engine.loadTop();
   } catch (error) {
