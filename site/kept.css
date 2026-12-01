@@ -23,6 +23,7 @@ button.ghost { height: 48px; background: transparent; color: var(--ink); font-si
 .lang button:disabled { cursor: default; }
 .lang button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 1px; }
 .sum { font: 600 23px/1.25 var(--plain); letter-spacing: -0.5px; color: var(--soft); }
+.sum b, .sum span { white-space: nowrap; }
 .sum b { font-weight: 600; color: var(--ink); }
 .sum b.k { box-shadow: inset 0 -0.42em 0 var(--lost); }
 .key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--soft); }
@@ -142,6 +143,8 @@ button:not(:disabled) { cursor: pointer; }
 .part.busy { position: relative; }
 .part .status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 14px; font: 400 14px/1.3 var(--plain); color: var(--soft); }
 .part .status b { font-weight: 600; color: var(--ink); }
+.part .status .of { white-space: nowrap; }
+@media (max-width: 520px) { .part .status .of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .part .status .steps { display: flex; gap: 4px; }
 .part .status .steps i { width: 22px; height: 6px; border-radius: 3px; background: #d9d6cb; }
 .part .status[data-step="1"] .steps i:first-child, .part .status[data-step="2"] .steps i:last-child { background: var(--ink); animation: pulse 1.4s ease-in-out infinite; }
@@ -218,3 +221,4 @@ button:not(:disabled) { cursor: pointer; }
 .sheet .consent .actions { display: flex; gap: 8px; margin-top: 4px; }
 .sheet .consent .actions button { height: 48px; padding: 0 20px; font-size: 16px; border-radius: 12px; }
 .borrowed { margin-top: 10px; font-size: 14.5px; color: var(--soft); }
+.controls button, .sum { font-variant-numeric: tabular-nums; }

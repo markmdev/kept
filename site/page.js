@@ -72,7 +72,7 @@ function renderWay() {
   } else if (ui.phase === "running") {
     const writing = inState("writing"), checking = inState("checking");
     html = `<div class="controls">${langSwitch(true)}<button type="button" disabled>Reading · ${c.plain + c.held} of ${total} · <span id="elapsed">${elapsed()}</span></button></div>
-      ${recorded}<p class="sum"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${writing ? ` · ${writing} being written` : ""}${checking ? ` · ${checking} being checked` : ""}</p>`;
+      ${recorded}<p class="sum"><b>${c.plain} in ${escape(style.name)}</b>${c.held ? ` · <b class="k">${c.held} kept their original words</b>` : ""}${writing ? ` · <span>${writing} being written</span>` : ""}${checking ? ` · <span>${checking} being checked</span>` : ""}</p>`;
   } else {
     const refusedAll = c.held === 1 ? `The page refused it, so it stays as ${publisher()} wrote it.` : `The page refused ${c.held === c.plain + c.held ? "all " : ""}${c.held}, so they stay as ${publisher()} wrote them.`;
     const summary = ui.attack && ui.standIn
