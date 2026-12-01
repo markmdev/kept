@@ -12,6 +12,7 @@ import { guideOf, kept } from "../site/main.js";
 import { BorrowedReplay, readBorrowed, standIn } from "../site/borrowed.js";
 import { checkerInput } from "../site/run.js";
 import { claroPage } from "../site/claro.js";
+import { figuresOf, render } from "../site/text.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const borrowed = new AgentNetwork(read("plain_words.network.json"), "plain_words");
@@ -212,4 +213,9 @@ test("Claro's build ships every module its page imports", async () => {
   };
   walk(new URL("site/claro.js", dist));
   assert.deepEqual(missing, []);
+});
+
+test("a rewrite that keeps 59½ shows it marked as the original's figure", () => {
+  const same = figuresOf(reading.original(page.sections[0]));
+  assert.match(render(S1_SPANISH, { same }), /<span class="f">59½<\/span>/);
 });
