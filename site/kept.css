@@ -10,6 +10,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .notgov a { margin-left: auto; white-space: nowrap; font-weight: 500; }
 .top { padding: 20px var(--pad) 8px; font-family: var(--plain); }
 .brand { display: inline-block; padding: 3px 8px 4px; background: var(--same); border-radius: 6px; font: 700 17px/1 var(--plain); letter-spacing: -0.2px; }
+.tagline { margin-top: 12px; max-width: 34em; font: 500 16px/1.4 var(--plain); letter-spacing: -0.1px; text-wrap: pretty; }
 .guide { margin-top: 26px; font: 500 14px/1 var(--plain); color: var(--soft); }
 h1 { margin-top: 8px; font: 700 42px/1 var(--plain); letter-spacing: -1.6px; }
 .source { margin-top: 12px; font: 400 13px/1.45 var(--plain); color: var(--soft); }
@@ -23,12 +24,21 @@ button.ghost { height: 48px; background: transparent; color: var(--ink); font-si
 .lang button:disabled { cursor: default; }
 .lang button:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 1px; }
 .sum { font: 600 23px/1.25 var(--plain); letter-spacing: -0.5px; color: var(--soft); }
-.sum b, .sum span { white-space: nowrap; }
+.sum.counting b, .sum.counting span { white-space: nowrap; }
 .sum b { font-weight: 600; color: var(--ink); }
 .sum b.k { box-shadow: inset 0 -0.42em 0 var(--lost); }
 .key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--soft); }
 .key .f, .key mark { margin-right: 6px; color: var(--ink); font-weight: 500; }
 .caught { font-size: 13.5px; color: var(--soft); }
+.keynote { font-size: 14px; color: var(--soft); }
+.keynote b { font-weight: 600; color: var(--ink); }
+.proof { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; background: var(--ink); color: var(--white); text-decoration: none; }
+.proof .by { margin-bottom: 6px; font: 400 12.5px/1.3 var(--plain); color: #a9abb5; }
+.proof .said { margin-top: 6px; font: 400 12.5px/1.3 var(--plain); color: #c9cbd3; }
+.proof .q { font: 600 17px/1.3 var(--plain); letter-spacing: -0.2px; }
+.proof .q .lost, .proof .q mark { color: var(--ink); }
+.proof .go { margin-top: 10px; font: 500 13px/1.3 var(--plain); color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.proof:focus-visible { outline: 3px solid var(--same); outline-offset: 2px; }
 
 main { display: grid; gap: 12px; padding: 16px 8px 0; }
 .part { padding: 22px 16px 16px; border-radius: 20px; }
@@ -104,9 +114,11 @@ footer { margin-top: 20px; padding: 20px var(--pad) 32px; font: 400 12.5px/1.5 v
   .top, main, footer { width: min(1120px, 100vw - 64px); margin-inline: auto; }
   .top { display: grid; grid-template-columns: 1fr 420px; column-gap: 64px; padding: 28px 0 12px; align-items: end; }
   .brand { justify-self: start; grid-column: 1 / -1; }
-  .guide { margin-top: 48px; } .guide, h1, .source { grid-column: 1; }
+  .guide { margin-top: 36px; } .tagline, .guide, h1, .source { grid-column: 1; }
+  .tagline { font-size: 18px; }
   h1 { font-size: 80px; letter-spacing: -3.4px; }
-  .way { grid-column: 2; grid-row: 2 / 5; margin: 0; }
+  .way { grid-column: 2; grid-row: 2 / 7; margin: 0; align-self: start; }
+  .top { grid-template-rows: auto auto auto auto auto 1fr; }
   .controls { grid-template-columns: 1fr 1fr; }
   .before .controls { grid-template-columns: 1fr; }
   main { grid-template-columns: 240px minmax(0, 760px); column-gap: 56px; justify-content: space-between; padding: 24px 0 0; }
@@ -180,6 +192,10 @@ button:not(:disabled) { cursor: pointer; }
 .sheet #agent-app { margin: 14px 18px 18px; }
 .sheet [data-ns-slot="chat"] { display: none; }
 .sheet[data-show="recorded"] .recorded { order: -1; }
+.sheet[data-show="agents"] { display: flex; flex-direction: column; }
+.sheet[data-show="agents"]:not([open]) { display: none; }
+.sheet[data-show="agents"] > *, .sheet[data-show="recorded"] > * { flex-shrink: 0; }
+.sheet[data-show="agents"] .recorded { order: 3; margin-bottom: 20px; }
 .sheet[data-show="recorded"] { display: flex; flex-direction: column; }
 .sheet[data-show="recorded"]:not([open]) { display: none; }
 .sheet[data-show="recorded"] .sheet-head { order: -2; }
@@ -222,3 +238,28 @@ button:not(:disabled) { cursor: pointer; }
 .sheet .consent .actions button { height: 48px; padding: 0 20px; font-size: 16px; border-radius: 12px; }
 .borrowed { margin-top: 10px; font-size: 14.5px; color: var(--soft); }
 .controls button, .sum { font-variant-numeric: tabular-nums; }
+
+.sheet [data-ns-slot="header"], .sheet [data-ns-slot="agents"], .sheet .ns-settings > summary, .sheet .ns-settings-body > label:has(#ns-profile) { display: none; }
+.sheet .ns-settings { border: 0; padding: 0; background: none; }
+.sheet .ns-settings-body { padding: 0; gap: 12px; font: 400 14px/1.5 var(--plain); color: var(--soft); }
+.sheet .ns-in-use { font: 500 13px/1.4 var(--plain); color: var(--soft); }
+.sheet .keyway { display: grid; gap: 12px; }
+.sheet .keyway section { display: grid; gap: 10px; padding: 16px; border: 2px solid var(--ink); border-radius: 16px; background: var(--white); }
+.sheet .keyway .way-paste { background: transparent; border-color: var(--rule); }
+.sheet .keyway h3 { margin: 0; font: 600 17px/1.3 var(--plain); color: var(--ink); letter-spacing: -0.2px; }
+.sheet .keyway p { font-size: 14px; color: var(--soft); }
+.sheet .keyway p b { font-weight: 600; color: var(--ink); }
+.sheet .keyway button { all: unset; box-sizing: border-box; display: grid; place-items: center; height: 48px; padding: 0 18px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--ink); color: var(--white); font: 600 16px/1 var(--plain); cursor: pointer; }
+.sheet .keyway button.ghost { height: 44px; border-width: 2px; background: transparent; color: var(--ink); font-size: 15px; }
+.sheet .keyway button:focus-visible { outline: 3px solid var(--same); outline-offset: 2px; }
+.sheet .keyway label { display: grid; gap: 6px; font: 600 14px/1.3 var(--plain); color: var(--ink); }
+.sheet .keyway label > span > span { display: none; }
+.sheet .keyway input { height: 46px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--white); font: 400 15px/1 var(--plain); color: var(--ink); }
+.sheet .keyway .where { font-size: 13px; }
+.sheet .keyway .where a { color: var(--ink); font-weight: 500; }
+.sheet .keyway .ns-hint { font: 500 13.5px/1.45 var(--plain); color: var(--ink); }
+.sheet .keyway .ns-hint:empty { display: none; }
+.sheet .keyway .ns-hint.warn { color: #a3301b; }
+.sheet .ns-settings-advanced { font-size: 13px; }
+.sheet .ns-settings-advanced summary { cursor: pointer; color: var(--soft); }
+.sheet #assistant-status:empty { display: none; }
