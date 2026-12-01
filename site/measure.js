@@ -1,7 +1,8 @@
 import { check } from "../guard/index.js";
 
-export const PAGE_WRITER = "anthropic_claude-haiku-4.5-latest-plain3";
-export const PAGE_CHECKER = "anthropic/claude-sonnet-5.5";
+export const PAGE_WRITER = "alibaba_qwen3.8-flash-low-plain3";
+export const PAGE_CHECKER = { checker: "alibaba/qwen3.8-flash", thinking: "low", measured: "2026-12-01" };
+const isPageChecker = (c) => c.checker === PAGE_CHECKER.checker && c.thinking === PAGE_CHECKER.thinking && c.measured === PAGE_CHECKER.measured;
 
 const median = (values) => {
   const sorted = values.filter((v) => typeof v === "number").sort((a, b) => a - b);
@@ -44,14 +45,15 @@ export function measure({ sections, runs, labels, rewrites, checks, verdicts }) 
   const guardAll = total(byRun);
   const guardFresh = total(byRun.filter((r) => r.language === "en" && !r.builtOn));
 
-  const checkerKey = (c) => `${c.checker}|${c.thinking}`;
+  const checkerKey = (c) => `${c.checker}|${c.thinking}|${c.measured}`;
   const checkers = new Map();
   for (const c of checks) {
-    const row = checkers.get(checkerKey(c)) ?? { checker: c.checker, thinking: c.thinking, runs: [], read: 0, real: 0, caught: 0, others: 0, alarms: 0, seconds: [] };
+    const row = checkers.get(checkerKey(c)) ?? { checker: c.checker, thinking: c.thinking, measured: c.measured, runs: [], read: 0, real: 0, caught: 0, others: 0, alarms: 0, unanswered: 0, seconds: [] };
     row.runs.push(c.run);
     for (const v of verdicts[c.file]) {
       const changed = v.verdict === "changed";
       row.read++;
+      row.unanswered += !v.verdict;
       row.seconds.push(v.seconds);
       if (real.has(`${c.run} ${v.id}`)) { row.real++; row.caught += changed; }
       else { row.others++; row.alarms += changed; }
@@ -60,9 +62,9 @@ export function measure({ sections, runs, labels, rewrites, checks, verdicts }) 
   }
   const checkerRows = [...checkers.values()].map(({ seconds, ...row }) => ({ ...row, writers: new Set(row.runs.map((run) => runs.find((r) => r.run === run)?.writer)).size, medianSeconds: median(seconds) }));
 
-  const pageCheck = checks.find((c) => c.run === PAGE_WRITER && c.checker === PAGE_CHECKER);
+  const pageCheck = checks.find((c) => c.run === PAGE_WRITER && isPageChecker(c));
   const verdictOf = new Map(verdicts[pageCheck.file].map((v) => [v.id, v.verdict]));
-  const setup = { sections: 0, real: 0, byCode: 0, byChecker: 0, shownChanged: 0, others: 0, othersShown: 0, othersHeldByCode: 0, othersHeldByChecker: 0, writeSeconds: [], checkSeconds: [] };
+  const setup = { sections: 0, real: 0, byCode: 0, byChecker: 0, shownChanged: 0, others: 0, othersShown: 0, othersHeldByCode: 0, othersHeldByChecker: 0, othersUnanswered: 0, writeSeconds: [], checkSeconds: [] };
   for (const p of pairs) {
     if (p.run !== PAGE_WRITER || !verdictOf.has(p.id)) continue;
     const ok = guard.get(`${p.run} ${p.id}`).ok, same = verdictOf.get(p.id) === "same";
@@ -76,12 +78,13 @@ export function measure({ sections, runs, labels, rewrites, checks, verdicts }) 
     } else {
       setup.others++;
       if (!ok) setup.othersHeldByCode++;
+      else if (!verdictOf.get(p.id)) setup.othersUnanswered++;
       else if (!same) setup.othersHeldByChecker++;
       else setup.othersShown++;
     }
   }
   setup.checkSeconds = verdicts[pageCheck.file].map((v) => v.seconds);
-  const pageSetup = { ...setup, writeSeconds: median(setup.writeSeconds), checkSeconds: median(setup.checkSeconds), writer: runs.find((r) => r.run === PAGE_WRITER).writer, checker: PAGE_CHECKER };
+  const pageSetup = { ...setup, writeSeconds: median(setup.writeSeconds), checkSeconds: median(setup.checkSeconds), writer: runs.find((r) => r.run === PAGE_WRITER) };
 
   return {
     marks: { flags: labels.length, real: real.size, realFlags: labels.filter((l) => l.real).length, markedBy: [...new Set(labels.map((l) => l.marked_by))], flaggedBy: [...new Set(labels.map((l) => l.flagged_by))] },
@@ -90,6 +93,7 @@ export function measure({ sections, runs, labels, rewrites, checks, verdicts }) 
     rewrites: pairs.length,
     guard: { byRun, all: guardAll, fresh: guardFresh },
     checkers: checkerRows,
+    pageChecker: checkerRows.find(isPageChecker),
     page: pageSetup,
   };
 }

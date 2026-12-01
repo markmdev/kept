@@ -13,7 +13,7 @@ import { guideOf } from "../site/main.js";
 import { CAUGHT } from "../site/page.js";
 import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
-import { PAGE_CHECKER, measure } from "../site/measure.js";
+import { measure } from "../site/measure.js";
 import { execFileSync } from "node:child_process";
 
 const BASE = "http://127.0.0.1:8811";
@@ -40,9 +40,12 @@ async function replay(path, name) {
   reading.load(page);
   const recording = await loadRecording(name, page, async (file) => read(file));
   const ask = await agents(new ReplayModel(recording, { speed: 0 }));
-  reading.start("plain", [...recording.keys()]);
+  const run = reading.start("plain", [...recording.keys()]);
   const answers = {};
-  for (const id of recording.keys()) answers[id] = (await ask(`Section ${id}. Style: plain English.`)).text;
+  for (const id of recording.keys()) {
+    answers[id] = (await ask(`Section ${id}. Style: plain English.`)).text;
+    reading.settle(id, run, { by: "unchecked", message: "The agents stopped before the second agent checked this part." });
+  }
   return answers;
 }
 
@@ -85,7 +88,7 @@ test("on every measured GOV.UK page, a replayed part is shown only when the guar
       }
     }
   }
-  assert.equal(shown + held, 182);
+  assert.equal(shown + held, 273);
 });
 
 test("a writer can't get a damaged rewrite onto the page, can't try twice, and can't pass its own rewrite", async () => {
@@ -225,6 +228,6 @@ test("the results page counts the guard's refusals exactly as the repo's scoring
 });
 
 test("the catch rate under the page's button is the measured one for the page's checker", () => {
-  const sonnet = measured().checkers.find((c) => c.checker === PAGE_CHECKER);
-  assert.deepEqual(CAUGHT, { caught: sonnet.caught, real: sonnet.real });
+  const ours = measured().pageChecker;
+  assert.deepEqual(CAUGHT, { caught: ours.caught, real: ours.real });
 });
