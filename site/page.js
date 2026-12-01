@@ -5,6 +5,7 @@ import { pairUp } from "./compare.js";
 import { ATTACKS, plan } from "./attack.js";
 import { standIn } from "./borrowed.js";
 import { shapeKeySheet } from "./sheet.js";
+import { english, level } from "../reading/level.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
@@ -122,6 +123,17 @@ function markLine(section) {
   return `<p><b${n ? "" : ' class="none"'}>${line}</b> <span>· ${checks}</span></p>`;
 }
 
+function readingLine(section) {
+  if (section.style === "es") {
+    const ease = level(section.rewrite, "es").fernandezHuerta;
+    return ease === null ? "" : `<p class="level">Spanish reading ease <b>${Math.round(ease)} of 100</b> <span>· Fernández Huerta, higher is easier</span></p>`;
+  }
+  const before = english(`${section.heading ?? ""}\n${section.text}`).grade;
+  const after = level(section.rewrite, "en").grade;
+  if (before === null || after === null) return "";
+  return `<p class="level">Reading grade <b>${before.toFixed(1)} → ${after.toFixed(1)}</b> <span>· Flesch-Kincaid school grade, lower is easier</span></p>`;
+}
+
 function compareButton(section) {
   const open = ui.open.has(section.id);
   return `<button type="button" class="compare" data-compare="${section.id}"${open ? ' aria-expanded="true"' : ""}>${open ? "Close Compare" : "Compare"}</button>`;
@@ -166,7 +178,7 @@ function part(section) {
   if (section.state === "plain") {
     const same = figuresOf(reading.original(section));
     const words = open ? compareRows(section, true, []) : `<div class="words" lang="${section.style === "es" ? "es" : "en"}">${render(section.rewrite, { heading: section.heading, same })}</div>`;
-    return `<section class="part plain${open ? " open" : ""}" id="${section.id}">${h}${words}<div class="mark">${markLine(section)}${compareButton(section)}</div></section>`;
+    return `<section class="part plain${open ? " open" : ""}" id="${section.id}">${h}${words}<div class="mark"><div>${markLine(section)}${readingLine(section)}</div>${compareButton(section)}</div></section>`;
   }
   if (section.state === "held") {
     const lost = lostOf(section);

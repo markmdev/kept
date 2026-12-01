@@ -60,6 +60,10 @@ mark, .lost { background: var(--lost); color: var(--ink); border-radius: 5px; pa
 .mark { margin-top: 18px; padding-top: 12px; border-top: 1.5px solid #e6e4dc; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; font: 400 12.5px/1.45 var(--plain); color: var(--soft); letter-spacing: 0; }
 .mark b { font-weight: 600; color: var(--ink); box-shadow: inset 0 -0.5em 0 var(--same); }
 .mark b.none { box-shadow: none; }
+.mark > div { display: grid; gap: 4px; }
+.mark .level b { box-shadow: none; font-variant-numeric: tabular-nums; }
+.controls button { white-space: nowrap; }
+.controls button:disabled { font-size: 16px; padding: 0 12px; }
 .compare { appearance: none; background: transparent; cursor: pointer; display: grid; place-items: center; height: 40px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 12px; font: 600 14px/1 var(--plain); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .compare[aria-expanded] { background: var(--ink); color: var(--white); }
 
