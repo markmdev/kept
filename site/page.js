@@ -9,7 +9,7 @@ const SITE = new URL("../", import.meta.url).href;
 const DEFAULT_PAGE = "carers-allowance/eligibility";
 const SECTION_SECONDS = 60;
 const AT_ONCE = 4;
-const CAUGHT = "In our tests the second agent caught 47 of 53 changed rules.";
+const CAUGHT = "In our tests the second agent caught 6 of 8 changed rules.";
 
 const ui = { phase: "before", style: "plain", recorded: null, open: new Set(), engine: null, booted: null };
 
