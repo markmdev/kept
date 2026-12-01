@@ -1,5 +1,5 @@
 import { reading, STYLES } from "./reading.js";
-import { render, escape, figuresOf } from "./text.js";
+import { render, escape, figuresOf, inSentence } from "./text.js";
 import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
 import { ATTACKS, plan } from "./attack.js";
@@ -148,7 +148,7 @@ function band(section) {
     : `<p class="q note">${escape(item.note)}</p>`;
   const more = rest.length ? `<p class="more">${rest.length === 1 ? "1 more change" : `${rest.length} more changes`}: ${rest.slice(0, 3).map((i) => escape(i.original ? `“${i.original}”` : i.note)).join(" · ")}${rest.length > 3 ? " …" : ""}</p>` : "";
   const by = { code: "Refused by the page’s code", checker: "Refused by the second agent", slow: "No answer in time", error: "The AI provider failed", unchecked: "Not checked" }[section.held.by];
-  const when = ui.recorded ? ` · <b>recorded run</b>, ${escape(site.recorded.entries[ui.recorded].label.replace(/^The /, "the "))}` : "";
+  const when = ui.recorded ? ` · <b>recorded run</b>, ${escape(inSentence(site.recorded.entries[ui.recorded].label))}` : "";
   return `<div class="why"><p class="tag">Original words kept</p><p class="by">${by}${when}</p>${first ? quote(first) : ""}${more}</div>`;
 }
 

@@ -1,6 +1,8 @@
 import { counted } from "../guard/facts.js";
 import { FIGURE } from "../guard/limits.js";
 
+export const inSentence = (label) => String(label).replace(/^The /, "the ");
+
 export const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const fold = (s) => s.toLowerCase().replaceAll("’", "'").replace(/\s+/g, " ");

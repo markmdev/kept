@@ -1,5 +1,5 @@
 import { Engine } from "../runtime/index.js";
-import { escape } from "./text.js";
+import { escape, inSentence } from "./text.js";
 import { reading } from "./reading.js";
 import { watchCallers } from "./actions.js";
 import { guideOf, kept } from "./main.js";
@@ -46,7 +46,7 @@ async function internalAgentAndAction() {
     .map((e) => (e.kind === "agent" ? `agent ${e.agent} runs` : `${e.tool} called`));
   const section = reading.sections.get("s1");
   const called = steps.includes("website_record_check called");
-  return { ok: called, lines: [`Recorded words from ${RECORDED["default-14-nov"].label}, for the part “${section.heading}”:`, ...steps, `The page’s code passed the rewrite to the second agent, which refused it with the page’s action record_check: “${section.held.problems[0]?.original ?? ""}”. The part keeps GOV.UK’s words.`] };
+  return { ok: called, lines: [`Recorded words from ${inSentence(RECORDED["default-14-nov"].label)}, for the part “${section.heading}”:`, ...steps, `The page’s code passed the rewrite to the second agent, which refused it with the page’s action record_check: “${section.held.problems[0]?.original ?? ""}”. The part keeps GOV.UK’s words.`] };
 }
 
 let known = null;
