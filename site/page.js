@@ -9,8 +9,7 @@ import { english, level } from "../reading/level.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
-export const CAUGHT = { caught: 47, real: 53 };
-export const CAUGHT_LINE = `In our test set the second agent caught ${CAUGHT.caught} of ${CAUGHT.real} changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
+export const MEASURED = [{ model: "alibaba/qwen3.8-flash", thinking: "low", style: "plain", caught: 47, real: 53 }];
 
 let site = null;
 const ui = { phase: "before", style: "plain", asked: "plain", showHeld: false, unrecorded: new Set(), recorded: null, attack: null, standIn: false, open: new Set(), engine: null, booted: null, startedAt: 0 };
@@ -72,7 +71,7 @@ function renderWay() {
   if (ui.phase === "before") {
     html = `<div class="controls">${langSwitch(false)}<button type="button" id="go">Read this my way</button></div>
       ${keyNote()}
-      <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${site.caught}</p>
+      <p class="caught">Every date, amount and limit is checked against the original. A part that fails a check stays in its original words. ${caughtLine()}</p>
       ${site.intro ?? ""}${links()}`;
   } else if (ui.phase === "running") {
     const writing = inState("writing"), checking = inState("checking");
@@ -86,11 +85,37 @@ function renderWay() {
     html = `<div class="controls">${langSwitch(true)}<button type="button" class="ghost" id="back">Back to the original</button></div>
       ${recorded}${proof()}${summary ?? `<p class="sum"><b>${c.plain === 1 ? "1 part is" : `${c.plain} parts are`} now in ${escape(style.name)}.</b>${c.held ? ` <b class="k">${wrote(c.held)}</b>, because ${refusedOnly() ? "a check refused the rewrite" : "no check passed the rewrite"}.` : ""}${ui.recorded && ui.unrecorded.size ? ` ${ui.unrecorded.size === 1 ? "1 part isn’t" : `${ui.unrecorded.size} parts aren’t`} in this recording.` : ""}</p>`}
       <ul class="key"><li><span class="f">${escape(site.keyFigure)}</span> Same as the original</li><li><mark>at least</mark> Words the rewrite lost</li></ul>
-      <p class="caught">${site.caught} Before anything that costs you money, tap Compare.</p>`;
+      <p class="caught">${caughtLine()} Before anything that costs you money, tap Compare.</p>`;
   }
   $("#way").innerHTML = html;
   document.body.className = ui.phase === "before" ? "before" : "after";
 }
+
+function setupNow() {
+  if (ui.recorded) return { recorded: ui.recorded };
+  if (ui.attack && ui.standIn) return null;
+  if (needsKey(ui.engine)) return ui.phase === "before" && firstRecording() ? { recorded: firstRecording() } : null;
+  const engine = ui.engine;
+  return { model: engine.modelOverride || engine.callerModel(), thinking: engine.visitorPickedOtherModel() ? "as it comes" : engine.callerReasoning(), style: ui.style };
+}
+
+function caughtLine() {
+  const who = site.checker ?? "the second agent";
+  const marks = `changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`;
+  const now = setupNow();
+  if (!now) return "";
+  if (now.recorded) {
+    const entry = site.recorded.entries[now.recorded];
+    if (entry.caught) return `${ui.phase === "before" ? "In the recorded run this button plays" : "On this recorded run’s rewrites"}, its second agent caught ${entry.caught.caught} of ${entry.caught.real} ${marks}`;
+    return entry.style === "es" ? `${capital(who)} hasn’t been measured on Spanish yet.` : `${capital(who)} is not measured with this run’s model.`;
+  }
+  const measured = MEASURED.find((m) => m.model === now.model && m.thinking === now.thinking && m.style === now.style);
+  if (measured) return `In our test set ${who} caught ${measured.caught} of ${measured.real} ${marks}`;
+  const sameModel = MEASURED.some((m) => m.model === now.model && m.thinking === now.thinking);
+  return sameModel && now.style === "es" ? `${capital(who)} hasn’t been measured on Spanish yet.` : `${capital(who)} is not measured with this model.`;
+}
+
+const capital = (s) => s[0].toUpperCase() + s.slice(1);
 
 function keyNote() {
   if (!needsKey(ui.engine)) return `<p class="keynote">Your AI key is connected. The page calls your model and runs its checks in this browser.</p>`;

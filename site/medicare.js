@@ -1,7 +1,7 @@
 import { escape } from "./text.js";
 import { readBorrowed, BorrowedReplay } from "./borrowed.js";
 import { reading } from "./reading.js";
-import { CAUGHT_LINE, fetchJson, startPage } from "./page.js";
+import { fetchJson, startPage } from "./page.js";
 
 export const PAGE = "medicare/basics/costs/medicare-costs/avoid-penalties";
 const COPIED = "2026-11-15";
@@ -69,7 +69,7 @@ export const claro = {
   style: "es",
   sectionSeconds: 90,
   keyFigure: "$202.90",
-  caught: CAUGHT_LINE.replace("the second agent", "Kept’s second agent"),
+  checker: "Kept’s second agent",
   intro: '<p class="borrowed">The page does not trust the agents that rewrite it. The agents come from another site. The check that accepts or refuses their work is the page’s own.</p>',
   attacks: { names: ["dates", "money", "limits"], standIn: (planned) => new BorrowedReplay(planned) },
   guides: false,

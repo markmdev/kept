@@ -9,7 +9,7 @@ import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
 import { guideOf, kept } from "../site/main.js";
-import { CAUGHT } from "../site/page.js";
+import { MEASURED } from "../site/page.js";
 import { addressProblem, guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
 import { PAGE_CHECKER, PAGE_WRITER, measure } from "../site/measure.js";
@@ -244,9 +244,16 @@ function guardPasses(data, id) {
   return check(`${section.heading}\n${section.text}`, `${section.heading}\n${rewrite}`).ok;
 }
 
-test("the catch rate under the page's button is the measured one for the page's checker", () => {
+test("each catch rate the page shows is the one measured for that checker on that set-up", () => {
   const ours = measured().pageChecker;
-  assert.deepEqual(CAUGHT, { caught: ours.caught, real: ours.real });
+  const [english] = MEASURED;
+  assert.deepEqual([english.model, english.thinking, english.style, english.caught, english.real], [ours.checker, ours.thinking, "plain", ours.caught, ours.real]);
+  const labels = read("benchmark/labels.json");
+  for (const [name, entry] of Object.entries(RECORDED)) {
+    const real = new Set(labels.filter((l) => l.real && l.run === entry.writer).map((l) => l.id));
+    const verdicts = read(`benchmark/checks/${entry.checker}.json`).filter((v) => real.has(v.id));
+    assert.deepEqual(entry.caught, { caught: verdicts.filter((v) => v.verdict === "changed").length, real: verdicts.length }, name);
+  }
 });
 
 test("a writer that answers without handing over its rewrite gets one more try", async () => {

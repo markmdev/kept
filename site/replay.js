@@ -6,6 +6,7 @@ export const RECORDED = {
     style: "plain",
     detail: "Qwen 3.5 35B writes and checks, thinking off, with the day-one instruction. The sponsor's default until 13 November.",
     writer: "alibaba_qwen-3.5-35b-a3b-nothinking-plain",
+    caught: { caught: 21, real: 26 },
     checker: "alibaba_qwen-3.5-35b-a3b-nothinking-on-alibaba_qwen-3.5-35b-a3b-nothinking-plain",
   },
   "qwen-low-1-dec": {
@@ -13,6 +14,7 @@ export const RECORDED = {
     style: "plain",
     detail: "The set-up this page uses with your own key, with the instruction it uses.",
     writer: "alibaba_qwen3.8-flash-low-plain3",
+    caught: { caught: 8, real: 11 },
     checker: "alibaba_qwen3.8-flash-low-retest-on-alibaba_qwen3.8-flash-low-plain3",
   },
   "haiku-sonnet-15-nov": {
@@ -20,6 +22,7 @@ export const RECORDED = {
     style: "plain",
     detail: "The page’s set-up until 1 December, with the instruction it uses.",
     writer: "anthropic_claude-haiku-4.5-latest-plain3",
+    caught: { caught: 7, real: 9 },
     checker: "anthropic_claude-sonnet-5.5-on-anthropic_claude-haiku-4.5-latest-plain3",
   },
 };
