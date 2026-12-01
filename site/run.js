@@ -14,8 +14,7 @@ export function verdictOf(answer) {
   return { verdict: said.verdict, problems };
 }
 
-export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
-  const run = reading.run;
+export function checkerInput(reading, id, run, { verdictInAnswer = false } = {}) {
   let asked = false;
   return ({ agent, args, span }) => {
     if (agent !== CHECKER) return null;
@@ -23,44 +22,44 @@ export function checkerInput(reading, id, { verdictInAnswer = false } = {}) {
     asked = true;
     const rewrite = String(args?.rewrite ?? "").trim();
     if (!rewrite) {
-      reading.hold(id, words(reading.page.lang).emptyRewrite);
+      reading.hold(id, words(reading.page.lang).emptyRewrite, run);
       return { answer: "held" };
     }
-    const offered = reading.proposeRewrite(id, rewrite);
+    const offered = reading.proposeRewrite(id, rewrite, run);
     if (!offered.ok) return { answer: JSON.stringify(offered) };
     const answered = (text) => {
       const said = verdictOf(text);
       if (said) reading.recordCheck(id, said.verdict, said.problems, span);
       else reading.settle(id, run, { by: "unchecked", message: words(reading.page.lang).unreadable(reading.page.publisher) });
     };
-    return { request: reading.checkerRequest(id, span), answered: verdictInAnswer ? answered : undefined };
+    return { request: reading.checkerRequest(id, span, run), answered: verdictInAnswer ? answered : undefined };
   };
 }
 
 export const BORROWED = "plain_words";
 
-export function borrowedInput(reading, id, style) {
-  const checker = checkerInput(reading, id, { verdictInAnswer: true });
+export function borrowedInput(reading, id, style, run) {
+  const checker = checkerInput(reading, id, run, { verdictInAnswer: true });
   return (call) => (call.agent === BORROWED ? { request: reading.writerRequest(id, style) } : checker(call));
 }
 
-async function runOnce(engine, reading, id, style, signal, borrowed) {
+async function runOnce(engine, reading, id, style, signal, borrowed, run) {
   const stop = new AbortController();
-  const run = engine.run(borrowed ? reading.partLine(id, style) : reading.writerRequest(id, style), {
+  const call = engine.run(borrowed ? reading.partLine(id, style) : reading.writerRequest(id, style), {
     alone: true,
     signal: AbortSignal.any([signal, stop.signal]),
-    onAgentCall: borrowed ? borrowedInput(reading, id, style) : checkerInput(reading, id),
+    onAgentCall: borrowed ? borrowedInput(reading, id, style, run) : checkerInput(reading, id, run),
   });
   try {
-    await Promise.race([run, reading.until(id, settled)]);
+    await Promise.race([call, reading.until(id, settled)]);
   } finally {
     stop.abort();
   }
 }
 
-export async function readPart(engine, reading, id, style, signal, { borrowed = false } = {}) {
-  await runOnce(engine, reading, id, style, signal, borrowed);
-  if (reading.find(id)?.state === "writing") await runOnce(engine, reading, id, style, signal, borrowed);
+export async function readPart(engine, reading, id, style, signal, { borrowed = false, run = reading.run } = {}) {
+  await runOnce(engine, reading, id, style, signal, borrowed, run);
+  if (run === reading.run && reading.find(id)?.state === "writing") await runOnce(engine, reading, id, style, signal, borrowed, run);
 }
 
 const asking = new WeakMap();
@@ -113,7 +112,7 @@ export async function readWithin(engine, reading, id, style, run, { seconds, rea
   const publisher = reading.page.publisher;
   const limit = timeLimit(seconds, consentOf(engine));
   try {
-    await Promise.race([read(engine, id, style, limit.signal), limit.over]);
+    await Promise.race([read(engine, id, style, limit.signal, run), limit.over]);
     reading.settle(id, run, { by: "unchecked", message: say.stopped(say.keeps(publisher)) });
   } catch (error) {
     reading.settle(id, run, error.slow

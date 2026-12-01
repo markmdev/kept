@@ -10,8 +10,8 @@ export function standIn(engine, model) {
   return engine;
 }
 
-export function readBorrowed(engine, reading, id, style, signal) {
-  return readPart(engine, reading, id, style, signal, { borrowed: true });
+export function readBorrowed(engine, reading, id, style, signal, run) {
+  return readPart(engine, reading, id, style, signal, { borrowed: true, run });
 }
 
 let sequence = 0;

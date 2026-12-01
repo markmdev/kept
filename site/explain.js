@@ -12,6 +12,7 @@ export function figureWords(f, say = wordsFor()) {
     return `${h % 12 || 12}${m[2] === "00" ? "" : ":" + m[2]}${h < 12 ? "am" : "pm"}`;
   }
   if ((m = /^(-?[\d.]+)(d|w|mo|y|h|min)$/.exec(f))) return `${m[1]} ${say.units[m[2]][m[1] === "1" ? 0 : 1]}`;
+  if ((m = /^(\d+)\/(d|w|mo|y|h|min)$/.exec(f))) return say.timesPer(Number(m[1]), say.units[m[2]][0]);
   if ((m = /^p(\d+)$/.exec(f))) return `${m[1]}p`;
   return f;
 }

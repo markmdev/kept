@@ -15,6 +15,7 @@ export function guideOf(found, measured) {
     title: found.title,
     source: found.source,
     publisher: "GOV.UK",
+    sourceLang: "en",
     updated: found.updated,
     copied: measured ? found.fetched : null,
     measured,
@@ -67,7 +68,7 @@ export const kept = {
     return loadPage(pathOf(params.get("page") || DEFAULT_PAGE) ?? DEFAULT_PAGE);
   },
   wire: wireAddress,
-  read: (engine, id, style, signal) => readPart(engine, reading, id, style, signal),
+  read: (engine, id, style, signal, run) => readPart(engine, reading, id, style, signal, { run }),
   onEngine: (engine) => watchCallers(engine.trace),
   recorded: {
     entries: RECORDED,

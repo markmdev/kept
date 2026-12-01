@@ -10,6 +10,8 @@ export function claroPage(copy) {
     source: copy.source,
     publisher: copy.publisher,
     lang: "es",
+    sourceLang: "en",
+    dateOrder: "mdy",
     copied: copy.copied,
     updated: copy.updated,
     sections: copy.sections.map((s, n) => ({ id: `s${n}`, heading: s.heading, text: s.text })),
@@ -75,7 +77,7 @@ export const claro = {
   guides: false,
   load: () => fetchJson("page.json"),
   wire: askAgainAfterNotNow,
-  read: (engine, id, style, signal) => readBorrowed(engine, reading, id, style, signal),
+  read: (engine, id, style, signal, run) => readBorrowed(engine, reading, id, style, signal, run),
   onEngine: (engine) => { engine.onConsent = askToBorrow; },
   recorded: {
     entries: RECORDED,
