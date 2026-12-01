@@ -84,6 +84,8 @@ The page opens on Carer's Allowance eligibility. "Another guide" takes any GOV.U
 
 With no key, "Watch a recorded run" feeds real rewrites and checker verdicts from the measurements (`benchmark/rewrites/`, `benchmark/checks/`) to the same agents and the same actions, so the guard runs live on recorded words.
 
+`results.html` computes every number it shows in the browser from the files in `benchmark/`: first how often the second agent missed a changed rule, then what reached the page on the page's own set-up, the checking models side by side, the code's refusals run by run (the same numbers `node benchmark/score.js` prints; a test holds them together), and the planted attacks.
+
 Run it locally with the sponsor's server from the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) repository, which sends the cross-origin headers other agent sites need:
 
 ```

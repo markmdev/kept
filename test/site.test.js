@@ -12,6 +12,8 @@ import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
 import { guideOf } from "../site/page.js";
 import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
+import { measure } from "../site/measure.js";
+import { execFileSync } from "node:child_process";
 
 const BASE = "http://127.0.0.1:8811";
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
@@ -200,4 +202,19 @@ test("a guide's part comes from GOV.UK's content API answer, its first part when
   assert.equal(guideFromContent(doc, "carers-allowance").path, "carers-allowance/overview");
   assert.throws(() => guideFromContent(doc, "carers-allowance/how-much-youll-get"), /Carer's Allowance has no part at that address. Its parts are “How it works”, “Eligibility”./);
   assert.equal(guideFromContent({ title: "Marriage Allowance", details: { body: "<p>Hi.</p>" } }, "marriage-allowance").html, "<p>Hi.</p>");
+});
+
+test("the results page counts the guard's refusals exactly as the repo's scoring command does", () => {
+  const runs = read("benchmark/runs.json"), checks = read("benchmark/checks.json");
+  const numbers = measure({
+    sections, runs, labels: read("benchmark/labels.json"), checks,
+    rewrites: Object.fromEntries(runs.map((r) => [r.run, read(`benchmark/rewrites/${r.run}.json`)])),
+    verdicts: Object.fromEntries(checks.map((c) => [c.file, read(`benchmark/checks/${c.file}.json`)])),
+  });
+  const printed = execFileSync(process.execPath, [new URL("../benchmark/score.js", import.meta.url).pathname], { encoding: "utf8" });
+  const row = (name) => printed.split("\n").find((line) => line.startsWith(`${name} `)).slice(name.length).trim().split(/\s{2,}/);
+  const cells = (r) => [String(r.read), `${r.refused} of ${r.real}`, String(r.others), String(r.figure), String(r.words)];
+  assert.deepEqual(cells(numbers.guard.all), row("all"));
+  assert.deepEqual(cells(numbers.guard.fresh), row("English runs the limit words were not built on"));
+  for (const r of numbers.guard.byRun) assert.deepEqual(cells(r), row(r.run), r.run);
 });
