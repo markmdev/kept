@@ -438,7 +438,10 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
   }
 
   if (entry.kind === "remote") {
-    const requestText = argsToText(args);
+    const parsed = parseExternalAgent(entry.url, ctx.baseOrigin);
+    const call = ctx.composition?.onAgentCall?.({ origin: parsed.origin, network: parsed.agentName, agent: parsed.agentName, args }) ?? {};
+    if (call.answer !== undefined) return call.answer;
+    const requestText = call.request ?? argsToText(args);
     const host = hostOfUrl(entry.url);
     if (requiresThirdPartyApproval(entry.url, ctx.baseOrigin)) {
       // The third-party peer has not been fetched yet, so consent genuinely
@@ -455,7 +458,6 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
         return `The user declined to contact ${host}. Proceed without it and note that to the user.`;
       }
     }
-    const parsed = parseExternalAgent(entry.url, ctx.baseOrigin);
     const budgetReason = consumeRemoteBudget(ctx.composition, `${parsed.origin}::${parsed.agentName}`);
     if (budgetReason) {
       ctx.trace.note("composition_limit", {
@@ -481,6 +483,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       chat_filter: { chat_filter_type: "MINIMAL" },
     };
     const result = await session.invoke(request, { parentSpan, chain, composition: ctx.composition });
+    call.answered?.(typeof result === "string" ? result : result.text);
     for (const ref of proposalRefs(result)) ctx.allowedActionRefs?.add(ref);
     return result;
   }
