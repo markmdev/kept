@@ -6,6 +6,8 @@ import { watchCallers } from "./actions.js";
 import { fetchJson, startPage } from "./page.js";
 
 const DEFAULT_PAGE = "carers-allowance/eligibility";
+const LABELS = "https://github.com/markmdev/kept/blob/main/benchmark/labels.json";
+export const CAUGHT = { caught: 47, real: 53 };
 
 export function guideOf(found, measured) {
   return {
@@ -57,7 +59,7 @@ export const kept = {
   style: "plain",
   sectionSeconds: 60,
   keyFigure: "£204",
-  caught: "In our tests the second agent caught 6 of 8 changed rules.",
+  caught: `In our test set the second agent caught ${CAUGHT.caught} of ${CAUGHT.real} changed rules, marked by an AI reviewer. <a href="${LABELS}">Every mark is public.</a>`,
   attacks: true,
   guides: true,
   async load(params) {

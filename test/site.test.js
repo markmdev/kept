@@ -9,10 +9,10 @@ import { check } from "../guard/index.js";
 import { registerActions, watchCallers } from "../site/actions.js";
 import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
-import { guideOf } from "../site/main.js";
+import { CAUGHT, guideOf } from "../site/main.js";
 import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
-import { measure } from "../site/measure.js";
+import { PAGE_CHECKER, measure } from "../site/measure.js";
 import { execFileSync } from "node:child_process";
 
 const BASE = "http://127.0.0.1:8811";
@@ -223,3 +223,7 @@ test("the results page counts the guard's refusals exactly as the repo's scoring
   for (const r of numbers.guard.byRun) assert.deepEqual(cells(r), row(r.run), r.run);
 });
 
+test("the catch rate under the page's button is the measured one for the page's checker", () => {
+  const sonnet = measured().checkers.find((c) => c.checker === PAGE_CHECKER);
+  assert.deepEqual(CAUGHT, { caught: sonnet.caught, real: sonnet.real });
+});
