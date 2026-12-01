@@ -3,6 +3,7 @@ import { render, escape, figuresOf } from "./text.js";
 import { explain } from "./explain.js";
 import { pairUp } from "./compare.js";
 import { ATTACKS, ObedientWriter, plan } from "./attack.js";
+import { standIn } from "./borrowed.js";
 
 export const SITE = new URL("../", import.meta.url).href;
 const AT_ONCE = 4;
@@ -220,10 +221,7 @@ async function standInEngine(model) {
   const { Engine } = await import("../runtime/index.js");
   const engine = new Engine({ originUrl: SITE, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", SITE).href, trace: ui.booted?.trace });
   site.onEngine(engine);
-  const compile = engine._compile.bind(engine);
-  // WHY: the runtime builds a borrowed network's model client from the caller's router when it loads it;
-  // a stand-in run has to hand that network the same recorded model as the page's own agents.
-  engine._compile = async (...args) => ({ ...(await compile(...args)), llm: model });
+  standIn(engine, model);
   await engine.loadTop();
   return engine;
 }

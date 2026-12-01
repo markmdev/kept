@@ -61,3 +61,7 @@ footer { width: min(860px, 100vw - 32px); margin: 0 auto; padding: 20px 0 40px; 
 .out { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #f1efe8; font: 400 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
 .out[data-ok="false"] { box-shadow: inset 3px 0 0 var(--lost); }
 @media (min-width: 900px) { .check { padding: 22px 26px 20px; } .spec { font-size: 19px; } }
+.ask { margin-top: 10px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); display: grid; gap: 10px; }
+.ask div { display: flex; gap: 8px; }
+.ask button { margin: 0; }
+.ask button.ghost { background: transparent; color: var(--ink); }

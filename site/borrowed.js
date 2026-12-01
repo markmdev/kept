@@ -45,6 +45,14 @@ export function handBack(reading, id, events, run) {
   reading.recordCheck(id, said.verdict, said.problems);
 }
 
+export function standIn(engine, model) {
+  const compile = engine._compile.bind(engine);
+  // WHY: the runtime builds a borrowed network's model client from the caller's router when it loads it;
+  // a stand-in run has to hand that network the same recorded model as the page's own agents.
+  engine._compile = async (...args) => ({ ...(await compile(...args)), llm: model });
+  return engine;
+}
+
 export async function readBorrowed(engine, reading, id, style) {
   const since = engine.trace.events.length;
   const run = reading.run;
