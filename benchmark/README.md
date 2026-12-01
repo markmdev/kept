@@ -15,6 +15,8 @@ Official text, rewrites of it by six models, and every place where a stronger mo
 | `live/claro-es-2026-12-01.json` | One live run of the second site's page in Spanish, through Otari, on 1 December: each part's rewrite as the borrowed writer handed it to the checker, the checker's verdict and the seconds each took. The second site's recorded run replays it. It is not part of the labelled set. |
 | `labels.json` | The 453 flags. For each: the `run`, the section's `id`, the `kind` (changed, dropped, added), the `original` words and the `rewrite`'s, as the reader quoted them, then `real` (true for 264) and `why`, which are the mark. |
 | `load.js`, `score.js` | Reads the set as pairs of original and rewrite, scores the guard on it, and counts the real changes that reach a reader on the page's set-up. |
+| `reading.json` | The reading level of every original, every rewrite and, where the page's checker read the run, the version a reader is shown: the Flesch-Kincaid grade for English, Fernández Huerta for Spanish (`reading/level.js` has both formulas). `score.js` writes it and prints the medians. |
+| `second-marker/` | A blind second marking, by another AI marker: `items.json` (219 rewrites with their originals and nothing else), `key.json` (which group each came from and its current mark; never for the marker), the marker's `INSTRUCTIONS.md`, and `agreement.js`, which holds the marker's answers against the current marks. |
 
 Eleven Medicare sections have a `sent` beside their `text`. The pages put table cells on one line, and the first cut of them ran some cells together ("March 31Within"). `sent` is what the models were given; `text` has the spacing put right and is what a rewrite is held against.
 

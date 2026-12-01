@@ -5,10 +5,15 @@
 //
 //   node benchmark/score.js
 //
+// It also writes benchmark/reading.json: the reading level of every original, rewrite and shown version, and prints
+// the medians.
+//
 // To score another checker, give it check()'s answer: { ok, figures: [], words: [] }, the two lists saying why.
 import { check } from "../guard/index.js";
 import { checks, labels, pairs, runs, verdicts } from "./load.js";
 import { PAGE_CHECKER, PAGE_WRITER } from "../site/measure.js";
+import { writeFileSync } from "node:fs";
+import { asFile, reading } from "./reading.js";
 
 const real = new Set(labels.filter((l) => l.real).map((l) => l.run + " " + l.id));
 const row = () => ({ read: 0, real: 0, caught: 0, others: 0, figure: 0, words: 0 });
@@ -41,3 +46,14 @@ const table = [
 const wide = table[0].map((_, k) => Math.max(...table.map((line) => String(line[k]).length)));
 for (const line of table) console.log(line.map((cell, k) => (k ? String(cell).padStart(wide[k]) : String(cell).padEnd(wide[k]))).join("   "));
 console.log(`\nreal changes that reach a reader, ${PAGE_WRITER} checked by ${pageCheck.file}: ${reach.reached} of ${reach.parts} parts, ${(100 * reach.reached / reach.parts).toFixed(2)} per 100`);
+
+const level = reading();
+writeFileSync(new URL("reading.json", import.meta.url), asFile(level));
+const levels = [
+  ["", "", "original", "original", "rewrite", "shown", "shown"],
+  ["run", "parts", "FK grade", "reading ease", "FK grade or FH", "FK grade or FH", "parts rewritten"],
+  ...level.medians.map((m) => [m.run, m.parts, m.original.grade, m.original.ease, m.rewrite.grade ?? m.rewrite.fernandezHuerta, m.shown?.grade ?? m.shown?.fernandezHuerta ?? "", m.shown?.rewritten ?? ""]),
+];
+const across = levels[0].map((_, k) => Math.max(...levels.map((line) => String(line[k]).length)));
+console.log("\nreading level, medians: Flesch-Kincaid grade for English (lower is easier), Fernández Huerta for Spanish and Flesch reading ease for the English originals (0 to 100, higher is easier); every part is in benchmark/reading.json\n");
+for (const line of levels) console.log(line.map((cell, k) => (k ? String(cell).padStart(across[k]) : String(cell).padEnd(across[k]))).join("   "));

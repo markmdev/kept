@@ -33,8 +33,8 @@ English and Spanish.
 
 - **Figures.** Every date, time, amount of money, percentage, counted period ("39 weeks") and other number of the original must be in the rewrite, and the rewrite may add none. Each is read into one fixed form first, so "6 April 2026", "April 6, 2026" and "6 de abril de 2026" are the same date, and "£1,000" is "1.000 libras". A period keeps its unit: 3 months can't become 3 weeks. A minus sign is part of its figure: -£100 can't become £100.
 - **How often.** No figure may appear fewer times than in the original. A rewrite may repeat one when it cuts a sentence in two.
-- **Limit words beside a figure.** "At least", "up to", "more than", "less than", "by", "before", "after", "within", "from" and their Spanish forms. A figure that has one keeps it in every place it had it, in any wording of the same kind: "no more than" and "35 or fewer hours" may stand for "up to", "before" may not stand for "by".
-- **Duty words.** In a rewrite in the same language, "you'll get" and "you must" can't become "you may", and a "may", "usually" or "in most cases" can't vanish.
+- **Limit words beside a figure.** "At least", "up to", "more than", "less than", "by", "before", "after", "within", "from" and their Spanish forms. A figure that has one keeps it in every place it had it, in any wording of the same kind: "no more than" and "35 or fewer hours" may stand for "up to", "before" may not stand for "by". "Or more" counts after a rate too ("£86.45 a week or more"), and "less than or equal to" is "up to", not "less than".
+- **Duty words.** In a rewrite in the same language, "you'll get" and "you must" can't become "you may", "must not" can't become "does not have to", and a "may", "usually" or "in most cases" can't vanish.
 - **Lists under "both" or "all of".** A list that must hold together can't be turned into separate sentences that each read as enough.
 
 ## What it catches, and what it doesn't
