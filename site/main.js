@@ -2,7 +2,7 @@ import { reading } from "./reading.js";
 import { readPart } from "./run.js";
 import { escape } from "./text.js";
 import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
-import { fetchGuide, pathOf, sectionsFromHtml } from "./govuk.js";
+import { addressProblem, fetchGuide, pathOf, sectionsFromHtml } from "./govuk.js";
 import { watchCallers } from "./actions.js";
 import { ObedientWriter } from "./attack.js";
 import { CAUGHT_LINE, fetchJson, startPage } from "./page.js";
@@ -49,7 +49,7 @@ function wireAddress() {
     if (event.target.id !== "address") return;
     event.preventDefault();
     const path = pathOf(event.target.address.value);
-    if (!path) { document.querySelector("#address-error").textContent = "That isn’t a GOV.UK address. It should look like gov.uk/carers-allowance/eligibility."; return; }
+    if (!path) { document.querySelector("#address-error").textContent = addressProblem(event.target.address.value); return; }
     location.search = `?page=${encodeURIComponent(path)}`;
   });
 }

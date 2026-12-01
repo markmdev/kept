@@ -10,7 +10,7 @@ import { reading } from "../site/reading.js";
 import { RECORDED, ReplayModel, loadRecording } from "../site/replay.js";
 import { guideOf, kept } from "../site/main.js";
 import { CAUGHT } from "../site/page.js";
-import { guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
+import { addressProblem, guideFromContent, pathOf, sectionsFromHtml } from "../site/govuk.js";
 import { ATTACKS, ObedientWriter, plan } from "../site/attack.js";
 import { PAGE_CHECKER, PAGE_WRITER, measure } from "../site/measure.js";
 import { render } from "../site/results.js";
@@ -190,6 +190,7 @@ test("only a GOV.UK address opens a guide", () => {
   assert.equal(pathOf("https://www.gov.uk.example.com/carers-allowance"), null);
   assert.equal(pathOf("https://example.com/gov.uk/carers-allowance"), null);
   assert.equal(pathOf("javascript:alert(1)"), null);
+  assert.match(addressProblem("https://www.gov.uk/government/publications/carers-allowance-claim-form"), /publication or news page, not a guide/);
 });
 
 test("a guide's part comes from GOV.UK's content API answer, its first part when the address names none, and an error when the named part doesn't exist", () => {

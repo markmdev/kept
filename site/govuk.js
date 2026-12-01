@@ -52,6 +52,14 @@ export function sectionsFromHtml(html) {
   return out.filter((s) => s.text);
 }
 
+export function addressProblem(address) {
+  if (pathOf(address)) return null;
+  if (/(?:^|\/\/|^www\.)(?:www\.)?gov\.uk\/government\//i.test(String(address).trim()) || /^\/?government\//i.test(String(address).trim())) {
+    return "That’s a GOV.UK publication or news page, not a guide. Kept reads guides, like gov.uk/carers-allowance/eligibility.";
+  }
+  return "That isn’t a GOV.UK guide address. It should look like gov.uk/carers-allowance/eligibility.";
+}
+
 export function pathOf(address) {
   const text = String(address || "").trim();
   if (!text) return null;
@@ -85,7 +93,13 @@ export function guideFromContent(doc, path) {
 
 export async function fetchGuide(path, fetchImpl = fetch) {
   const base = path.split("/")[0];
-  const response = await fetchImpl(`https://www.gov.uk/api/content/${base}`);
+  let response;
+  try {
+    response = await fetchImpl(`https://www.gov.uk/api/content/${base}`);
+  } catch (error) {
+    // WHY: GOV.UK's content API sends no CORS header on a 404, so the browser reports a missing guide as a network error.
+    throw new Error(`GOV.UK has no guide at gov.uk/${path}, or couldn’t be reached.`, { cause: error });
+  }
   if (!response.ok) throw new Error(response.status === 404 ? "GOV.UK has no guide at that address." : `GOV.UK answered ${response.status}.`);
   return guideFromContent(await response.json(), path);
 }
