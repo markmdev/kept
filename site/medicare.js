@@ -5,7 +5,6 @@ import { CAUGHT_LINE, fetchJson, startPage } from "./page.js";
 
 export const PAGE = "medicare/basics/costs/medicare-costs/avoid-penalties";
 const COPIED = "2026-11-15";
-export const LIVE_ES = "benchmark/live/claro-avoid-penalties-es.json";
 
 export function medicarePage(sections) {
   const parts = sections.filter((s) => s.id.startsWith(`${PAGE}#`));

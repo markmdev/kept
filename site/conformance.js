@@ -4,8 +4,8 @@ import { reading } from "./reading.js";
 import { watchCallers } from "./actions.js";
 import { guideOf } from "./main.js";
 import { RECORDED, ReplayModel, loadRecording } from "./replay.js";
-import { BorrowedReplay, readBorrowed, standIn } from "./borrowed.js";
-import { LIVE_ES, medicarePage } from "./medicare.js";
+import { readBorrowed, standIn } from "./borrowed.js";
+import { medicarePage } from "./medicare.js";
 import { browserMockCompletion } from "../runtime/llm.js";
 
 const SITE = new URL("../", import.meta.url).href.replace(/\/$/, "");
@@ -52,11 +52,10 @@ const host = (url) => new URL(url).host;
 
 async function borrowAcrossOrigins({ ask }) {
   const { second } = await origins();
-  const live = await fetchJson(LIVE_ES);
-  const part = live.sections.find((s) => s.verdict === "same") ?? live.sections[0];
   const page = medicarePage(await fetchJson("benchmark/sections.json"));
+  const part = page.sections[1];
   reading.load(page);
-  const engine = standIn(new Engine({ originUrl: second }), new BorrowedReplay(new Map([[part.id, part]]), { speed: 0 }));
+  const engine = standIn(new Engine({ originUrl: second }), { chat: async ({ messages, tools }) => browserMockCompletion(messages, tools) });
   const asked = [];
   engine.onConsent = async (info) => { const said = await ask(info); asked.push(`Asked first: run ${info.peerLabel} from ${info.peerOrigin}? You chose “${said === "decline" ? "Don’t allow" : "Allow"}”.`); return said; };
   await engine.loadTop();
@@ -68,11 +67,11 @@ async function borrowAcrossOrigins({ ask }) {
   return {
     ok: !!fetched,
     lines: [
-      `The caller is Claro’s network medicare_reader, loaded from ${host(second)}. Its model words are the recorded live run of 1 December, part “${section.heading || "Start"}”.`,
+      `The caller is Claro’s network medicare_reader, loaded from ${host(second)}, reading its part “${part.heading}”.`,
       ...asked,
-      fetched ? `Then it fetched ${fetched.fetchedUrls.manifest} and ${fetched.fetchedUrls.hocon}, the exact network named plain_words.` : "Nothing was fetched from Kept.",
+      fetched ? `Then it fetched ${fetched.fetchedUrls.manifest} and ${fetched.fetchedUrls.hocon.replace("/./", "/")}, the exact network named plain_words.` : "Nothing was fetched from Kept.",
       `Agents that ran, all in this tab: ${agents.join(", ")}.`,
-      section.state === "plain" ? "Claro’s own code checked the rewrite they handed back and showed it." : `Claro’s own code kept the original words: ${(section.held.reasons ?? [section.held.message ?? section.held.by]).join("; ")}.`,
+      section.state === "plain" ? "Claro’s own code checked the rewrite they handed back and showed it." : `The stand-in model writes no real rewrite, so Claro’s own code kept the original words: ${(section.held.reasons ?? [section.held.message ?? section.held.by]).join("; ")}`,
     ],
   };
 }
